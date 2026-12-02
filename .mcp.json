@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "woodpecker": {
-      "command": "/Users/michael/Personal/Woodpecker/.venv/bin/woodpecker-mcp"
+      "command": ".venv/bin/woodpecker-mcp",
+      "env": { "MAGPIE_API_TOKEN": "" }
     }
   }
 }

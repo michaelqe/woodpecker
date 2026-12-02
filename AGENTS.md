@@ -5,6 +5,14 @@ A design is a JSON file of parametric parts (`designs/*.json`); the human watche
 3D viewer that reloads whenever the file changes, and asks you to change or explain it.
 Magpie project: **Woodpecker** (`WOOD-n` tickets).
 
+## Where the code lives
+
+The working checkout is on the X1: `~/src/personal/woodpecker` (Magpie projects Woodpecker and
+House > Digital Twin, host `x1`). Change code there only. The Mac checkout is kept for
+`woodpecker ikea sync` (the IKEA database is filled there): `git pull` there before
+syncing or deploying, and commit nothing but `catalog/ikea/` imports.
+Deploys from the X1 leave the droplet's IKEA database alone.
+
 ## Two kinds of work
 
 **Designing** (the human wants a TV stand, a greenhouse, "make it wider", "explain this

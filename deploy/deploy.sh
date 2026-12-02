@@ -6,7 +6,8 @@
 # Code: allowlist sync of woodpecker/, deploy/, pyproject.toml, docs.
 # Data: ~/woodpecker/data (designs, catalog, chat, undo history, Magpie page ids) is the
 # shared copy both users see. designs/ and catalog/ from the repo are copied in only
-# where a file does not exist yet, so nothing edited on the site is overwritten.
+# where a file does not exist yet, so nothing edited on the site is overwritten. The one
+# exception is the generated designs/house.json, which always follows the repo.
 # IKEA: IKEA refuses product pages to the droplet, so the server reads a local copy of IKEA's data
 # (.woodpecker/ikea.sqlite). If the Mac has one (`woodpecker ikea sync`), a consistent snapshot of it
 # replaces the droplet's copy on every deploy.
@@ -48,8 +49,17 @@ ssh "${SSH_OPTS[@]}" "$HOST" "mkdir -p $REMOTE/data/designs $REMOTE/data/catalog
 rsync -az --ignore-existing -e "$RSH" --exclude '.DS_Store' designs/ "$HOST:$REMOTE/data/designs/"
 rsync -az --ignore-existing -e "$RSH" --exclude '.DS_Store' catalog/ "$HOST:$REMOTE/data/catalog/"
 
+# house.json is generated from scripts/house_model.py and never edited on the site, so the
+# repo's copy replaces the live one (the previous file is kept under data/.woodpecker).
+echo "deploy: generated house model → $REMOTE/data/designs/house.json"
+rsync -az --checksum --backup --backup-dir="../.woodpecker/replaced" -e "$RSH" \
+  designs/house.json "$HOST:$REMOTE/data/designs/house.json"
+
+# Only the Mac fills the IKEA database; a copy made elsewhere must not replace the droplet's.
 IKEA_DB="${WOODPECKER_IKEA_DB:-$ROOT/.woodpecker/ikea.sqlite}"
-if [[ -f "$IKEA_DB" && -x "$ROOT/.venv/bin/woodpecker" ]]; then
+if [[ "$(uname)" != "Darwin" ]]; then
+  echo "deploy: not the Mac; the droplet keeps its IKEA database"
+elif [[ -f "$IKEA_DB" && -x "$ROOT/.venv/bin/woodpecker" ]]; then
   SNAP_DIR="$(mktemp -d)"
   trap 'rm -rf "$SNAP_DIR"' EXIT
   WOODPECKER_IKEA_DB="$IKEA_DB" "$ROOT/.venv/bin/woodpecker" ikea export "$SNAP_DIR/ikea.sqlite" >/dev/null

@@ -1,0 +1,6 @@
+# Read by the X1 magpie-poller (dev-host). Commands run from the repo root.
+requires = ["bash", "curl", "rsync", "ssh"]
+setup = 'test -x .venv/bin/python || python3 -m venv .venv; .venv/bin/pip install -q -e ".[dev]"'
+test = ".venv/bin/pytest -q"
+deploy = "deploy/deploy.sh"
+ssh_host = "michael@running.app.kennedy.ee"

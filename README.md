@@ -113,13 +113,13 @@ See `AGENTS.md` for the design-file model and the code layout.
 ## Deploy
 
 ```bash
-deploy/deploy.sh      # from the Mac: code to ~/woodpecker, restart, health check
+deploy/deploy.sh      # code to ~/woodpecker, restart, health check
 ```
 
 The droplet runs `woodpecker serve` on 127.0.0.1:8514 behind Caddy forward-auth
 (`deploy/Caddyfile.snippet`). Shared data lives in `~/woodpecker/data` (designs, catalog, chat,
 undo history, page ids). Deploys add new example designs and catalog files there but never
-overwrite ones edited on the site. First time only, in a real terminal on the droplet:
+overwrite ones edited on the site (except the generated `house.json`). First time only, in a real terminal on the droplet:
 `sudo ~/woodpecker/deploy/install.sh` (unit, Caddy block, restart rule).
 
 The Ask tab needs a working `claude` login on the droplet, kept separate from the droplet's

@@ -3784,7 +3784,7 @@
     {
       "id": "house-kitchen-island",
       "name": "Kitchen island",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         2010,
@@ -3801,7 +3801,7 @@
     {
       "id": "house-kitchen-hob",
       "name": "Hob",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "appliance",
       "size": [
         870,
@@ -3818,7 +3818,7 @@
     {
       "id": "house-kc-oven",
       "name": "Oven cabinet",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         620,
@@ -3835,7 +3835,7 @@
     {
       "id": "house-kc-counter-1",
       "name": "Counter",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         640,
@@ -3852,7 +3852,7 @@
     {
       "id": "house-kc-sink",
       "name": "Sink basin",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         340,
@@ -3869,7 +3869,7 @@
     {
       "id": "house-kc-counter-2",
       "name": "Counter",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         45,
@@ -3886,7 +3886,7 @@
     {
       "id": "house-kc-drainer",
       "name": "Mini drainer",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         160,
@@ -3903,7 +3903,7 @@
     {
       "id": "house-kc-counter-3",
       "name": "Counter",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         1116,
@@ -3920,7 +3920,7 @@
     {
       "id": "house-kc-corner",
       "name": "Corner counter",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         635,
@@ -3937,7 +3937,7 @@
     {
       "id": "house-kc-return",
       "name": "Counter return",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "fixture",
       "size": [
         635,
@@ -3954,7 +3954,7 @@
     {
       "id": "house-kc-fridge",
       "name": "Fridge",
-      "group": "House: ground floor",
+      "group": "House: kitchen",
       "material": "appliance",
       "size": [
         720,

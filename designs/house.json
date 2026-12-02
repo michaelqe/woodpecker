@@ -3113,7 +3113,7 @@
     {
       "id": "kitchen-island",
       "name": "Kitchen island",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         900,
@@ -3130,7 +3130,7 @@
     {
       "id": "kitchen-hob",
       "name": "Hob",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "appliance",
       "size": [
         520,
@@ -3147,7 +3147,7 @@
     {
       "id": "kc-oven",
       "name": "Oven cabinet",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         600,
@@ -3164,7 +3164,7 @@
     {
       "id": "kc-counter-1",
       "name": "Counter",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         600,
@@ -3181,7 +3181,7 @@
     {
       "id": "kc-sink",
       "name": "Sink basin",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         600,
@@ -3198,7 +3198,7 @@
     {
       "id": "kc-counter-2",
       "name": "Counter",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         600,
@@ -3215,7 +3215,7 @@
     {
       "id": "kc-drainer",
       "name": "Mini drainer",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         600,
@@ -3232,7 +3232,7 @@
     {
       "id": "kc-counter-3",
       "name": "Counter",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         600,
@@ -3249,7 +3249,7 @@
     {
       "id": "kc-corner",
       "name": "Corner counter",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         600,
@@ -3266,7 +3266,7 @@
     {
       "id": "kc-return",
       "name": "Counter return",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "fixture",
       "size": [
         505,
@@ -3283,7 +3283,7 @@
     {
       "id": "kc-fridge",
       "name": "Fridge",
-      "group": "Ground floor",
+      "group": "Kitchen",
       "material": "appliance",
       "size": [
         910,

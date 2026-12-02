@@ -218,3 +218,11 @@ def test_kitchen_layout_from_hj_measurements():
             assert b[4] == [0, 900]
     win = next(o for w in house.WALLS if w[0] == "g-e" for o in w[4] if o["name"] == "Kitchen window")
     assert (win["sill"], win["head"]) == (965, 2035)
+
+
+def test_kitchen_is_its_own_layer():
+    d = model.load(REPO / "designs" / "house.json")
+    kitchen = {p.id for p in d.parts if p.group == "Kitchen"}
+    want = {b[0] for b in house.BLOCKS if b[0].startswith(("kitchen-", "kc-"))}
+    assert want and kitchen == want
+    assert {"kitchen-island", "kitchen-hob", "kc-sink", "kc-fridge"} <= kitchen

@@ -204,6 +204,16 @@ BLOCKS = [
 ]
 
 
+# Blocks that get their own layer (part group) in the viewer instead of their floor's, so they can
+# be shown or hidden on their own. The kitchen: island, hob, the L counter run and the fridge.
+KITCHEN_LAYER = "Kitchen"
+
+
+def block_layer(bid, floor):
+    if bid.startswith(("kitchen-", "kc-")):
+        return KITCHEN_LAYER
+    return LEVEL[floor]["name"]
+
 # ---------------------------------------------------------------- furniture
 # Other Woodpecker designs placed in the house, live: edit the design and the house follows (the
 # designs must sit in the same designs/ folder). Unlike everything above, `at` is in Woodpecker's
@@ -404,7 +414,7 @@ def interior_parts(walls=None, rooms=None, blocks=None):
         parts += room_parts(*r)
     for bid, f, name, (x0, y0, x1, y1), (h0, h1), mat, role in blocks:
         z = LEVEL[f]["z"]
-        parts.append(box(bid, name, LEVEL[f]["name"], mat, x0, y0, z + h0, x1, y1, z + h1, role))
+        parts.append(box(bid, name, block_layer(bid, f), mat, x0, y0, z + h0, x1, y1, z + h1, role))
     parts += stair_parts()
     return parts
 

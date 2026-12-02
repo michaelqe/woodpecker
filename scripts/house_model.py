@@ -76,7 +76,7 @@ WALLS = [
         dict(t="w", a=7000, b=9441, sill=500, head=2300, name="Living room window 2", note="GUESS: one window or two, sill height")]),
     ("g-bs", GROUND, "Bay south wall", [0, 9866, 2750, 10150], []),
     # Ground floor, interior
-    ("g-i1", GROUND, "Kitchen / stair wall", [5766, 3840, 8166, 4034], []),
+    ("g-i1", GROUND, "Kitchen / stair wall", [5626, 3840, 8166, 4034], []),
     ("g-i2", GROUND, "Stair side wall", [5766, 4034, 5858, 5150], []),
     ("g-i3", GROUND, "Hall / office wall", [3034, 9866, 8166, 10060], [
         dict(t="d", a=4674, b=5474, name="Office door"),
@@ -198,7 +198,7 @@ BLOCKS = [
      "Sticks out 50 past the front of the window-wall counter. Overlap with the corner is left out."),
     ("kc-fridge", GROUND, "Fridge", [6151, 3120, 7061, 3840], [0, 1800], "appliance",
      "Free-standing fridge 910 wide x 720 deep, 1105-2015 from the east wall (HJ, 2 Dec 2026). "
-     "GUESS: height 1800. Bare wall continues to the doorway edge at about x 5651; g-i1 ends at 5766, 115 mm short of that."),
+     "GUESS: height 1800. Bare wall from the fridge (x 6151) to the doorway edge at x 5626, 525 mm (g-i1 is 2540 from the east wall, HJ, 2 Dec 2026)."),
     ("washer", UPPER, "Washing machine", [5870, 10700, 6470, 11300], [0, 850], "appliance",
      "Laundry across from the bath. GUESS: exact position."),
 ]

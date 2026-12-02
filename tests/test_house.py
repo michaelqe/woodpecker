@@ -226,3 +226,12 @@ def test_kitchen_is_its_own_layer():
     want = {b[0] for b in house.BLOCKS if b[0].startswith(("kitchen-", "kc-"))}
     assert want and kitchen == want
     assert {"kitchen-island", "kitchen-hob", "kc-sink", "kc-fridge"} <= kitchen
+
+
+def test_kitchen_south_wall_runs_2540_from_the_east_wall():
+    east = next(w for w in house.WALLS if w[0] == "g-e")
+    wall = next(w for w in house.WALLS if w[0] == "g-i1")
+    assert east[3][0] == 8166
+    assert 8166 - wall[3][0] == 2540  # HJ, 2 Dec 2026: east wall inner face to the doorway edge
+    fridge = next(b for b in house.BLOCKS if b[0] == "kc-fridge")
+    assert fridge[3][0] - wall[3][0] == 525

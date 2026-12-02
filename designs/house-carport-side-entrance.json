@@ -1764,15 +1764,15 @@
       "material": "wall",
       "size": [
         194,
-        2400,
+        2540,
         3000
       ],
       "at": [
         -10610,
-        3016,
+        2876,
         0
       ],
-      "role": "Interior wall, 194 mm thick, 2 400 mm long (ground floor). Solid section."
+      "role": "Interior wall, 194 mm thick, 2 540 mm long (ground floor). Solid section."
     },
     {
       "id": "house-g-i2-1",
@@ -4115,7 +4115,7 @@
         3401,
         0
       ],
-      "role": "Free-standing fridge 910 wide x 720 deep, 1105-2015 from the east wall (HJ, 2 Dec 2026). GUESS: height 1800. Bare wall continues to the doorway edge at about x 5651; g-i1 ends at 5766, 115 mm short of that."
+      "role": "Free-standing fridge 910 wide x 720 deep, 1105-2015 from the east wall (HJ, 2 Dec 2026). GUESS: height 1800. Bare wall from the fridge (x 6151) to the doorway edge at x 5626, 525 mm (g-i1 is 2540 from the east wall, HJ, 2 Dec 2026)."
     },
     {
       "id": "house-washer",

@@ -173,6 +173,12 @@ BLOCKS = [
      "Chimney through bedroom 3, from the plan symbol."),
     ("hall-wardrobe", GROUND, "Hall wardrobe", [6245, 7874, 8166, 8674], [0, 2400], "fixture",
      "Built-in wardrobe by the front door, 1921 x 800."),
+    ("kitchen-island", GROUND, "Kitchen island", [5470, 284, 6370, 2294], [0, 900], "fixture",
+     "Island from the kitchen wall, 900 x 2010 (HJ, 2 Dec 2026). GUESS: height 900, and position across the room: "
+     "the kitchen-side edge is kept where the 2025 plan photo draws the original 600 wide island."),
+    ("kitchen-hob", GROUND, "Hob", [5800, 1084, 6320, 1954], [900, 915], "appliance",
+     "Starts 800 from the wall and ends 340 from the open end, 330 of counter behind it on the dining side "
+     "(HJ, 2 Dec 2026). So it is 870 long. GUESS: 520 deep."),
     ("washer", UPPER, "Washing machine", [5870, 10700, 6470, 11300], [0, 850], "appliance",
      "Laundry across from the bath. GUESS: exact position."),
 ]

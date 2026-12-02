@@ -3782,6 +3782,40 @@
       "role": "Built-in wardrobe by the front door, 1921 x 800."
     },
     {
+      "id": "house-kitchen-island",
+      "name": "Kitchen island",
+      "group": "House: ground floor",
+      "material": "fixture",
+      "size": [
+        2010,
+        900,
+        900
+      ],
+      "at": [
+        -14166,
+        2720,
+        0
+      ],
+      "role": "Island from the kitchen wall, 900 x 2010 (HJ, 2 Dec 2026). GUESS: height 900, and position across the room: the kitchen-side edge is kept where the 2025 plan photo draws the original 600 wide island."
+    },
+    {
+      "id": "house-kitchen-hob",
+      "name": "Hob",
+      "group": "House: ground floor",
+      "material": "appliance",
+      "size": [
+        870,
+        520,
+        15
+      ],
+      "at": [
+        -13366,
+        3050,
+        900
+      ],
+      "role": "Starts 800 from the wall and ends 340 from the open end, 330 of counter behind it on the dining side (HJ, 2 Dec 2026). So it is 870 long. GUESS: 520 deep."
+    },
+    {
       "id": "house-washer",
       "name": "Washing machine",
       "group": "House: upper floor",

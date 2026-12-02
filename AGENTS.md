@@ -27,7 +27,8 @@ the human is looking; the tools validate and keep undo history.
 - `woodpecker/render.py` — server-side PNG drawings (numpy z-buffer, 5 views)
 - `woodpecker/magpie.py` — one Magpie page per design, rewritten above `## Notes`; background sync in the server; off without `MAGPIE_API_TOKEN`
 - `deploy/` — droplet deploy (port 8514, data in `~/woodpecker/data`, `deploy/deploy.sh`)
-- `woodpecker/ikea.py` — live IKEA search/import through IKEA's unofficial web endpoints (see https://ingmar.dels.ink/ikea-openapi/); imports are saved to `catalog/ikea/`
+- `woodpecker/ikea.py` — IKEA search/import through IKEA's unofficial web endpoints (see https://ingmar.dels.ink/ikea-openapi/), read from the local database first; imports are saved to `catalog/ikea/`. A combination's page lists its sub-products: `plan_combination` lays the modules out (only if they add up to the published size) as a `catalog.py` `assembly` of `sofa` modules; otherwise a labelled block
+- `woodpecker/ikea_db.py` + `ikea_sync.py` — SQLite copy of IKEA data (`.woodpecker/ikea.sqlite`: products from sitemap + search, parsed pages). IKEA blocks the droplet, so it is filled on the Mac with `woodpecker ikea sync` and shipped by `deploy/deploy.sh`. Tests get their own empty database (`tests/conftest.py`)
 - `woodpecker/cutlist.py` — cut list, stock (lumber first-fit, sheets guillotine layouts), bought items, hardware, cost (only given prices), tip check (floor hull)
 - `woodpecker/chat.py` — the viewer's Ask tab: `claude -p` with only the woodpecker tools + web lookup, one resumed session per design
 - `woodpecker/store.py` — the only writer: validated edits, atomic writes, undo history in `.woodpecker/history/`, selection in `.woodpecker/selection.json`

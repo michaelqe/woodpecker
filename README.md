@@ -55,16 +55,42 @@ a printable build sheet (`/print/<design>`).
 price, load limits and source URL. Anything the maker doesn't publish (usually panel
 thickness) is listed under `assumed`, and the viewer shows it.
 
-**IKEA, live.** The product picker and the agent (`wp_ikea_search`, `wp_ikea_import`) search
-IKEA's shop through its unofficial web endpoints (documented at
-https://ingmar.dels.ink/ikea-openapi/). Importing reads the product page: width, depth,
-height, load limits, package weights, materials, price and notes. It saves them as a catalog
-file, so designs keep working if IKEA changes its site. What IKEA does not publish (panel
-thickness, the inside layout) is guessed from the product type and listed in `assumed`;
-edit the file if you measure. Combinations whose label has only two numbers ("147x77 cm")
-are refused: add the plain units instead. The market is Estonia in English; change it with
-`WOODPECKER_IKEA_COUNTRY` / `WOODPECKER_IKEA_LANGUAGE` (e.g. `us` / `en`). These endpoints
-are not a supported API and can break.
+**IKEA.** The product picker and the agent (`wp_ikea_search`, `wp_ikea_import`) use IKEA's
+unofficial web endpoints (documented at https://ingmar.dels.ink/ikea-openapi/), through a local
+copy of IKEA's data (below). Importing reads the product page: width, depth, height, load limits,
+package weights, materials, price and notes. It saves them as a catalog file, so designs keep
+working if IKEA changes its site. What IKEA does not publish (panel thickness, the inside layout)
+is guessed from the product type and listed in `assumed`; edit the file if you measure.
+
+Sofas are not boxes. A combination page (KIVIK with chaise longue) lists the products it is made
+of; each one is read at its published size and drawn as a seating module (feet, base, arms, seat
+cushions, reclined back cushions) or a chaise, placed side by side with the chaise last and arms
+only at the ends of the run. The layout is only used if the pieces add up to IKEA's published
+overall size; otherwise (or for an L-shaped one-piece sofa) you get a labelled block. Put the
+chaise on the other side with the part's `options: {"flip": true}`. A catalog item can also use
+`{"generator": "sofa"}` or `{"generator": "assembly", "modules": [...]}` directly (see
+`wp_catalog_add`). Re-import an item with better geometry using `wp_ikea_import` with
+`refresh=true` (keeps the same catalog id). Combinations whose label has only two numbers
+("147x77 cm") and no listed parts are refused: add the plain units instead. The market is Estonia
+in English; change it with `WOODPECKER_IKEA_COUNTRY` / `WOODPECKER_IKEA_LANGUAGE` (e.g. `us` /
+`en`). These endpoints are not a supported API and can break.
+
+**The local IKEA database.** IKEA refuses product pages to the droplet's data-centre address.
+So search and import read a SQLite copy (`.woodpecker/ikea.sqlite`, or `WOODPECKER_IKEA_DB`) and
+only ask IKEA when it has nothing; whatever IKEA answers is stored. Fill it where IKEA does
+answer, the Mac, then `deploy/deploy.sh` ships a snapshot to the droplet:
+
+```bash
+.venv/bin/woodpecker ikea sync                       # sitemap (all ~26,000 Estonian articles) + furniture searches
+.venv/bin/woodpecker ikea sync --series              # one search per product line: sizes and prices for nearly everything (2,300 searches, about 20 minutes)
+.venv/bin/woodpecker ikea sync --details sofa "tv bench" 994.405.85 --limit 40
+                                                     # product pages (~1 MB each, 1 s apart): needed to import loads, weights and sofa modules
+.venv/bin/woodpecker ikea stats
+```
+
+Pages are fetched only for what you name (the whole shop would be about 25 GB). A product whose
+page is not in the database cannot be fully imported on the droplet; the error says which command
+to run on the Mac. Syncs are resumable and stop if IKEA starts refusing.
 
 For other makers, ask the agent to add the product from the maker's page (`wp_catalog_add`).
 

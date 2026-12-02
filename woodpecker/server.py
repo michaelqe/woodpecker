@@ -242,7 +242,7 @@ class Handler(BaseHTTPRequestHandler):
 
     @route("POST", r"/api/ikea/import")
     def ikea_import(self):
-        self._json(ikea.import_product(str(self._body()["ref"])))
+        self._json(ikea.import_product(str(self._body()["ref"]), bool(self._body().get("refresh"))))
 
     # ---- selection
     @route("GET", r"/api/selection")
@@ -323,11 +323,29 @@ def main(argv=None):
     c.add_argument("name")
     k = sub.add_parser("check", help="print issues and the tip check")
     k.add_argument("name")
+    i = sub.add_parser("ikea", help="the local IKEA database (fill it on the Mac, then deploy)")
+    isub = i.add_subparsers(dest="ikea_cmd", required=True)
+    sy = isub.add_parser("sync", help="fill the database from ikea.com (run where IKEA answers)")
+    sy.add_argument("--urls", action="store_true", help="read IKEA's product sitemap (all article numbers)")
+    sy.add_argument("--sweep", nargs="*", metavar="WORDS",
+                    help="search IKEA for these words (none given: the built-in furniture words)")
+    sy.add_argument("--series", action="store_true", help="one search per product line seen in the sitemap")
+    sy.add_argument("--details", nargs="*", metavar="WORDS",
+                    help="fetch product pages of products matching each of these (quote several words), "
+                         "e.g. sofa \"tv bench\" 994.405.85")
+    sy.add_argument("--limit", type=int, default=25, help="most product pages to fetch per --details (default 25)")
+    sy.add_argument("--delay", type=float, default=1.0, help="seconds between product pages (default 1)")
+    sy.add_argument("--max-age", type=float, default=None, help="also refetch pages older than this many days")
+    isub.add_parser("stats", help="what the database holds")
+    ex = isub.add_parser("export", help="write a consistent copy of the database (for deploy)")
+    ex.add_argument("dest")
     args = ap.parse_args(argv)
     if args.cmd == "serve":
         serve(args.host, args.port)
     elif args.cmd == "cutlist":
         print(format_cutlist(store.load(args.name)))
+    elif args.cmd == "ikea":
+        ikea_cli(args)
     elif args.cmd == "check":
         d = store.load(args.name)
         for i in d.issues:
@@ -338,6 +356,28 @@ def main(argv=None):
         print(f"mass {st.get('total_mass_kg')} kg, centre of gravity {st.get('cog_mm')}")
         for k_, t in st.get("tip", {}).items():
             print(f"  tips {k_:<8} at {t['tip_angle_deg']:>5}°  push at top {t['push_at_top_kg']} kg")
+
+
+def ikea_cli(args) -> None:
+    from . import ikea_db, ikea_sync
+    if args.ikea_cmd == "stats":
+        print(json.dumps(ikea_db.stats(), indent=2))
+    elif args.ikea_cmd == "export":
+        print(ikea_db.export(Path(args.dest)))
+    elif args.ikea_cmd == "sync":
+        nothing_chosen = not (args.urls or args.series or args.sweep is not None or args.details is not None)
+        try:
+            if args.urls or nothing_chosen:
+                ikea_sync.sync_urls()
+            if args.sweep is not None or nothing_chosen:
+                ikea_sync.sweep(args.sweep or ikea_sync.DEFAULT_SWEEP)
+            if args.series:
+                ikea_sync.sweep_series()
+            for words in args.details or ():
+                ikea_sync.fetch_pages(words, args.limit, args.delay, args.max_age)
+        except ikea_sync.Blocked as e:
+            raise SystemExit(f"stopped: {e}")
+        print(json.dumps(ikea_db.stats(), indent=2))
 
 
 def format_cutlist(d) -> str:

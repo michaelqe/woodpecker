@@ -7,6 +7,9 @@
 # Data: ~/woodpecker/data (designs, catalog, chat, undo history, Magpie page ids) is the
 # shared copy both users see. designs/ and catalog/ from the repo are copied in only
 # where a file does not exist yet, so nothing edited on the site is overwritten.
+# IKEA: IKEA refuses product pages to the droplet, so the server reads a local copy of IKEA's data
+# (.woodpecker/ikea.sqlite). If the Mac has one (`woodpecker ikea sync`), a consistent snapshot of it
+# replaces the droplet's copy on every deploy.
 # First time: also writes ~/woodpecker/.env (Magpie token read from ~/magpie/.env on the
 # droplet itself) and asks you to run `sudo ~/woodpecker/deploy/install.sh` there.
 #
@@ -44,6 +47,18 @@ echo "deploy: new example designs and catalog items → $REMOTE/data (existing f
 ssh "${SSH_OPTS[@]}" "$HOST" "mkdir -p $REMOTE/data/designs $REMOTE/data/catalog"
 rsync -az --ignore-existing -e "$RSH" --exclude '.DS_Store' designs/ "$HOST:$REMOTE/data/designs/"
 rsync -az --ignore-existing -e "$RSH" --exclude '.DS_Store' catalog/ "$HOST:$REMOTE/data/catalog/"
+
+IKEA_DB="${WOODPECKER_IKEA_DB:-$ROOT/.woodpecker/ikea.sqlite}"
+if [[ -f "$IKEA_DB" && -x "$ROOT/.venv/bin/woodpecker" ]]; then
+  SNAP_DIR="$(mktemp -d)"
+  trap 'rm -rf "$SNAP_DIR"' EXIT
+  WOODPECKER_IKEA_DB="$IKEA_DB" "$ROOT/.venv/bin/woodpecker" ikea export "$SNAP_DIR/ikea.sqlite" >/dev/null
+  echo "deploy: IKEA database ($(du -h "$SNAP_DIR/ikea.sqlite" | cut -f1)) → $REMOTE/data/.woodpecker"
+  ssh "${SSH_OPTS[@]}" "$HOST" "mkdir -p $REMOTE/data/.woodpecker"
+  rsync -az -e "$RSH" "$SNAP_DIR/ikea.sqlite" "$HOST:$REMOTE/data/.woodpecker/ikea.sqlite"
+else
+  echo "deploy: no local IKEA database (run: .venv/bin/woodpecker ikea sync); the droplet keeps its own" >&2
+fi
 
 ssh "${SSH_OPTS[@]}" "$HOST" "set -e
   cd $REMOTE

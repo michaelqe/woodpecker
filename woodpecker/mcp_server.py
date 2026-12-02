@@ -287,14 +287,18 @@ def wp_catalog_add(item: dict) -> dict:
     geometry: {"generator": "cube_grid", "cols", "rows", "panel"} (KALLAX-style),
     {"generator": "carcass", "panel", "back", "shelves", "partitions", "plinth"}
     (BILLY/BESTÅ-style), {"generator": "table", "top", "leg"} (top on 4 legs), or
-    {"generator": "block"} (a solid box)."""
+    {"generator": "block"} (a solid box), {"generator": "sofa", "arms", "arm_w", "seats",
+    "seat_height", "seat_depth"} (one upholstered module), or {"generator": "assembly",
+    "modules": [{"sub", "name", "size", "at", "geometry"}]} (modules, each with its own
+    recipe, placed in one frame)."""
     return catalog.add(item)
 
 
 @mcp.tool()
 def wp_ikea_search(q: str) -> dict:
-    """Live search of IKEA's shop (country from WOODPECKER_IKEA_COUNTRY, default ee) via its
-    unofficial web endpoints. Returns article numbers, names, IKEA's size label (W x D x H),
+    """Search IKEA's products (country from WOODPECKER_IKEA_COUNTRY, default ee). Reads Woodpecker's
+    local copy of IKEA's data first (IKEA blocks the server's address); asks IKEA's unofficial web
+    endpoints only when the copy has nothing for the query. Returns article numbers, names, IKEA's size label (W x D x H),
     price, product URL, and `in_catalog` (local catalog id if already imported). Pass the
     article (or URL) to wp_ikea_import to use one in a design."""
     cc, lang = ikea.market()
@@ -302,14 +306,18 @@ def wp_ikea_search(q: str) -> dict:
 
 
 @mcp.tool()
-def wp_ikea_import(ref: str) -> dict:
+def wp_ikea_import(ref: str, refresh: bool = False) -> dict:
     """Import one IKEA product into the local catalog from its product page: published
     width/depth/height, load limits, package weights, materials, price and notes. ref is
     an article number ("202.758.14"), item number or product URL. Internal structure (panel
     thickness, shelves) is guessed by product type and listed in `assumed`; refine it with
-    wp_catalog_add if the human measures. Products already in the catalog are kept as they are.
+    wp_catalog_add if the human measures. Products already in the catalog are kept as they are,
+    unless refresh=true (fetch again and replace it, e.g. to pick up better geometry). Sofas and
+    other combinations are built from the modules IKEA lists, each at its published size (a
+    chaise section next to a 3-seat frame, with arms, cushions and feet), not as a box; add
+    options {"flip": true} to a part to put the chaise on the other side.
     Returns the catalog id to use as a part's `component`."""
-    return ikea.import_product(ref)
+    return ikea.import_product(ref, refresh)
 
 
 @mcp.tool()

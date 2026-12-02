@@ -124,18 +124,27 @@ def test_explicit_cutouts():
 
 # ---------------------------------------------------------------- catalog
 
+def _solids(item):
+    from woodpecker import model
+    out = []
+    for p in catalog.generate(item, {}):
+        solid, _, _ = model._shape_solid(p, {}, tuple(p["size"]) if "size" in p else None)
+        out.append(solid.transformed(g.translate(*p.get("at", (0, 0, 0)))))
+    return out
+
+
 def test_catalog_generators_fill_the_published_size(home):
     for item in [i for i in catalog.all_items().values() if not i.get("reference")]:  # furniture, not cars
-        panels = catalog.generate(item, {})
-        lo = [min(p["at"][k] for p in panels) for k in range(3)]
-        hi = [max(p["at"][k] + p["size"][k] for p in panels) for k in range(3)]
-        assert lo == [0, 0, 0], item["id"]
-        assert hi == pytest.approx(item["size"]), item["id"]
+        bounds = [s.bounds() for s in _solids(item)]
+        lo = [min(b[0][k] for b in bounds) for k in range(3)]
+        hi = [max(b[1][k] for b in bounds) for k in range(3)]
+        assert lo == pytest.approx([0, 0, 0], abs=0.01), item["id"]
+        assert hi == pytest.approx(item["size"], abs=0.1), item["id"]
 
 
 def test_catalog_panels_do_not_overlap(home):
     for item in [i for i in catalog.all_items().values() if not i.get("reference")]:  # furniture, not cars
-        solids = [g.box_solid(tuple(p["size"])).transformed(g.translate(*p["at"])) for p in catalog.generate(item, {})]
+        solids = _solids(item)
         for i, a in enumerate(solids):
             for b in solids[i + 1:]:
                 assert g.penetration(a, b) <= 0.01, item["id"]

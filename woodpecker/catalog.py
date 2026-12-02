@@ -111,6 +111,10 @@ def generate(item: dict, options: dict) -> list[dict]:
         return _table(W, D, H, float(geo.get("top", 40)), float(geo.get("leg", 50)))
     if gen == "vehicle":
         return _vehicle(W, D, H, geo)
+    if gen == "sofa":
+        return _sofa(W, D, H, geo, item.get("color"))
+    if gen == "assembly":
+        return _assembly(item, geo)
     if gen == "block":
         return [_p("body", "Body", [W, D, H], [0, 0, 0])]
     raise DesignError(f"catalog {item.get('id')}: unknown generator {gen!r}")
@@ -255,3 +259,133 @@ def _vehicle(W, L, H, v):
                           "color": v.get("rim_color", "#9aa0a6")})
     del sill
     return parts
+
+
+# ---------------------------------------------------------------- seating
+
+def _mix(hex_color: str | None, k: float) -> str | None:
+    """Lighten (k > 0) or darken (k < 0) a #rrggbb colour."""
+    if not hex_color or not re.match(r"^#[0-9a-fA-F]{6}$", hex_color):
+        return None
+    rgb = [int(hex_color[i:i + 2], 16) for i in (1, 3, 5)]
+    target = 255 if k > 0 else 0
+    return "#" + "".join(f"{round(c + (target - c) * abs(k)):02x}" for c in rgb)
+
+
+def _prism_x(sub, name, profile, x0, length, color=None):
+    """Convex (y, z) profile extruded along x from x0."""
+    p = {"sub": sub, "name": name, "shape": "prism", "axis": "x",
+         "profile": [[round(a, 1), round(b, 1)] for a, b in profile],
+         "length": round(length, 1), "at": [round(x0, 1), 0, 0]}
+    if length <= 0:
+        raise DesignError(f"catalog panel {sub} has non-positive length")
+    if color:
+        p["color"] = color
+    return p
+
+
+def _sofa(W, D, H, g, color):
+    """One upholstered seating module (sofa, armchair, chaise section) as separate pieces: feet,
+    base, arms, deck, back frame, seat cushions and reclined back cushions. x = width, y = depth
+    (front y = 0, back at y = D), z = up.
+
+    Sizes the maker publishes: W, D, H, seat_height, seat_depth and (for arm width) seat width.
+    Everything else here is a proportion, listed in the item's `assumed`:
+    arms: "both" | "left" | "right" | "none" (an arm is left out where the next module joins);
+    arm_w, seats (cushions across), seat_height, seat_depth, leg_h, cushion (seat cushion
+    thickness), arm_up (arm top above the seat), lean (how far the back cushion tilts back),
+    back_frame (thickness of the back frame behind the back cushions)."""
+    arms = g.get("arms", "both")
+    if arms not in ("both", "left", "right", "none"):
+        raise DesignError("sofa arms: both, left, right or none")
+    arm_w = float(g.get("arm_w", 200))
+    arm_l = arm_w if arms in ("both", "left") else 0.0
+    arm_r = arm_w if arms in ("both", "right") else 0.0
+    seat_h = float(g.get("seat_height", 450))
+    seat_d = float(g.get("seat_depth", D * 0.6))
+    cush = float(g.get("cushion", 150))
+    leg_h = float(g.get("leg_h", 80))
+    frame_t = float(g.get("back_frame", 80))
+    lean = float(g.get("lean", 80))
+    arm_top = min(H, seat_h + float(g.get("arm_up", 190)))
+    if not (leg_h + 40 < seat_h - cush < seat_h < H):
+        raise DesignError("sofa: need leg_h + 40 < seat_height - cushion < seat_height < height")
+    if seat_d + frame_t + lean + 60 > D:
+        raise DesignError("sofa: seat depth leaves no room for the back (seat_depth + back_frame + lean + 60 > depth)")
+    x0, x1 = arm_l, W - arm_r
+    seat_w = x1 - x0
+    if seat_w <= 100:
+        raise DesignError("sofa: the arms leave no seat")
+    n = max(1, int(g.get("seats", max(1, round(seat_w / 600)))))
+    base_top = seat_h - cush
+    soft = _mix(color, 0.12)
+    dark = _mix(color, -0.25)
+    parts = []
+
+    legs = [(30, 30), (W - 30, 30), (30, D - 30), (W - 30, D - 30)]
+    if W > 1500:
+        legs += [(W / 2, 30), (W / 2, D - 30)]
+    for i, (lx, ly) in enumerate(legs):
+        parts.append({"sub": f"leg_{i + 1}", "name": "Foot", "shape": "cylinder", "axis": "z",
+                      "size": [50, 50, round(leg_h, 1)], "at": [round(lx - 25, 1), round(ly - 25, 1), 0],
+                      "color": "#3a3633"})
+    parts.append(_p("base", "Base", [seat_w, D, base_top - leg_h], [x0, 0, leg_h]))
+    parts[-1]["color"] = dark
+
+    def arm(sub, name, xa, w):
+        r = min(30.0, w / 4)
+        prof = [(0, leg_h), (D, leg_h), (D, arm_top - r), (D - r, arm_top), (r, arm_top), (0, arm_top - r)]
+        parts.append(_prism_x(sub, name, prof, xa, w, color))
+    if arm_l:
+        arm("arm_l", "Arm, left", 0, arm_l)
+    if arm_r:
+        arm("arm_r", "Arm, right", W - arm_r, arm_r)
+
+    deck_y1 = D - frame_t
+    parts.append(_p("deck", "Seat deck", [seat_w, deck_y1 - seat_d, cush], [x0, seat_d, base_top]))
+    parts[-1]["color"] = dark
+    parts.append(_p("back_frame", "Back frame", [seat_w, frame_t, H - 100 - base_top], [x0, deck_y1, base_top]))
+    parts[-1]["color"] = dark
+
+    cw = seat_w / n
+    bt = D - seat_d - frame_t - lean
+    r = min(30.0, cush / 4)
+    for i in range(n):
+        xa = x0 + i * cw + 2
+        tag = f"_{i + 1}" if n > 1 else ""
+        label = f" {i + 1}" if n > 1 else ""
+        seat = [(0, base_top), (seat_d, base_top), (seat_d, seat_h - r), (seat_d - r, seat_h),
+                (r, seat_h), (0, seat_h - r)]
+        parts.append(_prism_x(f"seat{tag}", f"Seat cushion{label}", seat, xa, cw - 4, soft))
+        back = [(seat_d, seat_h), (seat_d + bt, seat_h), (seat_d + bt + lean, H), (seat_d + lean, H)]
+        parts.append(_prism_x(f"back{tag}", f"Back cushion{label}", back, xa, cw - 4, soft))
+    return parts
+
+
+def _assembly(item, g):
+    """Several modules in one frame (a sectional, a kitchen run): each module is
+    {"sub", "name", "size": [W, D, H], "at": [x, y, z], "geometry": {...}} and is generated by its own
+    recipe, then shifted by `at`. Option flip: mirror left-right (a chaise on the other side)."""
+    mods = g.get("modules") or []
+    if not mods:
+        raise DesignError("assembly needs modules")
+    W = float(item["size"][0])
+    flip = bool(g.get("flip"))
+    swap = {"left": "right", "right": "left"}
+    out = []
+    for m in mods:
+        for k in ("sub", "size", "at", "geometry"):
+            if k not in m:
+                raise DesignError(f"assembly module needs {k}")
+        geo = dict(m["geometry"])
+        mx, my, mz = (float(v) for v in m["at"])
+        if flip:
+            geo["arms"] = swap.get(geo.get("arms", "both"), geo.get("arms", "both"))
+            mx = W - mx - float(m["size"][0])
+        sub_item = {"id": f"{item.get('id', 'x')}/{m['sub']}", "size": m["size"], "geometry": geo,
+                    "color": item.get("color")}
+        for pn in generate(sub_item, {}):
+            at = pn.get("at", [0, 0, 0])
+            out.append({**pn, "sub": f"{m['sub']}_{pn['sub']}", "name": f"{m.get('name', m['sub'])}: {pn['name']}",
+                        "at": [round(at[0] + mx, 2), round(at[1] + my, 2), round(at[2] + mz, 2)]})
+    return out

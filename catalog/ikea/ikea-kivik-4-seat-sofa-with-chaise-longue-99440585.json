@@ -5,7 +5,7 @@
   "name": "KIVIK 4-seat sofa with chaise longue, Tibbleby beige/grey, 318x163x83 cm",
   "article": "994.405.85",
   "url": "https://www.ikea.com/ee/en/p/kivik-4-seat-sofa-with-chaise-longue-tibbleby-beige-grey-s99440585/",
-  "retrieved": "2026-11-22",
+  "retrieved": "2026-11-23",
   "source": "ikea.com product page (unofficial endpoints)",
   "price": {
     "amount": 619.0,
@@ -30,12 +30,82 @@
   "notes": [
     "IKEA of Sweden AB SE-343 81 Älmhult, IKEA.com"
   ],
+  "contains": [
+    {
+      "article": "005.193.61",
+      "name": "KIVIK 3-seat sofa frame",
+      "size": [
+        2280.0,
+        950.0,
+        830.0
+      ],
+      "url": "https://www.ikea.com/ee/en/p/kivik-3-seat-sofa-frame-00519361/"
+    },
+    {
+      "article": "405.193.78",
+      "name": "KIVIK Frame chaise longue section",
+      "size": [
+        900.0,
+        1630.0,
+        830.0
+      ],
+      "url": "https://www.ikea.com/ee/en/p/kivik-frame-chaise-longue-section-40519378/"
+    }
+  ],
   "geometry": {
-    "generator": "block"
+    "generator": "assembly",
+    "modules": [
+      {
+        "sub": "m1",
+        "name": "3-seat sofa frame",
+        "size": [
+          2280.0,
+          950.0,
+          830.0
+        ],
+        "at": [
+          0.0,
+          680.0,
+          0
+        ],
+        "geometry": {
+          "generator": "sofa",
+          "arms": "left",
+          "seat_height": 450.0,
+          "seat_depth": 600.0,
+          "arm_w": 240
+        }
+      },
+      {
+        "sub": "m2",
+        "name": "Frame chaise longue section",
+        "size": [
+          900.0,
+          1630.0,
+          830.0
+        ],
+        "at": [
+          2280.0,
+          0.0,
+          0
+        ],
+        "geometry": {
+          "generator": "sofa",
+          "arms": "right",
+          "seat_height": 450.0,
+          "seat_depth": 1240.0,
+          "arm_w": 240,
+          "seats": 1
+        }
+      }
+    ]
   },
   "assumed": [
-    "drawn as a solid block of the published size",
-    "measurements from IKEA's page in another country (https://www.ikea.com/fi/en/p/kivik-4-seat-sofa-with-chaise-longue-tibbleby-beige-grey-s99440585/): the home market's page publishes none for this article"
+    "drawn as the modules IKEA lists for this combination, each at its published size: KIVIK 3-seat sofa frame 228x95x83 cm; KIVIK Frame chaise longue section 90x163x83 cm",
+    "the arrangement is inferred, not published: modules side by side, chaise/corner last, backs in line; the result matches IKEA's overall size. Use options {\"flip\": true} for the chaise on the left",
+    "arms only at the two ends of the run (as in IKEA's photos)",
+    "arm width from IKEA's published seat width",
+    "feet 80 mm, seat cushion 150 mm, arm top 190 mm above the seat and back lean 80 mm are not published; cushions are drawn as one piece per seat position, without piping or sag"
   ],
   "color": "#9a9a96"
 }

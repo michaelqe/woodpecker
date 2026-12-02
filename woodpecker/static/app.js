@@ -673,7 +673,7 @@ async function openCatalog() {
       try {
         const r = await api(`/api/ikea?q=${encodeURIComponent(q)}`);
         if (seq !== ikeaSeq) return;
-        $("#ikeaHead").textContent = `From IKEA (${r.market.split("/")[0].toUpperCase()}, live)`;
+        $("#ikeaHead").textContent = `From IKEA (${r.market.split("/")[0].toUpperCase()})`;
         box.innerHTML = r.results.length ? r.results.map((h) => `
           <div class="cat" ${h.in_catalog ? `data-cat="${esc(h.in_catalog)}"` : `data-ikea="${esc(h.item_no)}"`}>
             ${h.image ? `<img src="${esc(h.image)}" alt="" loading="lazy">` : ""}

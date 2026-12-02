@@ -179,3 +179,177 @@ def test_blocked_server_imports_from_search_or_explains(home, monkeypatch):
     monkeypatch.setattr(ikea, "_safe_search", lambda q: [{**hit, "size_text": "", "size_mm": None}])
     with pytest.raises(DesignError, match="blocks its product pages from this server"):
         ikea.import_product("202.758.14")
+
+
+# ---------------------------------------------------------------- sectionals (KIVIK 994.405.85, published 2026-11-23)
+
+SOFA_FRAME = {"item_no": "00519361", "article": "005.193.61", "name": "KIVIK", "type": "3-seat sofa frame", "url": "u1",
+              "measurements": {"Depth": 950.0, "Height": 830.0, "Seat depth": 600.0, "Seat height": 450.0,
+                               "Seat width": 1800.0, "Width": 2280.0}}
+CHAISE = {"item_no": "40519378", "article": "405.193.78", "name": "KIVIK", "type": "Frame chaise longue section", "url": "u2",
+          "measurements": {"Depth": 1630.0, "Height": 830.0, "Seat depth": 1240.0, "Seat height": 450.0,
+                           "Width": 900.0}}
+COVER = {"item_no": "00526899", "article": "005.268.99", "name": "KIVIK", "type": "Cover for chaise longue", "url": "u3",
+         "measurements": {}}
+TOTAL = (3180.0, 1630.0, 830.0)
+PARENT = {"Max. width": 3180.0, "Height": 830.0, "Min. depth": 950.0, "Max. depth": 1630.0}
+
+
+def _solid_bounds(item, options=None):
+    from woodpecker import model
+    from woodpecker import geometry as g
+    out = []
+    for p in catalog.generate(item, options or {}):
+        s, _, _ = model._shape_solid(p, {}, tuple(p["size"]) if "size" in p else None)
+        out.append((p, s.transformed(g.translate(*p.get("at", (0, 0, 0)))).bounds()))
+    return out
+
+
+def test_sectional_is_modules_not_a_box():
+    geo, assumed, contains, size = ikea.plan_combination([CHAISE, COVER, SOFA_FRAME], *TOTAL, PARENT)
+    assert geo["generator"] == "assembly"
+    m1, m2 = geo["modules"]
+    # the chaise goes last, to the right, back-aligned with the sofa part
+    assert m1["size"] == [2280.0, 950.0, 830.0] and m1["at"] == [0, 680.0, 0] and m1["geometry"]["arms"] == "left"
+    assert m2["size"] == [900.0, 1630.0, 830.0] and m2["at"] == [2280.0, 0.0, 0] and m2["geometry"]["arms"] == "right"
+    assert m1["geometry"]["arm_w"] == 240 and m2["geometry"]["seats"] == 1  # arm width from the published seat width
+    assert [c["article"] for c in contains] == ["005.193.61", "405.193.78"]  # the cover is not a module
+    assert any("inferred" in a for a in assumed)
+
+
+def test_sectional_fills_published_size_and_flips():
+    geo, assumed, contains, size = ikea.plan_combination([SOFA_FRAME, CHAISE], *TOTAL, PARENT)
+    item = {"id": "t", "size": list(TOTAL), "geometry": geo, "color": "#9a9a96"}
+    panels = _solid_bounds(item)
+    assert len(panels) > 15  # arms, cushions, feet, ... not one block
+    lo = [min(b[0][k] for _, b in panels) for k in range(3)]
+    hi = [max(b[1][k] for _, b in panels) for k in range(3)]
+    assert lo == pytest.approx([0, 0, 0], abs=0.01) and hi == pytest.approx(TOTAL, abs=0.1)
+    chaise_x = [b[0][0] for p, b in panels if p["sub"].startswith("m2_seat")]
+    assert min(chaise_x) > 2280  # chaise cushion is right of the sofa part
+    flipped = _solid_bounds(item, {"flip": True})
+    chaise_x = [b[1][0] for p, b in flipped if p["sub"].startswith("m2_seat")]
+    assert max(chaise_x) < 900 + 1  # now on the left
+    arms = {p["sub"] for p, _ in flipped if "_arm_" in p["sub"]}
+    assert arms == {"m1_arm_r", "m2_arm_l"}
+
+
+def test_combination_that_does_not_add_up_is_not_drawn_wrong():
+    # pieces whose sizes do not sum to the published size: no assembly, the caller falls back
+    assert ikea.plan_combination([SOFA_FRAME, CHAISE], 4000.0, 1630.0, 830.0, PARENT) is None
+    assert ikea.plan_combination([SOFA_FRAME], *TOTAL, PARENT) is None
+
+
+def test_l_shaped_sofa_without_parts_stays_a_labelled_block():
+    geo, assumed = ikea.guess_geometry("KIVIK", "4-seat sofa with chaise longue", "u", *TOTAL, PARENT)
+    assert geo == {"generator": "block"} and "L-shaped" in assumed[0]
+
+
+def test_plain_sofa_is_a_sofa_module():
+    geo, assumed = ikea.guess_geometry("KIVIK", "3-seat sofa frame", "u", 2280, 950, 830, SOFA_FRAME["measurements"])
+    assert geo["generator"] == "sofa" and geo["arms"] == "both" and geo["arm_w"] == 240
+    assert geo["seat_height"] == 450 and geo["seat_depth"] == 600
+
+
+def test_sofa_generator_rejects_impossible_recipes():
+    item = {"id": "x", "size": [1000, 500, 800], "geometry": {"generator": "sofa", "seat_depth": 480}}
+    with pytest.raises(DesignError):
+        catalog.generate(item, {})
+    item["geometry"] = {"generator": "sofa", "arms": "sideways"}
+    with pytest.raises(DesignError):
+        catalog.generate(item, {})
+
+
+def test_subproducts_are_read_from_the_page():
+    page = ('<script>var utag_data = {"product_ids":["99440585"],"subproducts":"00519361,40519378,00526899"}</script>')
+    d = ikea.parse_product_page(page, "x", "99440585")
+    assert d["subproducts"] == ["00519361", "40519378", "00526899"]
+    other = ikea.parse_product_page(page, "x", "12345678")  # a page about some other product
+    assert "subproducts" not in other
+
+
+def test_import_refresh_replaces(home, offline):
+    first = ikea.import_product("202.758.14")
+    path = next((home / "catalog").rglob(f"{first['id']}.json"))
+    before = len(list((home / "catalog").rglob("*.json")))
+    path.write_text(path.read_text().replace('"retrieved"', '"stale": 1, "retrieved"'))
+    assert ikea.import_product("202.758.14")["already_in_catalog"]
+    assert "stale" in path.read_text()
+    again = ikea.import_product("202.758.14", refresh=True)
+    assert "stale" not in path.read_text() and again["id"] == first["id"]
+    assert len(list((home / "catalog").rglob("*.json"))) == before  # replaced, not duplicated
+
+
+def test_unknown_page_layout_is_no_data_not_a_crash():
+    odd = '<script type="text/hydrate">{"0": {"loaderData": {"productInformationSectionProps": {}}}}</script>'
+    d = ikea.parse_product_page(odd, "x", "20275814")
+    assert not d["page_data"] and d["measurements"] == {}
+
+
+# ---------------------------------------------------------------- modular sofas with separate armrests (JÄTTEBO-like)
+
+def _piece(no, typ, w, d, h, **extra):
+    return {"item_no": no, "article": ikea.article(no), "name": "JAETTEBO", "type": typ, "url": f"u{no}",
+            "measurements": {"Width": w, "Depth": d, "Height": h, **extra}}
+
+
+def test_untyped_pieces_take_their_type_from_the_page_list():
+    nameless = {**SOFA_FRAME, "type": ""}
+    sub = {"00519361": {"type": "3-seat sofa", "qty": 1}, "40519378": {"type": "chaise longue section", "qty": 1}}
+    # the combination's own type says it is seating; a piece with no type is still a module
+    plan = ikea.plan_combination([nameless, CHAISE], *TOTAL, PARENT, sub, "4-seat sofa with chaise longue")
+    assert plan and [m["size"][0] for m in plan[0]["modules"]] == [2280.0, 900.0]
+
+
+def test_quantities_armrests_and_chaise_side():
+    seat = _piece("60000001", "1-seat module", 950, 950, 710, **{"Seat height": 460})
+    chaise = _piece("60000002", "chaise longue module, left", 950, 1600, 710, **{"Seat depth": 1340, "Seat height": 460})
+    arm = _piece("60000003", "Armrest", 250, 950, 690)
+    cover = _piece("60000004", "Cover chaise longue module, left", 0, 0, 0)
+    cover["measurements"] = {}
+    sub = {"60000001": {"type": "1-seat module", "qty": 2}, "60000002": {"type": "chaise longue module, left", "qty": 1},
+           "60000003": {"type": "armrest", "qty": 1}, "60000004": {"type": "cover chaise longue module, left", "qty": 1}}
+    # two seats + chaise (left) + one armrest: 950 * 3 + 250 = 3100 wide, 1600 deep
+    geo, assumed, contains, size = ikea.plan_combination(
+        [seat, chaise, arm, cover], 3100, 1600, 710, {}, sub, "4-seat modular sofa with chaise longue")
+    mods = geo["modules"]
+    assert size == [3100.0, 1600.0, 710.0]
+    assert [m["size"][0] for m in mods] == [950.0, 950.0, 1200.0]  # chaise first (left); the armrest joins the last seat
+    assert [m["geometry"]["arms"] for m in mods] == ["none", "none", "right"]
+    assert mods[2]["geometry"]["arm_w"] == 250 and mods[0]["at"][1] == 0 and mods[1]["at"][1] == 650.0
+    assert [c["qty"] for c in contains] == [2, 1, 1] or sorted(c["qty"] for c in contains) == [1, 1, 2]
+    # the same pieces with the wrong overall size are not drawn
+    assert ikea.plan_combination([seat, chaise, arm], 2900, 1600, 710, {}, sub, "sofa") is None
+    # a catalog entry made of it is valid and fills its size
+    geo2 = ikea.plan_combination([seat, chaise, arm], 3100, 1600, 710, {}, sub, "sofa")
+    item = {"id": "t", "size": [3100, 1600, 710], "geometry": geo2[0], "color": "#9a9a96"}
+    hi = [max(b[1][k] for _, b in _solid_bounds(item)) for k in range(3)]
+    assert hi == pytest.approx([3100, 1600, 710], abs=0.1)
+
+
+def test_non_seating_parent_is_never_planned():
+    assert ikea.plan_combination([SOFA_FRAME, CHAISE], *TOTAL, PARENT, None, "shelving unit") is None
+
+
+def test_page_list_of_pieces_is_parsed():
+    props = {"product": {"itemNo": "99607735", "subProducts": [
+        {"itemNo": "60528923", "typeName": "chaise longue module, left", "quantity": 1},
+        {"itemNo": "60528918", "typeName": "armrest", "quantity": 2}]}}
+    page = '<script type="text/hydrate">' + json.dumps(
+        {"0": {"loaderData": {"pageProps": {**props, "productInformationSectionProps": {}}}}}) + "</script>"
+    d = ikea.parse_product_page(page, "x", "99607735")
+    assert d["sub_info"]["60528918"] == {"type": "armrest", "qty": 2}
+    assert d["subproducts"] == ["60528923", "60528918"]
+
+
+def test_no_published_size_means_no_guessed_layout():
+    seat = _piece("60000001", "1-seat module", 950, 950, 710)
+    chaise = _piece("60000002", "chaise longue module, left", 950, 1600, 710)
+    sub = {"60000001": {"type": "1-seat module", "qty": 2}, "60000002": {"type": "chaise longue module, left", "qty": 1}}
+    assert ikea.plan_combination([seat, chaise], None, None, None, {}, sub, "3-seat sofa") is None
+    assert ikea.plan_combination([seat, chaise], 2850, 1600, 710, {}, sub, "3-seat sofa")  # a published size checks it
+    mattress = _piece("60000009", "Foam mattress", 2000, 1400, 120)
+    frame = _piece("60000010", "Frame 2-seat sofa-bed", 1820, 930, 820)
+    sub2 = {"60000009": {"type": "foam mattress", "qty": 1}, "60000010": {"type": "frame 2-seat sofa-bed", "qty": 1}}
+    # the mattress is not a seat module; one piece is left, which is not a combination
+    assert ikea.plan_combination([frame, mattress], 1820, 930, 820, {}, sub2, "2-seat sofa-bed") is None

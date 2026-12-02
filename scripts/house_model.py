@@ -56,7 +56,7 @@ WALLS = [
     ("g-n", GROUND, "North wall by the kitchen", [2750, 0, 8450, 284], [
         dict(t="w", a=3634, b=4634, name="Kitchen window")]),
     ("g-e", GROUND, "East wall", [8166, 0, 8450, 14450], [
-        dict(t="w", a=891, b=2891, name="Kitchen window"),
+        dict(t="w", a=891, b=2891, sill=965, head=2035, name="Kitchen window"),
         dict(t="w", a=4382, b=5282, name="Hall window"),
         dict(t="d", a=6683, b=7687, name="Front door"),
         dict(t="w", a=10147, b=11059, name="Sink room window")]),
@@ -173,12 +173,32 @@ BLOCKS = [
      "Chimney through bedroom 3, from the plan symbol."),
     ("hall-wardrobe", GROUND, "Hall wardrobe", [6245, 7874, 8166, 8674], [0, 2400], "fixture",
      "Built-in wardrobe by the front door, 1921 x 800."),
-    ("kitchen-island", GROUND, "Kitchen island", [5470, 284, 6370, 2294], [0, 900], "fixture",
-     "Island from the kitchen wall, 900 x 2010 (HJ, 2 Dec 2026). GUESS: height 900, and position across the room: "
-     "the kitchen-side edge is kept where the 2025 plan photo draws the original 600 wide island."),
-    ("kitchen-hob", GROUND, "Hob", [5800, 1084, 6320, 1954], [900, 915], "appliance",
+    ("kitchen-island", GROUND, "Kitchen island", [5616, 284, 6516, 2294], [0, 900], "fixture",
+     "Island from the north wall, 900 x 2010, parallel to the east counter; 1050 clear gap to the front of "
+     "the east counter (HJ, 2 Dec 2026). Height 900 (HJ)."),
+    ("kitchen-hob", GROUND, "Hob", [5946, 1084, 6466, 1954], [900, 915], "appliance",
      "Starts 800 from the wall and ends 340 from the open end, 330 of counter behind it on the dining side "
      "(HJ, 2 Dec 2026). So it is 870 long. GUESS: 520 deep."),
+    ("kc-oven", GROUND, "Oven cabinet", [7566, 284, 8166, 904], [0, 900], "fixture",
+     "Window-wall run, 600 deep, 0-620 from the north wall (HJ, 2 Dec 2026). Facing the window, left."),
+    ("kc-counter-1", GROUND, "Counter", [7566, 904, 8166, 1544], [0, 900], "fixture",
+     "Window-wall counter, 620-1260 from the north wall (HJ, 2 Dec 2026)."),
+    ("kc-sink", GROUND, "Sink basin", [7566, 1544, 8166, 1884], [0, 900], "fixture",
+     "Sink basin 340 wide, 1260-1600; lines up with the Kitchen window (HJ, 2 Dec 2026). Drawn as a plain block."),
+    ("kc-counter-2", GROUND, "Counter", [7566, 1884, 8166, 1929], [0, 900], "fixture",
+     "Strip of counter, 1600-1645 (HJ, 2 Dec 2026)."),
+    ("kc-drainer", GROUND, "Mini drainer", [7566, 1929, 8166, 2089], [0, 900], "fixture",
+     "Mini drainer 160 wide, 1645-1805 (HJ, 2 Dec 2026). Drawn as a plain block."),
+    ("kc-counter-3", GROUND, "Counter", [7566, 2089, 8166, 3205], [0, 900], "fixture",
+     "Counter from the drainer to the corner, 1805-2925; the run goes on to the south wall (HJ, 2 Dec 2026)."),
+    ("kc-corner", GROUND, "Corner counter", [7566, 3205, 8166, 3840], [0, 900], "fixture",
+     "Corner where the window-wall counter meets the return along the south wall (HJ, 2 Dec 2026)."),
+    ("kc-return", GROUND, "Counter return", [7061, 3205, 7566, 3840], [0, 900], "fixture",
+     "Counter along the south wall, 635 deep from the wall, 0-1105 from the east wall (HJ, 2 Dec 2026). "
+     "Sticks out 50 past the front of the window-wall counter. Overlap with the corner is left out."),
+    ("kc-fridge", GROUND, "Fridge", [6151, 3120, 7061, 3840], [0, 1800], "appliance",
+     "Free-standing fridge 910 wide x 720 deep, 1105-2015 from the east wall (HJ, 2 Dec 2026). "
+     "GUESS: height 1800. Bare wall continues to the doorway edge at about x 5651; g-i1 ends at 5766, 115 mm short of that."),
     ("washer", UPPER, "Washing machine", [5870, 10700, 6470, 11300], [0, 850], "appliance",
      "Laundry across from the bath. GUESS: exact position."),
 ]

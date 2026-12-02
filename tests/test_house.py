@@ -196,3 +196,25 @@ def test_cars_clear_the_back_step_only_in_the_concept():
         step = next(p for p in d.parts if p.id == "house-porch-s-floor")
         hit = any(_overlaps_xy(p, step) for p in d.parts if p.id.startswith(("multivan", "alltrack", "cargo")))
         assert hit is blocked, name
+
+
+def test_kitchen_layout_from_hj_measurements():
+    blocks = {b[0]: b for b in house.BLOCKS}
+    isl = blocks["kitchen-island"][3]
+    east = [blocks[k][3] for k in blocks if k.startswith("kc-") and k not in ("kc-return", "kc-fridge")]
+    front = min(r[0] for r in east)
+    assert front == 8166 - 600
+    assert front - isl[2] == 1050  # clear gap to the window counter
+    assert (isl[2] - isl[0], isl[3] - isl[1]) == (900, 2010)
+    hob = blocks["kitchen-hob"][3]
+    assert hob[0] - isl[0] == 330 and isl[2] - hob[2] == 50
+    assert hob[1] - isl[1] == 800 and isl[3] - hob[3] == 340
+    fr = blocks["kc-fridge"][3]
+    assert (fr[2] - fr[0], fr[3] - fr[1]) == (910, 720)
+    ret = blocks["kc-return"][3]
+    assert ret[3] - ret[1] == 635 and 8166 - ret[0] == 1105
+    for b in blocks.values():
+        if b[0].startswith("kc-") and b[0] != "kc-fridge":
+            assert b[4] == [0, 900]
+    win = next(o for w in house.WALLS if w[0] == "g-e" for o in w[4] if o["name"] == "Kitchen window")
+    assert (win["sill"], win["head"]) == (965, 2035)

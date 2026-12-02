@@ -2278,14 +2278,14 @@
       "size": [
         2000,
         284,
-        900
+        965
       ],
       "at": [
         -13559,
         5416,
         0
       ],
-      "role": "Exterior wall, 284 mm thick, 14 450 mm long (ground floor). Below the kitchen window (sill 900). House shell from the digital twin (north-up): short back-door wall at x = 0, long front-door wall facing the road (north)."
+      "role": "Exterior wall, 284 mm thick, 14 450 mm long (ground floor). Below the kitchen window (sill 965). House shell from the digital twin (north-up): short back-door wall at x = 0, long front-door wall facing the road (north)."
     },
     {
       "id": "house-g-e-3",
@@ -2295,14 +2295,14 @@
       "size": [
         2000,
         284,
-        900
+        965
       ],
       "at": [
         -13559,
         5416,
-        2100
+        2035
       ],
-      "role": "Exterior wall, 284 mm thick, 14 450 mm long (ground floor). Above the kitchen window (head 2100). Kitchen window, 2000 mm wide at 891-2 891. House shell from the digital twin (north-up): short back-door wall at x = 0, long front-door wall facing the road (north)."
+      "role": "Exterior wall, 284 mm thick, 14 450 mm long (ground floor). Above the kitchen window (head 2035). Kitchen window, 2000 mm wide at 891-2 891. House shell from the digital twin (north-up): short back-door wall at x = 0, long front-door wall facing the road (north)."
     },
     {
       "id": "house-g-e-4",
@@ -2312,14 +2312,14 @@
       "size": [
         2000,
         24.0,
-        1200
+        1070
       ],
       "at": [
         -13559,
         5546.0,
-        900
+        965
       ],
-      "role": "Kitchen window, 2000 mm wide at 891-2 891, sill 900, head 2100 (east wall). House shell from the digital twin (north-up): short back-door wall at x = 0, long front-door wall facing the road (north)."
+      "role": "Kitchen window, 2000 mm wide at 891-2 891, sill 965, head 2035 (east wall). House shell from the digital twin (north-up): short back-door wall at x = 0, long front-door wall facing the road (north)."
     },
     {
       "id": "house-g-e-5",

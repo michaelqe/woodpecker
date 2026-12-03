@@ -7,7 +7,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from . import catalog, cutlist, ikea, magpie, measure, render, rooms, store, zones
+from . import catalog, cutlist, ikea, magpie, measure, options, render, rooms, store, zones
 from .model import EPS, Design, DesignError
 from .server import format_cutlist
 
@@ -114,6 +114,17 @@ as a plain box, added with wp_add_item (`on` = the counter to stand it on). Size
 catalog/household/ are typical, not measured ("assumed"); tell the human so and ask for the real
 size. Items are in Bought items only with a price_eur. wp_list_items gives front-to-back order
 ("the kettle is behind the bread machine"); the room picture labels each item with its depth.
+
+Options: to try layouts side by side (kitchen A/B/C/D) do not stack copies by hand. wp_make_option(name,
+label, note) copies the design (or any option of it) into a real design linked to its base
+(`option_of`, `option_label`, `option_note`; titled "<design> · <label>"); change an option with the
+normal tools on its own name. wp_list_options shows the set, the notes and which option each design that
+places the base shows. wp_compare_options(name, with=[...], room=) gives 2-4 options' checks side by side
+(aisle widths, zone conflicts, failed reach, other warnings, size) as table `rows`: quote it in a reply.
+wp_publish_options writes the ONE Magpie page of the set (pictures, checks and note per option above Notes;
+each rewrite is a page revision, so earlier versions are kept there, not as stacked images); options have no
+pages of their own. wp_show_option(host, placed, option) makes a design that places another (the house places
+the kitchen) show one of its options; generated designs are fine as hosts. Keep the human's label words.
 
 Talking to people (replies in Magpie Talk or the viewer; the same rules as Magpie's design
 talks): describe positions the way someone standing in the room would, e.g. "facing the
@@ -445,6 +456,54 @@ def wp_list_items(name: str, room: str | None = None) -> dict:
     bread machine"."""
     d = store.load(name)
     return zones.item_order(d, rooms.find(d.raw, room) if room else None)
+
+
+@tool()
+def wp_make_option(name: str, label: str, note: str = "", copy_from: str | None = None) -> dict:
+    """Make a named option of a design: a real design copied from `copy_from` (default: `name`; either
+    can be the base or any option of its set), linked to the base. label is short ("A one beside, one
+    across"); note is a line about the idea. Returns the new option's name; edit it with the usual tools."""
+    return options.make(name, label, note, copy_from)
+
+
+@tool()
+def wp_list_options(name: str) -> dict:
+    """The option set `name` belongs to: the base design (label "Original") and its options with label
+    and note, which design shows which option where it places the base (`shown_in`), and the set's
+    Magpie page."""
+    s = options.list_options(name)
+    return {**s, "page": magpie.options_info(s["base"])}
+
+
+@tool()
+def wp_set_option(name: str, label: str | None = None, note: str | None = None) -> dict:
+    """Change an option's label and/or its note (the base design can have a note too)."""
+    return options.set_option(name, label, note)
+
+
+@tool()
+def wp_compare_options(name: str, with_options: list[str] | None = None, room: str | None = None) -> dict:
+    """Compare 2-4 options of one set (default: the base and its first options): per option the label,
+    note, aisle widths against their targets, zone conflicts, failed reach (items outside every reach
+    zone), other warnings and overall size, plus `rows` (one per check, one cell per option) for a table.
+    room= checks that the room exists in each option (the viewer and page crop to it)."""
+    names = with_options or [o["name"] for o in options.list_options(name)["options"]][:options.MAX_COMPARE]
+    return options.compare(names, room)
+
+
+@tool()
+def wp_publish_options(name: str, room: str | None = None) -> dict:
+    """Create or refresh the Magpie page of the option set `name` belongs to (comparison table, then
+    each option's pictures, checks and note). room= crops the Top pictures to a room. Anything written
+    under the page's Notes heading is kept; earlier versions stay as the page's revisions."""
+    return magpie.publish_options(name, room=room)
+
+
+@tool()
+def wp_show_option(host: str, placed: str, option: str) -> dict:
+    """Make design `host` show `option` (an option of `placed`) where it places the design `placed`;
+    option == placed puts the original back. e.g. host house, placed kitchen, option kitchen-b."""
+    return options.show(host, placed, option)
 
 
 @tool()

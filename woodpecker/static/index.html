@@ -17,6 +17,7 @@
   <button id="moreBtn" class="morebtn" aria-expanded="false" title="More controls">⋯</button>
   <span class="more">
   <button id="newDesign" title="Start a new design">New</button>
+  <select id="options" aria-label="Options" title="Make named variants of this design and compare them"><option value="" disabled selected hidden>Options</option></select>
   <button id="dupDesign" title="Copy this design to try a variation; the original stays as it is">Duplicate</button>
   <button id="delDesign" class="quiet" title="Delete this design for good, with its history and Magpie page">Delete</button>
   </span>
@@ -174,6 +175,25 @@
     <p class="muted small" id="ndPage"></p>
     <div class="row2 rev"><button value="ok">Create</button><button value="cancel" class="quiet">Cancel</button></div>
   </form>
+</dialog>
+<dialog id="optDlg">
+  <form method="dialog">
+    <h2>New option</h2>
+    <p class="muted small">A copy of <span id="optFrom"></span>, kept as its own design linked to the original. Change it freely; the original stays as it is.</p>
+    <label>Name <input id="optLabel" placeholder="A one beside, one across" autocomplete="off" required></label>
+    <label>Note <span class="muted small">(optional)</span> <textarea id="optNote" rows="3" placeholder="What is the idea?"></textarea></label>
+    <div class="row2 rev"><button value="ok">Make option</button><button value="cancel" class="quiet">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="cmpDlg" class="wide">
+  <h2 id="cmpTitle">Compare options</h2>
+  <div class="cmpbar"><span id="cmpPick"></span>
+    <select id="cmpView" aria-label="View"><option value="3d">3D</option><option value="front">Front</option><option value="side">Side</option><option value="top">Top</option></select>
+    <select id="cmpRoom" aria-label="Room" hidden></select>
+    <button id="cmpPublish" title="Write the set’s Magpie page: each option’s picture, checks and note">Publish page</button>
+    <button id="cmpClose" class="quiet">Close</button></div>
+  <div id="cmpGrid" class="cmpgrid"></div>
+  <div id="cmpTable"></div>
 </dialog>
 <script type="module" src="/static/app.js"></script>
 </body>

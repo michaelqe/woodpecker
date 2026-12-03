@@ -166,3 +166,14 @@ dialog label input, #catQ { display: block; width: 100%; margin-top: 4px; }
   .tabs button { min-height: 44px; }
   .chip, .plist .row { padding-top: 8px; padding-bottom: 8px; }
 }
+
+/* options + compare */
+dialog.wide { width: min(1200px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; }
+.cmpbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
+.cmpbar label { display: inline-flex; gap: 4px; align-items: center; margin: 0; }
+.cmpgrid { display: grid; gap: 8px; margin-bottom: 12px; }
+.cmpgrid figure { margin: 0; background: var(--tile); }
+.cmpgrid figcaption { padding: 6px 8px; }
+.cmpgrid img { width: 100%; display: block; }
+#cmpTable td.bad, .bad { color: #f0a30a; }
+#cmpTable td { vertical-align: top; padding: 4px; border-bottom: 1px solid var(--line); }

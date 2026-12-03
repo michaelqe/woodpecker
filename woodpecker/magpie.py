@@ -134,11 +134,24 @@ def info(name: str) -> dict:
 
 
 def design_for_page(page_id: int) -> str | None:
-    """The design whose Magpie page this is (from .woodpecker/magpie.json)."""
+    """The design whose Magpie page this is (from .woodpecker/magpie.json). An option set's page
+    belongs to the base design."""
     for name, s in _load_state().items():
         if isinstance(s, dict) and s.get("page_id") is not None and str(s["page_id"]) == str(page_id):
-            return name
+            return name.removeprefix(OPTIONS_KEY)
     return None
+
+
+OPTIONS_KEY = "options:"   # state key of an option set's page (design names cannot contain ":")
+
+
+def options_info(base: str) -> dict:
+    s = _load_state().get(OPTIONS_KEY + base) or {}
+    out = {"enabled": enabled(), **{k: s.get(k) for k in ("page_id", "published_at", "error")}}
+    if s.get("page_id"):
+        out["url"] = page_url(s["page_id"], s.get("project_id"))
+        out["talk_url"] = talk_url(s["page_id"])
+    return out
 
 
 # ---------------------------------------------------------------- page body
@@ -258,6 +271,9 @@ def publish(name: str, by: str | None = None, force: bool = False) -> dict:
     """Create or refresh the design's Magpie page. Returns info(name)."""
     if not enabled():
         raise DesignError("Magpie publishing is off here (no MAGPIE_API_TOKEN)")
+    if store.read_raw(name).get("option_of"):
+        raise DesignError(f"{name!r} is an option: its pictures and checks are on the option set's page "
+                          f"(publish_options for {store.read_raw(name)['option_of']!r})")
     with _lock():
         state = _load_state()
         s = state.setdefault(name, {})
@@ -306,6 +322,123 @@ def publish(name: str, by: str | None = None, force: bool = False) -> dict:
     return info(name)
 
 
+def options_body(data: dict, images: dict[str, str], by: str | None) -> str:
+    """The option set page: the comparison table, then each option with its pictures, note and checks."""
+    base = data["base"]
+    now = _dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    opts = data["options"]
+    L = [f"[Open in Woodpecker]({viewer_url(base)}) · options of `{base}` · updated {now}{f' by {by}' if by else ''}", "",
+         "*Everything above **Notes** is rewritten by Woodpecker when an option changes; earlier versions are "
+         "this page's revisions. Write under Notes; that part is kept.*", ""]
+    if data.get("room"):
+        L += [f"Pictures: Top view of room `{data['room']}`, in cm.", ""]
+    else:
+        L += ["Pictures: Top view, in cm; front of the design at the bottom.", ""]
+    L += ["## Compare", "", "| Check | " + " | ".join(_cell(o["label"]) for o in opts) + " |",
+          "|---|" + "---|" * len(opts)]
+    for r in data["rows"]:
+        L.append(f"| {_cell(r['check'])} | " + " | ".join(
+            _cell(c if ok else f"**{c}**") for c, ok in zip(r["cells"], r["ok"])) + " |")
+    L.append("")
+    for o in opts:
+        L += [f"## {o['label']}", ""]
+        if o["note"]:
+            L += [o["note"], ""]
+        for view, label in (("top", "Top view"), ("3d", "3D view")):
+            url = images.get(f"{o['name']}:{view}")
+            if url:
+                L += [f"![{o['label']}: {label}]({url})", ""]
+        c = o["checks"]
+        bits = [f"Aisle {a['name']}: {a['width_cm']:g} cm" + ("" if a["ok"] else f" (wants {a['target_cm']:g} cm)")
+                for a in c["aisles"]] + c["aisle_issues"] + c["conflicts"] + c["reach"] + c["other"]
+        L += [f"- {b}" for b in bits] or ["No problems found."]
+        L += ["", f"[Open this option in Woodpecker]({viewer_url(o['name'])})", ""]
+    return "\n".join(L)
+
+
+def publish_options(name: str, by: str | None = None, room: str | None = None, force: bool = False) -> dict:
+    """Create or refresh the one Magpie page of the option set `name` belongs to. The page goes
+    in the base design's project; each rewrite is a page revision in Magpie (pictures that did not
+    change are not uploaded again). Needs at least two designs in the set (the base counts)."""
+    from . import options
+    if not enabled():
+        raise DesignError("Magpie publishing is off here (no MAGPIE_API_TOKEN)")
+    base = options.base_of(name)
+    names = [o["name"] for o in options.list_options(base)["options"]]
+    if len(names) < 2:
+        raise DesignError(f"{base!r} has no options yet (wp_make_option makes one)")
+    key = OPTIONS_KEY + base
+    with _lock():
+        state = _load_state()
+        s = state.setdefault(key, {})
+        try:
+            data = options.compare(names, room, limit=None)
+            pid = s.get("page_id")
+            if pid:
+                try:
+                    _, page = _req("GET", f"/api/pages/{pid}")
+                except DesignError as e:
+                    if ": 404 " not in str(e):
+                        raise
+                    pid = None
+            if not pid:
+                bd = store.load(base)
+                proj = bd.magpie_project or project_id()
+                _, page = _req("POST", f"/api/projects/{proj}/pages",
+                               {"title": f"{bd.title} · options", "markdown": f"Drawing it…\n\n{NOTES}\n",
+                                "author": "woodpecker"})
+                pid = s["page_id"] = page["id"]
+                s["project_id"] = proj
+                s["images"] = {}
+            imgs = s.setdefault("images", {})
+            rm = None
+            urls = {}
+            for o in data["options"]:
+                d = store.load(o["name"])
+                if room:
+                    from . import rooms
+                    rm = rooms.find(d.raw, room)
+                for view in ("top", "3d"):
+                    png = render.render(d, view, room=rm if view == "top" else None, labels=True)
+                    sha = hashlib.sha256(png).hexdigest()[:16]
+                    k = f"{o['name']}:{view}"
+                    if force or (imgs.get(k) or {}).get("sha") != sha:
+                        f = _upload(pid, f"{o['name']}-{view}.png", png)
+                        imgs[k] = {"sha": sha, "url": f["url"]}
+                    urls[k] = imgs[k]["url"]
+            gen = options_body(data, urls, by or s.get("by"))
+            for _attempt in range(3):
+                notes = _split_notes(page.get("markdown") or "")
+                status, res = _req("PATCH", f"/api/pages/{pid}", {
+                    "title": f"{store.read_raw(base).get('title', base)} · options",
+                    "markdown": f"{gen}\n{notes}\n", "base_version": page.get("version"), "author": "woodpecker"})
+                if status != 409:
+                    break
+                page = (res or {}).get("current") or _req("GET", f"/api/pages/{pid}")[1]
+            s.update(published_at=time.time(), mtime=options.set_mtime(base), error=None, room=room)
+            if by:
+                s["by"] = by
+        except DesignError as e:
+            s["error"] = str(e)
+            _save_state(state)
+            raise
+        _save_state(state)
+    return options_info(base)
+
+
+def delete_options_page(base: str) -> None:
+    """The option set is gone (no options left): delete its page and forget it."""
+    with _lock():
+        st = _load_state()
+        s = st.pop(OPTIONS_KEY + base, None) or {}
+        if enabled() and s.get("page_id"):
+            try:
+                _req("DELETE", f"/api/pages/{s['page_id']}")
+            except DesignError:
+                st[OPTIONS_KEY + base] = s
+        _save_state(st)
+
+
 def delete_page(name: str) -> None:
     """The design was deleted: delete its Magpie page too, and forget it."""
     with _lock():
@@ -330,8 +463,26 @@ def watch(interval: float = 5.0) -> threading.Thread | None:
         while True:
             try:
                 state = _load_state()
+                from . import options
+                for key, s in state.items():   # option set pages already made follow their options
+                    if key.startswith(OPTIONS_KEY) and isinstance(s, dict) and s.get("page_id"):
+                        base = key[len(OPTIONS_KEY):]
+                        try:
+                            m = options.set_mtime(base)
+                        except (DesignError, OSError):
+                            continue
+                        if s.get("mtime") != m and time.time() - m >= DEBOUNCE_S:
+                            try:
+                                publish_options(base, room=s.get("room"))
+                            except DesignError as e:
+                                print(f"magpie: options of {base}: {e}", flush=True)
+                                st = _load_state()
+                                st.setdefault(key, {})["mtime"] = m   # not retried every 5 s
+                                _save_state(st)
                 for d in store.list_designs():
                     name = d["name"] if isinstance(d, dict) else d
+                    if isinstance(d, dict) and d.get("option_of"):
+                        continue   # an option has no page of its own: the set's page shows it
                     m = store.mtime(name)
                     s = state.get(name) or {}
                     if s.get("mtime") != m and time.time() - m >= DEBOUNCE_S:

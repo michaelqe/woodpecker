@@ -589,6 +589,19 @@ def display_color(p: Part, design: Design) -> str:
     return WOOD[(ids.index(p.material) if p.material in ids else 0) % len(WOOD)]
 
 
+def shown_option(base: Path | None, host: str, other: str) -> str:
+    """The design that `host` shows where it places `other`: one of other's options when the pick
+    in .woodpecker/options.json (next to the designs folder) says so, else `other`."""
+    f = (base or Path(".")).resolve().parent / ".woodpecker" / "options.json"
+    try:
+        pick = json.loads(f.read_text()).get("shown", {}).get(host, {}).get(other)
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return other
+    if isinstance(pick, str) and (base / f"{pick}.json").exists():
+        return pick
+    return other
+
+
 def _resolve_design(sid, sp, params, components, place, aligned, axis_map, name, common, base) -> list[Part]:
     """A part spec {"design": "<name>"} places another design here, live: it is read from the
     same folder each time, so edits to it show up. `at` is where its bounding-box min corner goes.
@@ -598,6 +611,8 @@ def _resolve_design(sid, sp, params, components, place, aligned, axis_map, name,
     other = sp["design"]
     if not isinstance(other, str) or not other.replace("-", "").replace("_", "").isalnum():
         raise DesignError(f"bad design name {other!r}")
+    if base and _EMBEDDING:
+        other = shown_option(base, _EMBEDDING[-1].stem, other)   # an option may stand in for it
     path = (base or Path(".")) / f"{other}.json"
     if not path.exists():
         raise DesignError(f"no design {other!r} to place")

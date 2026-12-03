@@ -7,6 +7,7 @@ import { drawDims, overallDims, partDims } from "./dims.js";
 import { boardSvg, sheetSvg } from "./layouts.js";
 import * as U from "./units.js";
 import { dist, gapBetween, gapSegment, snapTo } from "./measure.js";
+import { initOptions, refreshOptions } from "./options.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1293,7 +1294,7 @@ async function loadDesign(name, { keepView = false } = {}) {
     if (switched) { state.room = null; state.measures = []; state.mPending = null; }
     state.name = name;
     accept(data);
-    if (switched) refreshPageLink();
+    if (switched) { refreshPageLink(); refreshOptions(); }
     if (!state.fitted || !keepView) { setView(state.view); state.fitted = true; }
     status(`loaded ${new Date().toLocaleTimeString()}`);
   } catch (err) {
@@ -1497,6 +1498,8 @@ function frame() {
 
 // handle for debugging and the UI smoke test (tests/ui_smoke.mjs)
 window.wp = { setRoom, clearMeasures, gapWords, state, tcontrols, proxy, renderPart, get camera() { return camera; }, get controls() { return controls; }, setTool, select, fit, meshes: () => meshes };
+
+initOptions({ state, api, status, showError });
 
 (async function init() {
   $("#units").value = U.getUnit();

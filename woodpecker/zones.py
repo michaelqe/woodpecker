@@ -325,7 +325,7 @@ def check(design: Design) -> list[dict]:
     out = []
 
     def warn(z, msg):
-        out.append({"level": "warning", "part": z.id, "message": msg})
+        out.append({"level": "warning", "part": z.id, "message": msg, "zone": z.meta.get("zone")})
 
     for z in design.parts:
         if z.kind != "zone":

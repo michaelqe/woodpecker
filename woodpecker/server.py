@@ -153,9 +153,59 @@ class Handler(BaseHTTPRequestHandler):
 
     @route("POST", rf"/api/designs/{NAME}/delete")
     def delete_design(self, name):
+        from . import options
+        base = options.base_of(name)
         out = store.delete_design(name)
         threading.Thread(target=magpie.delete_page, args=(name,), daemon=True).start()
+        try:   # the last option gone (or the base): the set's page goes too
+            left = len(options.list_options(base)["options"]) - 1 if base != name else 0
+        except DesignError:
+            left = 0
+        if left < 1:
+            threading.Thread(target=magpie.delete_options_page, args=(base,), daemon=True).start()
         self._json(out)
+
+    # ---- options (named variants of a design)
+    @route("GET", rf"/api/designs/{NAME}/options")
+    def list_options(self, name):
+        from . import options
+        s = options.list_options(name)
+        self._json({**s, "page": magpie.options_info(s["base"])})
+
+    @route("POST", rf"/api/designs/{NAME}/options")
+    def make_option(self, name):
+        from . import options
+        b = self._body()
+        o = options.make(name, b.get("label", ""), b.get("note", ""), b.get("copy_from"))
+        self._json({"option": o, **options.list_options(o["name"])})
+
+    @route("POST", rf"/api/designs/{NAME}/option")
+    def set_option(self, name):
+        from . import options
+        b = self._body()
+        self._json(options.set_option(name, b.get("label"), b.get("note")))
+
+    @route("GET", rf"/api/designs/{NAME}/compare")
+    def compare_options(self, name):
+        from . import options
+        q = self._query()
+        names = [n for n in q.get("with", "").split(",") if n] or [o["name"] for o in options.list_options(name)["options"]]
+        self._json(options.compare(names[:options.MAX_COMPARE], q.get("room") or None))
+
+    @route("POST", rf"/api/designs/{NAME}/options/publish")
+    def publish_options(self, name):
+        self._json(magpie.publish_options(name, by=self._user(), room=self._body().get("room") or None))
+
+    @route("GET", rf"/api/designs/{NAME}/placed-options")
+    def placed_options(self, name):
+        from . import options
+        self._json(options.placed_options(name))
+
+    @route("POST", rf"/api/designs/{NAME}/show-option")
+    def show_option(self, name):
+        from . import options
+        b = self._body()
+        self._json(options.show(name, b["placed"], b["option"]))
 
     @route("GET", rf"/api/designs/{NAME}/placed-in")
     def design_placed_in(self, name):

@@ -16,7 +16,7 @@ import re
 import time
 from pathlib import Path
 
-from .model import Design, DesignError, resolve
+from .model import Design, DesignError, resolve, shown_option
 
 ROOT = Path(os.environ.get("WOODPECKER_HOME", Path(__file__).resolve().parent.parent))
 DESIGNS = ROOT / "designs"
@@ -60,12 +60,16 @@ def design_path(name: str) -> Path:
 def list_designs() -> list[dict]:
     out = []
     for p in sorted(DESIGNS.glob("*.json")):
+        raw = None
         try:
             raw = json.loads(p.read_text())
             title = raw.get("title", p.stem)
         except json.JSONDecodeError:
             title = f"{p.stem} (invalid JSON)"
-        out.append({"name": p.stem, "title": title, "mtime": p.stat().st_mtime})
+        entry = {"name": p.stem, "title": title, "mtime": p.stat().st_mtime}
+        if isinstance(raw, dict) and raw.get("option_of"):
+            entry.update(option_of=raw["option_of"], option_label=raw.get("option_label", ""))
+        out.append(entry)
     return out
 
 
@@ -91,7 +95,12 @@ def mtime(name: str, _seen: set | None = None) -> float:
                   if isinstance(sp, dict) and isinstance(sp.get("design"), str)}
     except (json.JSONDecodeError, AttributeError):
         return t
-    for other in placed - seen:
+    if placed:   # which option it shows is kept beside the designs, not in them
+        try:
+            t = max(t, (STATE / "options.json").stat().st_mtime)
+        except OSError:
+            pass
+    for other in {shown_option(DESIGNS, name, o) for o in placed} - seen:
         try:
             t = max(t, mtime(other, seen))
         except (DesignError, OSError):
@@ -447,6 +456,8 @@ def delete_design(name: str) -> dict:
     hist = STATE / "history" / name
     if hist.is_dir():
         shutil.rmtree(hist)
+    from . import options
+    options.forget(name)
     return {"deleted": name, "was_placed_in": used}
 
 

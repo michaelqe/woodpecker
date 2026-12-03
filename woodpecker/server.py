@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from . import catalog, chat, cutlist, ikea, magpie, store
+from . import catalog, cutlist, ikea, magpie, store
 from .model import DesignError
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -157,7 +157,7 @@ class Handler(BaseHTTPRequestHandler):
 
     @route("GET", rf"/api/designs/{NAME}/page")
     def design_page(self, name):
-        self._json(magpie.info(name))
+        self._json({**magpie.info(name), "generated_by": store.generated_by(name)})
 
     @route("POST", rf"/api/designs/{NAME}/publish")
     def publish(self, name):
@@ -253,34 +253,6 @@ class Handler(BaseHTTPRequestHandler):
     def post_selection(self):
         b = self._body()
         self._json(store.set_selection(b.get("design"), list(b.get("parts", []))))
-
-    # ---- chat
-    @route("GET", r"/api/chat")
-    def chat_status(self):
-        self._json(chat.status())
-
-    @route("GET", rf"/api/chat/{NAME}")
-    def chat_history(self, name):
-        self._json(chat.history(name))
-
-    @route("POST", rf"/api/chat/{NAME}/reset")
-    def chat_reset(self, name):
-        self._json(chat.reset(name))
-
-    @route("POST", rf"/api/chat/{NAME}")
-    def chat_send(self, name):
-        b = self._body()
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", "application/x-ndjson")
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        for ev in chat.stream(name, b.get("message", ""), list(b.get("selection", []))):
-            try:
-                self.wfile.write((json.dumps(ev) + "\n").encode())
-                self.wfile.flush()
-            except (BrokenPipeError, ConnectionResetError):
-                pass  # keep draining so the session and history are saved
-        self.close_connection = True
 
 
 def _publish_soon(name: str, by: str | None) -> None:

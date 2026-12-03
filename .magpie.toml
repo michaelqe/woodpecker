@@ -4,3 +4,4 @@ setup = 'test -x .venv/bin/python || python3 -m venv .venv; .venv/bin/pip instal
 test = ".venv/bin/pytest -q"
 deploy = "deploy/deploy.sh"
 ssh_host = "michael@running.app.kennedy.ee"
+talk_mcp = ".mcp.talk.json"

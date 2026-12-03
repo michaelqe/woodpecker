@@ -4,7 +4,7 @@
 #   deploy/deploy.sh
 #
 # Code: allowlist sync of woodpecker/, deploy/, pyproject.toml, docs.
-# Data: ~/woodpecker/data (designs, catalog, chat, undo history, Magpie page ids) is the
+# Data: ~/woodpecker/data (designs, catalog, undo history, Magpie page ids) is the
 # shared copy both users see. designs/ and catalog/ from the repo are copied in only
 # where a file does not exist yet, so nothing edited on the site is overwritten. The one
 # exception is the generated designs/house.json, which always follows the repo.
@@ -85,8 +85,6 @@ ssh "${SSH_OPTS[@]}" "$HOST" "set -e
       echo 'MAGPIE_PUBLIC_URL=https://magpie.app.kennedy.ee'
       echo 'WOODPECKER_MAGPIE_PROJECT=37'
       echo \"MAGPIE_API_TOKEN=\$token\"
-      echo '# Ask tab: claude CLI login to use (see README, Deploy)'
-      echo 'WOODPECKER_CLAUDE_CONFIG_DIR=/home/michael/.claude-woodpecker'
     } > .env
     echo 'wrote .env (Magpie token taken from ~/magpie/.env)'
   fi

@@ -1,9 +1,11 @@
 """MCP tools for agents: read, explain, and edit designs. The viewer reloads on every write."""
 from __future__ import annotations
 
+import functools
 from typing import Any
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 from . import catalog, cutlist, ikea, magpie, render, store
 from .model import EPS, Design, DesignError
@@ -90,9 +92,35 @@ Working loop:
 5. wp_undo reverts the last write if the human does not like a change.
 Do not edit design files by hand while the viewer is open; use the tools (they validate
 and keep undo history).
+
+Talking to people (replies in Magpie Talk or the viewer; the same rules as Magpie's design
+talks): describe positions the way someone standing in the room would, e.g. "facing the
+window, left to right", "in the corner by the door", "on the left, above the sink"; never
+raw coordinates, mm triples or wall/object/part ids in a reply (use them in tool calls
+only). Keep the person's own names for things ("the shelf", "Anna's desk") and do not
+rename them. Say which way is up on every drawing you show or send, and do not mix up
+"north is up" with "behind". Use cm when the person does (mm when they use mm, inches when
+they use inches). Keep replies short and plain.
 """
 
 mcp = MCPServer("woodpecker", instructions=INSTRUCTIONS)
+
+
+def tool():
+    """`mcp.tool()`, but a rejected edit (DesignError and other validation errors) becomes a
+    ToolError, so the agent reads the reason instead of "Error executing tool ..."."""
+    def deco(fn):
+        @functools.wraps(fn)
+        def run(*a, **kw):
+            try:
+                return fn(*a, **kw)
+            except ToolError:
+                raise
+            except (ValueError, KeyError, FileNotFoundError) as e:  # DesignError is a ValueError
+                msg = e.args[0] if isinstance(e, KeyError) and e.args else str(e)
+                raise ToolError(str(msg) or type(e).__name__) from e
+        return mcp.tool()(run)
+    return deco
 
 
 def _summary(d: Design) -> dict:
@@ -119,13 +147,13 @@ def _touching(d: Design, part_id: str) -> list[dict]:
     return out
 
 
-@mcp.tool()
+@tool()
 def wp_list_designs() -> list[dict]:
     """List design files (name, title)."""
     return [{"name": x["name"], "title": x["title"]} for x in store.list_designs()]
 
 
-@mcp.tool()
+@tool()
 def wp_get_design(name: str) -> dict:
     """The whole design: params (value + expression), materials, resolved parts, joints,
     hardware, overall bounds and issues. Also returns `raw`, the file as written."""
@@ -133,7 +161,7 @@ def wp_get_design(name: str) -> dict:
     return {**d.to_dict(geometry=False), "raw": d.raw}
 
 
-@mcp.tool()
+@tool()
 def wp_get_selection() -> dict:
     """What the human has selected in the viewer (click a part). Use for 'this' / 'that bracket'."""
     sel = store.get_selection()
@@ -144,7 +172,7 @@ def wp_get_selection() -> dict:
     return sel
 
 
-@mcp.tool()
+@tool()
 def wp_explain_part(name: str, part_id: str) -> dict:
     """Everything needed to explain one part: its role and notes, material, size, the
     joints and fasteners it takes part in, and the parts it touches."""
@@ -161,33 +189,33 @@ def wp_explain_part(name: str, part_id: str) -> dict:
     }
 
 
-@mcp.tool()
+@tool()
 def wp_set_param(name: str, param: str, value: Any, label: str | None = None,
                  notes: str | None = None) -> dict:
     """Set (or add) a param. `value` is a number in mm or an expression over other params."""
     return _summary(store.set_param(name, param, value, label, notes))
 
 
-@mcp.tool()
+@tool()
 def wp_remove_param(name: str, param: str) -> dict:
     """Remove a param (refused if something still uses it)."""
     return _summary(store.remove_param(name, param))
 
 
-@mcp.tool()
+@tool()
 def wp_update_part(name: str, part_id: str, fields: dict) -> dict:
     """Merge fields into a part, e.g. {"size": ["base_w", 600, "ply"]} or {"role": "..."}.
     A field set to null is removed. Renaming `id` updates the joints that use it."""
     return _summary(store.update_part(name, part_id, fields))
 
 
-@mcp.tool()
+@tool()
 def wp_add_part(name: str, part: dict, after: str | None = None) -> dict:
     """Add a part: {id, name, group, material, shape?, leg?, size, at, role, notes?, mass_kg?}."""
     return _summary(store.add_part(name, part, after))
 
 
-@mcp.tool()
+@tool()
 def wp_move_part(name: str, part_id: str, delta: list[float]) -> dict:
     """Move a part (and all its copies) by [dx, dy, dz] mm. Expressions are kept
     ("post_x" becomes "post_x + 40")."""
@@ -196,25 +224,25 @@ def wp_move_part(name: str, part_id: str, delta: list[float]) -> dict:
                                     {x.get("id") for x in d.raw["parts"]} else part_id, delta))
 
 
-@mcp.tool()
+@tool()
 def wp_remove_part(name: str, part_id: str) -> dict:
     """Remove a part (and drop it from joints)."""
     return _summary(store.remove_part(name, part_id))
 
 
-@mcp.tool()
+@tool()
 def wp_set_joint(name: str, joint: dict) -> dict:
     """Add or replace a joint by id: {id, type, parts: [...], fasteners, notes}."""
     return _summary(store.set_joint(name, joint))
 
 
-@mcp.tool()
+@tool()
 def wp_remove_joint(name: str, joint_id: str) -> dict:
     """Remove a joint by id."""
     return _summary(store.remove_joint(name, joint_id))
 
 
-@mcp.tool()
+@tool()
 def wp_set_material(name: str, material_id: str, spec: dict) -> dict:
     """Add or replace a material. Sheet: {name, kind:"sheet", thickness, stock:[l,w], density}.
     Lumber: {name, kind:"lumber", section:[a,b], stock_length, density}.
@@ -222,31 +250,31 @@ def wp_set_material(name: str, material_id: str, spec: dict) -> dict:
     return _summary(store.set_material(name, material_id, spec))
 
 
-@mcp.tool()
+@tool()
 def wp_set_hardware(name: str, items: list[dict]) -> dict:
     """Replace the loose hardware list (screws, bolts, glue): [{item, qty, notes?}]."""
     return _summary(store.set_hardware(name, items))
 
 
-@mcp.tool()
+@tool()
 def wp_set_meta(name: str, title: str | None = None, description: str | None = None) -> dict:
     """Change the design's title or description."""
     return _summary(store.set_meta(name, title, description))
 
 
-@mcp.tool()
+@tool()
 def wp_create_design(name: str, title: str, description: str = "", copy_from: str | None = None) -> dict:
     """Create a new design file (name: lowercase, digits, - and _). copy_from clones another."""
     return _summary(store.create(name, title, description, copy_from, created_by="agent"))
 
 
-@mcp.tool()
+@tool()
 def wp_undo(name: str) -> dict:
     """Revert the last change to a design (repeatable)."""
     return _summary(store.undo(name))
 
 
-@mcp.tool()
+@tool()
 def wp_check(name: str) -> dict:
     """Issues (overlaps, wrong stock sizes, parts below the floor) plus the tip check:
     centre of gravity, how far it can lean before it tips, and the push at the top that
@@ -255,7 +283,7 @@ def wp_check(name: str) -> dict:
     return {"issues": d.issues, "stability": cutlist.stability(d)}
 
 
-@mcp.tool()
+@tool()
 def wp_cut_list(name: str) -> dict:
     """Parts list: cut list grouped by identical pieces, stock to buy, and hardware.
     `text` is ready to show the human."""
@@ -263,14 +291,14 @@ def wp_cut_list(name: str) -> dict:
     return {"text": format_cutlist(d), **cutlist.cut_list(d)}
 
 
-@mcp.tool()
+@tool()
 def wp_catalog_search(q: str = "") -> list[dict]:
     """Search the catalog of bought products (IKEA furniture etc.) by words in the name,
     brand, article number or category. Empty q lists everything."""
     return catalog.search(q)
 
 
-@mcp.tool()
+@tool()
 def wp_catalog_get(item_id: str) -> dict:
     """Full catalog entry: published size (mm, W x D x H), loads, price, source URL, panel
     recipe, what is assumed, and construction notes. Also the generated panels."""
@@ -278,7 +306,7 @@ def wp_catalog_get(item_id: str) -> dict:
     return {**it, "panels": catalog.generate(it, {})}
 
 
-@mcp.tool()
+@tool()
 def wp_catalog_add(item: dict) -> dict:
     """Add or replace a catalog product. Use only numbers published by the maker.
     Required: id (e.g. "ikea-hemnes-..."), brand, name, size [W, D, H] mm, url, retrieved
@@ -295,7 +323,7 @@ def wp_catalog_add(item: dict) -> dict:
     return catalog.add(item)
 
 
-@mcp.tool()
+@tool()
 def wp_ikea_search(q: str) -> dict:
     """Search IKEA's products (country from WOODPECKER_IKEA_COUNTRY, default ee). Reads Woodpecker's
     local copy of IKEA's data first (IKEA blocks the server's address); asks IKEA's unofficial web
@@ -306,7 +334,7 @@ def wp_ikea_search(q: str) -> dict:
     return {"market": f"{cc}/{lang}", "results": ikea.search(q)}
 
 
-@mcp.tool()
+@tool()
 def wp_ikea_import(ref: str, refresh: bool = False) -> dict:
     """Import one IKEA product into the local catalog from its product page: published
     width/depth/height, load limits, package weights, materials, price and notes. ref is
@@ -321,7 +349,7 @@ def wp_ikea_import(ref: str, refresh: bool = False) -> dict:
     return ikea.import_product(ref, refresh)
 
 
-@mcp.tool()
+@tool()
 def wp_publish(name: str) -> dict:
     """Create or refresh the design's Magpie page now (drawings from 5 angles, shopping
     list, cut list, parameters, tip check). Returns the page link. Anything people wrote
@@ -329,7 +357,7 @@ def wp_publish(name: str) -> dict:
     return magpie.publish(name)
 
 
-@mcp.tool()
+@tool()
 def wp_export_images(name: str, views: list[str] | None = None) -> dict:
     """Render PNG drawings of a design and save them under .woodpecker/exports/<name>/.
     views: any of 3d, 3d-back, front, side, top (default all). Front/side/top are flat

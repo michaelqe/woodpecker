@@ -131,3 +131,28 @@ def test_generated_designs_refuse_edits(tmp_path, monkeypatch):
             store.undo(name)
     assert store.generated_by("tv-cart") is None
     assert store.generated_by("house-extension") is None
+
+
+def test_tool_errors_reach_the_agent(home):
+    """A rejected edit must come back as text the agent can read, not "Error executing tool"."""
+    import asyncio
+
+    from woodpecker import mcp_server
+
+    async def call(name, args):
+        return await mcp_server.mcp.call_tool(name, args)
+
+    with pytest.raises(Exception) as e:
+        asyncio.run(call("wp_get_design", {"name": "no-such-design"}))
+    assert type(e.value).__name__ == "ToolError"
+    assert "no-such-design" in str(e.value) or "unknown" in str(e.value).lower() or "not found" in str(e.value).lower()
+    with pytest.raises(Exception) as e:
+        asyncio.run(call("wp_update_part", {"name": "house", "part_id": "x", "fields": {"role": "r"}}))
+    assert "house" in str(e.value) and "validation" not in str(e.value)
+
+
+def test_page_talk_url(monkeypatch):
+    from woodpecker import magpie
+
+    monkeypatch.setenv("MAGPIE_PUBLIC_URL", "https://m.example/")
+    assert magpie.talk_url(86) == "https://m.example/#/talk/page/86"

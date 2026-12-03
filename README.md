@@ -10,16 +10,17 @@ from 5 angles, the shopping list, cut list, parameters and tip check, kept up to
 .venv/bin/woodpecker serve      # open http://127.0.0.1:8790
 ```
 
-Then either use the **Ask** tab in the viewer, or run `claude-home` in this folder (the
-`woodpecker` MCP tools load from `.mcp.json`). Things to try: "make the base 650 deep",
+Then either use the **Ask** tab in the viewer (it links to the design's Talk in Magpie, where
+the agent has the `woodpecker` tools), or run `claude-home` in this folder (the tools load
+from `.mcp.json`). Things to try: "make the base 650 deep",
 click a part and ask "explain this", "give me the cut list", "will it tip if a kid pulls on
 the TV?", "swap the base for a KALLAX".
 
 ## New designs
 
 **New** (next to the design list) starts a blank design, already stocked with common plywood
-and timber, or a copy of an existing one. Describe what you want to build and the agent
-starts on it in the Ask tab. A Magpie page is made for it straight away.
+and timber, or a copy of an existing one. Describe what you want to build and the Ask tab
+shows it as a brief to paste into the design's Talk (Magpie runs the agent). A Magpie page is made for it straight away.
 
 ## Magpie pages
 
@@ -46,7 +47,7 @@ laptop copy never makes duplicate pages.
 
 Tabs: **Part** (what it does, joints, product info), **Params**, **Cut list** (cut list,
 sheet and board layouts, bought items, hardware, cost), **Check** (overlaps, stock sizes,
-tip stability, published load limits), **Ask** (chat with Claude). The cut list tab links to
+tip stability, published load limits), **Ask** (link to the design's Talk in Magpie, and what the agent will see). The cut list tab links to
 a printable build sheet (`/print/<design>`).
 
 ## Catalog
@@ -102,12 +103,6 @@ WOODPECKER_LIVE=1 .venv/bin/pytest tests/test_ikea.py   # one real IKEA search a
 node tests/ui_smoke.mjs          # drives the viewer in headless Chrome (server must be running)
 ```
 
-## Chat settings
-
-The Ask tab runs `claude -p` with only the woodpecker tools plus web lookup. It finds
-`~/.local/bin/claude` and uses `CLAUDE_CONFIG_DIR=~/.claude-home` when that exists.
-Override with `WOODPECKER_CLAUDE`, `WOODPECKER_CLAUDE_CONFIG_DIR`, `WOODPECKER_CHAT_MODEL`.
-
 See `AGENTS.md` for the design-file model and the code layout.
 
 ## Deploy
@@ -117,7 +112,7 @@ deploy/deploy.sh      # code to ~/woodpecker, restart, health check
 ```
 
 The droplet runs `woodpecker serve` on 127.0.0.1:8514 behind Caddy forward-auth
-(`deploy/Caddyfile.snippet`). Shared data lives in `~/woodpecker/data` (designs, catalog, chat,
+(`deploy/Caddyfile.snippet`). Shared data lives in `~/woodpecker/data` (designs, catalog,
 undo history, page ids). Deploys add new example designs and catalog files there but never
 overwrite ones edited on the site (except the generated `house.json`). First time only, in a real terminal on the droplet:
 `sudo ~/woodpecker/deploy/install.sh` (unit, Caddy block, restart rule).
@@ -128,7 +123,3 @@ that starts the droplet's `woodpecker-mcp` on `~/woodpecker/data`, so edits, und
 published only by the droplet's server. Generated designs (`house`, `garage-2car`, `carport-*`,
 `house-carport*`) are refused by the tools; change the script that makes them. `.mcp.json` is the
 local config for the checkout's own data.
-
-The Ask tab needs a working `claude` login on the droplet, kept separate from the droplet's
-default one: `CLAUDE_CONFIG_DIR=~/.claude-woodpecker ~/.local/bin/claude` then `/login`
-(or put `ANTHROPIC_API_KEY=...` in `~/woodpecker/.env`). Both users' chats run on that login.

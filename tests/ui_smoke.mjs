@@ -233,6 +233,20 @@ try {
   check(Math.hypot(b1[0] - b0[0], b1[1] - b0[1]) < 0.5, "it turns in place, about its middle");
   ws.removeEventListener("message", onPrompt);
 
+  // ---- Ask tab: no chat of its own; a link to the design's Talk, or a plain reason there is none
+  await evaluate("document.querySelector('[data-tab=ask]').click(); wp.state.selected = new Set(['base_top']); true");
+  check(await waitFor("document.querySelector('#tab-ask .ask') && !document.querySelector('#tab-ask').hidden", 5000), "the Ask tab opens");
+  check(await evaluate("!document.querySelector('#chatIn') && !document.querySelector('#chatSend')"), "the Ask tab has no chat box");
+  const page = await api("/api/designs/ui-smoke/page");
+  if (page.talk_url) {
+    check(await waitFor("!!document.querySelector('#askTalk')", 3000), "the Ask tab links to the design's Talk");
+    check(await evaluate(`document.querySelector('#askTalk').href === ${JSON.stringify(page.talk_url)} && document.querySelector('#askTalk').target === '_blank'`), "the Talk link opens the page's Talk in a new tab");
+    check(await evaluate("document.querySelector('#tab-ask').textContent.includes('ui-smoke')"), "it says which design the agent sees");
+  } else {
+    check(await evaluate("document.querySelector('#tab-ask').textContent.includes('no Magpie page') || document.querySelector('#tab-ask').textContent.includes('Magpie pages are off')"), "a design without a page says so instead of showing a dead chat");
+  }
+  await evaluate("document.querySelector('[data-tab=part]').click(); true");
+
   // ---- Duplicate the open design, then place the original inside the copy
   await api("/api/designs/ui-smoke-copy/delete", {}).catch(() => {});
   await evaluate("document.querySelector('#design').value = 'ui-smoke'; document.querySelector('#design').dispatchEvent(new Event('change')); true");

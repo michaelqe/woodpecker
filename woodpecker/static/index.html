@@ -89,13 +89,7 @@
     <div id="tab-params" class="tab" hidden></div>
     <div id="tab-cut" class="tab" hidden></div>
     <div id="tab-check" class="tab" hidden></div>
-    <div id="tab-ask" class="tab chat" hidden>
-      <div id="chatLog" class="log"></div>
-      <div class="composer">
-        <textarea id="chatIn" rows="2" placeholder="Make the base 650 deep…  (Enter sends, Shift+Enter new line)"></textarea>
-        <div class="row2"><button id="chatReset" class="quiet">New conversation</button><button id="chatSend">Send</button></div>
-      </div>
-    </div>
+    <div id="tab-ask" class="tab" hidden></div>
   </aside>
 </main>
 
@@ -132,7 +126,7 @@
     <label>Start from
       <select id="ndFrom"><option value="">a blank design (common plywood and timber ready)</option></select>
     </label>
-    <label>What do you want to build? <span class="muted small">(optional: the agent starts on it in the Ask tab)</span>
+    <label>What do you want to build? <span class="muted small">(optional: shown in the Ask tab to paste into the design's Talk)</span>
       <textarea id="ndAsk" rows="4" placeholder="A wall shelf for the garage, 2 m wide, 4 shelves, 40 cm deep, holding paint cans. Spruce frame, plywood shelves."></textarea>
     </label>
     <p class="muted small" id="ndPage"></p>

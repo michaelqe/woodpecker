@@ -57,6 +57,11 @@ def page_url(page_id: int, project: int | None = None) -> str:
 
 # ---------------------------------------------------------------- HTTP
 
+def talk_url(page_id: int) -> str:
+    """Magpie's Talk scoped to a page (opens the newest thread there, or an empty one)."""
+    return f"{os.environ.get('MAGPIE_PUBLIC_URL', 'https://magpie.app.kennedy.ee').rstrip('/')}/#/talk/page/{page_id}"
+
+
 def _req(method: str, path: str, body=None, *, raw: bytes | None = None, ctype: str | None = None):
     headers = {"Authorization": f"Bearer {os.environ.get('MAGPIE_API_TOKEN', '')}"}
     data = None
@@ -124,6 +129,7 @@ def info(name: str) -> dict:
     out = {"enabled": enabled(), **{k: s.get(k) for k in ("page_id", "published_at", "error", "by")}}
     if s.get("page_id"):
         out["url"] = page_url(s["page_id"], s.get("project_id"))
+        out["talk_url"] = talk_url(s["page_id"])
     return out
 
 

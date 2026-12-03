@@ -1,0 +1,210 @@
+{
+  "title": "Kitchen",
+  "description": "Our kitchen as measured by HJ (HOUSE-3, HOUSE-4): window counter run with oven cabinet, sink and drainer, the island with the hob, the counter return along the south wall and the fridge. Placed live into the house design (FURNITURE in scripts/house_model.py), so move things here, not there. Written once by scripts/kitchen_seed.py; edit with the Woodpecker tools. Keep the island's min corner (the part nearest the north-west of the room) in place, or move the placement in the house with it: the house puts this design's bounding-box min corner at a fixed spot.",
+  "units": "mm",
+  "anchored": "Fitted kitchen: nothing to tip over.",
+  "params": {},
+  "materials": {
+    "fixture": {
+      "name": "Built-in fixture (reference)",
+      "kind": "reference",
+      "color": "#a59e90"
+    },
+    "appliance": {
+      "name": "Appliance (reference)",
+      "kind": "reference",
+      "color": "#e8e8e8"
+    }
+  },
+  "parts": [
+    {
+      "id": "island",
+      "name": "Island",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        900,
+        2010,
+        900
+      ],
+      "at": [
+        0,
+        1546,
+        0
+      ],
+      "role": "Island from the north wall, parallel to the window counter, 1050 clear gap to the front of the window counter (HJ, 2 Dec 2026). Height 900."
+    },
+    {
+      "id": "hob",
+      "name": "Hob",
+      "group": "Kitchen",
+      "material": "appliance",
+      "size": [
+        520,
+        870,
+        15
+      ],
+      "at": [
+        330,
+        1886,
+        900
+      ],
+      "role": "Hob in the island: 800 from the north end, 340 from the open end, 330 of counter behind it on the dining side (HJ, 2 Dec 2026). GUESS: 520 deep."
+    },
+    {
+      "id": "oven_cabinet",
+      "name": "Oven cabinet",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        620,
+        900
+      ],
+      "at": [
+        1950,
+        2936,
+        0
+      ],
+      "role": "Window-wall run, 600 deep, first 620 from the north wall. Facing the window, left (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "window_counter_1",
+      "name": "Window counter",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        640,
+        900
+      ],
+      "at": [
+        1950,
+        2296,
+        0
+      ],
+      "role": "Window-wall counter, 620-1260 from the north wall (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "sink",
+      "name": "Sink",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        340,
+        900
+      ],
+      "at": [
+        1950,
+        1956,
+        0
+      ],
+      "role": "Sink basin 340 wide, 1260-1600; lines up with the kitchen window (HJ, 2 Dec 2026). A plain block."
+    },
+    {
+      "id": "window_counter_2",
+      "name": "Window counter strip",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        45,
+        900
+      ],
+      "at": [
+        1950,
+        1911,
+        0
+      ],
+      "role": "Strip of counter between the sink and the drainer, 1600-1645 (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "drainer",
+      "name": "Drainer",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        160,
+        900
+      ],
+      "at": [
+        1950,
+        1751,
+        0
+      ],
+      "role": "Mini drainer 160 wide, 1645-1805 (HJ, 2 Dec 2026). A plain block."
+    },
+    {
+      "id": "window_counter_3",
+      "name": "Window counter",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        1116,
+        900
+      ],
+      "at": [
+        1950,
+        635,
+        0
+      ],
+      "role": "Counter from the drainer toward the corner, 1805-2925; the run goes on to the south wall (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "corner_counter",
+      "name": "Corner counter",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        635,
+        900
+      ],
+      "at": [
+        1950,
+        0,
+        0
+      ],
+      "role": "Corner where the window counter meets the return along the south wall (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "return_counter",
+      "name": "Counter return",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        505,
+        635,
+        900
+      ],
+      "at": [
+        1445,
+        0,
+        0
+      ],
+      "role": "Counter along the south wall, 635 deep, 0-1105 from the east wall; 50 further out than the window counter. Overlap with the corner left out (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "fridge",
+      "name": "Fridge",
+      "group": "Kitchen",
+      "material": "appliance",
+      "size": [
+        910,
+        720,
+        1800
+      ],
+      "at": [
+        535,
+        0,
+        0
+      ],
+      "role": "Free-standing fridge 910 wide x 720 deep, 1105-2015 from the east wall (HJ, 2 Dec 2026). GUESS: height 1800."
+    }
+  ],
+  "joints": [],
+  "hardware": []
+}

@@ -3782,193 +3782,6 @@
       "role": "Built-in wardrobe by the front door, 1921 x 800."
     },
     {
-      "id": "house-kitchen-island",
-      "name": "Kitchen island",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        2010,
-        900,
-        900
-      ],
-      "at": [
-        -14166,
-        2866,
-        0
-      ],
-      "role": "Island from the north wall, 900 x 2010, parallel to the east counter; 1050 clear gap to the front of the east counter (HJ, 2 Dec 2026). Height 900 (HJ)."
-    },
-    {
-      "id": "house-kitchen-hob",
-      "name": "Hob",
-      "group": "House: kitchen",
-      "material": "appliance",
-      "size": [
-        870,
-        520,
-        15
-      ],
-      "at": [
-        -13366,
-        3196,
-        900
-      ],
-      "role": "Starts 800 from the wall and ends 340 from the open end, 330 of counter behind it on the dining side (HJ, 2 Dec 2026). So it is 870 long. GUESS: 520 deep."
-    },
-    {
-      "id": "house-kc-oven",
-      "name": "Oven cabinet",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        620,
-        600,
-        900
-      ],
-      "at": [
-        -14166,
-        4816,
-        0
-      ],
-      "role": "Window-wall run, 600 deep, 0-620 from the north wall (HJ, 2 Dec 2026). Facing the window, left."
-    },
-    {
-      "id": "house-kc-counter-1",
-      "name": "Counter",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        640,
-        600,
-        900
-      ],
-      "at": [
-        -13546,
-        4816,
-        0
-      ],
-      "role": "Window-wall counter, 620-1260 from the north wall (HJ, 2 Dec 2026)."
-    },
-    {
-      "id": "house-kc-sink",
-      "name": "Sink basin",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        340,
-        600,
-        900
-      ],
-      "at": [
-        -12906,
-        4816,
-        0
-      ],
-      "role": "Sink basin 340 wide, 1260-1600; lines up with the Kitchen window (HJ, 2 Dec 2026). Drawn as a plain block."
-    },
-    {
-      "id": "house-kc-counter-2",
-      "name": "Counter",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        45,
-        600,
-        900
-      ],
-      "at": [
-        -12566,
-        4816,
-        0
-      ],
-      "role": "Strip of counter, 1600-1645 (HJ, 2 Dec 2026)."
-    },
-    {
-      "id": "house-kc-drainer",
-      "name": "Mini drainer",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        160,
-        600,
-        900
-      ],
-      "at": [
-        -12521,
-        4816,
-        0
-      ],
-      "role": "Mini drainer 160 wide, 1645-1805 (HJ, 2 Dec 2026). Drawn as a plain block."
-    },
-    {
-      "id": "house-kc-counter-3",
-      "name": "Counter",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        1116,
-        600,
-        900
-      ],
-      "at": [
-        -12361,
-        4816,
-        0
-      ],
-      "role": "Counter from the drainer to the corner, 1805-2925; the run goes on to the south wall (HJ, 2 Dec 2026)."
-    },
-    {
-      "id": "house-kc-corner",
-      "name": "Corner counter",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        635,
-        600,
-        900
-      ],
-      "at": [
-        -11245,
-        4816,
-        0
-      ],
-      "role": "Corner where the window-wall counter meets the return along the south wall (HJ, 2 Dec 2026)."
-    },
-    {
-      "id": "house-kc-return",
-      "name": "Counter return",
-      "group": "House: kitchen",
-      "material": "fixture",
-      "size": [
-        635,
-        505,
-        900
-      ],
-      "at": [
-        -11245,
-        4311,
-        0
-      ],
-      "role": "Counter along the south wall, 635 deep from the wall, 0-1105 from the east wall (HJ, 2 Dec 2026). Sticks out 50 past the front of the window-wall counter. Overlap with the corner is left out."
-    },
-    {
-      "id": "house-kc-fridge",
-      "name": "Fridge",
-      "group": "House: kitchen",
-      "material": "appliance",
-      "size": [
-        720,
-        910,
-        1800
-      ],
-      "at": [
-        -11330,
-        3401,
-        0
-      ],
-      "role": "Free-standing fridge 910 wide x 720 deep, 1105-2015 from the east wall (HJ, 2 Dec 2026). GUESS: height 1800. Bare wall from the fridge (x 6151) to the doorway edge at x 5626, 525 mm (g-i1 is 2540 from the east wall, HJ, 2 Dec 2026)."
-    },
-    {
       "id": "house-washer",
       "name": "Washing machine",
       "group": "House: upper floor",
@@ -4290,6 +4103,22 @@
         3000
       ],
       "role": "Railing round the stairwell upstairs."
+    },
+    {
+      "id": "house-kitchen",
+      "name": "kitchen",
+      "group": "House: kitchen",
+      "design": "kitchen",
+      "at": [
+        -10610,
+        2866,
+        0
+      ],
+      "rotate": {
+        "axis": "z",
+        "deg": 90
+      },
+      "role": "The kitchen design, placed live (edit `kitchen`)."
     }
   ],
   "joints": [

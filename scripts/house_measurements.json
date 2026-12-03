@@ -1,0 +1,22 @@
+{
+  "_about": "Measured numbers the house scripts read (scripts/house_model.py, scripts/kitchen_seed.py). Each has value (mm), source and date. A new measurement changes this file, not Python. Plan coordinates are the drawing's (x along grid 1 to 4, y down the drawing from the outer face of the kitchen wall).",
+  "g_i1_from_east_wall": {"value": 2540, "source": "HJ, tape: east wall inner face to the doorway edge (kitchen / stair wall)", "date": "2026-12-02"},
+  "kitchen_east_window_sill": {"value": 965, "source": "HJ, tape (HOUSE-3)", "date": "2026-12-02"},
+  "kitchen_east_window_head": {"value": 2035, "source": "HJ, tape (HOUSE-3)", "date": "2026-12-02"},
+  "kitchen": {
+    "_about": "Used once by scripts/kitchen_seed.py to write designs/kitchen.json. Offsets are from the north wall's inner face (plan y 284) unless noted.",
+    "counter_depth": {"value": 600, "source": "HJ, window-wall run", "date": "2026-12-02"},
+    "counter_height": {"value": 900, "source": "HJ", "date": "2026-12-02"},
+    "window_run_edges": {"value": [0, 620, 1260, 1600, 1645, 1805, 2921, 3556],
+        "source": "HJ: oven cabinet 0-620, counter 620-1260, sink 1260-1600 (lines up with the kitchen window), strip 1600-1645, mini drainer 1645-1805, counter to the corner 1805-2925 (traced 2921), corner to the south wall",
+        "date": "2026-12-02"},
+    "island_gap_to_window_counter": {"value": 1050, "source": "HJ, clear gap to the front of the window-wall counter", "date": "2026-12-02"},
+    "island_size": {"value": [900, 2010], "source": "HJ, width x length, from the north wall; height 900", "date": "2026-12-02"},
+    "hob_in_island": {"value": {"from_north_end": 800, "from_open_end": 340, "from_dining_side": 330, "from_counter_side": 50, "depth_guess": 520},
+        "source": "HJ: starts 800 from the wall, ends 340 from the open end, 330 of counter behind it on the dining side. Depth 520 is a GUESS", "date": "2026-12-02"},
+    "return_counter": {"value": {"depth": 635, "from_east_wall": 1105},
+        "source": "HJ: along the south wall, 635 deep, 0-1105 from the east wall", "date": "2026-12-02"},
+    "fridge": {"value": {"width": 910, "depth": 720, "from_east_wall": 1105, "height_guess": 1800},
+        "source": "HJ: free-standing, 910 x 720, 1105-2015 from the east wall. Height 1800 is a GUESS", "date": "2026-12-02"}
+  }
+}

@@ -111,6 +111,12 @@ def house_on_pad(walls=None, rooms=None, blocks=None):
     out = house.to_site(parts, group=None)
     for q in out:
         q["group"] = "House: " + q["group"].lower() if q["group"] != "Site" else "House: outside"
+    # The kitchen is its own design, placed live: turned 90 degrees like to_site() turns the rest
+    # (house x, y -> site -y, x - SOUTH_WEST), `at` = where its min corner lands.
+    kx, ky, kz = house.KITCHEN_AT
+    out.append({"id": "house-kitchen", "name": "kitchen", "group": "House: kitchen", "design": "kitchen",
+                "at": [-ky, kx - house.SOUTH_WEST, kz], "rotate": {"axis": "z", "deg": 90},
+                "role": "The kitchen design, placed live (edit `kitchen`)."})
     return out
 
 

@@ -18,6 +18,11 @@ rotates the shell into the garage site frame (origin at the house's SE / pad's S
 Change the house here and re-run; do not edit designs/house.json with the tools, the next run
 overwrites it. Everything is a reference part: nothing here is built, so there is no cut list.
 
+Measured numbers (the kitchen's walls and window, HJ's tape measurements) are data in
+scripts/house_measurements.json, each with source and date; this script reads them. The kitchen's
+fittings are not generated: they are the ordinary design designs/kitchen.json (written once by
+scripts/kitchen_seed.py, edited with the tools) placed live below through FURNITURE.
+
 Assumed until measured: ceilings 2700, floor between storeys 300, window sills 900, window and
 door heads 2100. Positions marked GUESS in a note are read off the photo without a dimension.
 """
@@ -27,6 +32,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import house_electrical as electrical  # noqa: E402  (sockets, switches, lights: HOUSE-2)
+
+MEASUREMENTS = json.loads((Path(__file__).resolve().parent / "house_measurements.json").read_text())
+EAST_INNER = 8166  # inner face of the east wall
+
+
+def measured(name):
+    return MEASUREMENTS[name]["value"]
+
 
 GROUND, UPPER = 0, 1
 LEVEL = {GROUND: {"z": 0, "h": 3000, "name": "Ground floor"},
@@ -56,7 +69,8 @@ WALLS = [
     ("g-n", GROUND, "North wall by the kitchen", [2750, 0, 8450, 284], [
         dict(t="w", a=3634, b=4634, name="Kitchen window")]),
     ("g-e", GROUND, "East wall", [8166, 0, 8450, 14450], [
-        dict(t="w", a=891, b=2891, sill=965, head=2035, name="Kitchen window"),
+        dict(t="w", a=891, b=2891, sill=measured("kitchen_east_window_sill"),
+             head=measured("kitchen_east_window_head"), name="Kitchen window"),
         dict(t="w", a=4382, b=5282, name="Hall window"),
         dict(t="d", a=6683, b=7687, name="Front door"),
         dict(t="w", a=10147, b=11059, name="Sink room window")]),
@@ -76,7 +90,7 @@ WALLS = [
         dict(t="w", a=7000, b=9441, sill=500, head=2300, name="Living room window 2", note="GUESS: one window or two, sill height")]),
     ("g-bs", GROUND, "Bay south wall", [0, 9866, 2750, 10150], []),
     # Ground floor, interior
-    ("g-i1", GROUND, "Kitchen / stair wall", [5626, 3840, 8166, 4034], []),
+    ("g-i1", GROUND, "Kitchen / stair wall", [EAST_INNER - measured("g_i1_from_east_wall"), 3840, EAST_INNER, 4034], []),
     ("g-i2", GROUND, "Stair side wall", [5766, 4034, 5858, 5150], []),
     ("g-i3", GROUND, "Hall / office wall", [3034, 9866, 8166, 10060], [
         dict(t="d", a=4674, b=5474, name="Office door"),
@@ -173,46 +187,14 @@ BLOCKS = [
      "Chimney through bedroom 3, from the plan symbol."),
     ("hall-wardrobe", GROUND, "Hall wardrobe", [6245, 7874, 8166, 8674], [0, 2400], "fixture",
      "Built-in wardrobe by the front door, 1921 x 800."),
-    ("kitchen-island", GROUND, "Kitchen island", [5616, 284, 6516, 2294], [0, 900], "fixture",
-     "Island from the north wall, 900 x 2010, parallel to the east counter; 1050 clear gap to the front of "
-     "the east counter (HJ, 2 Dec 2026). Height 900 (HJ)."),
-    ("kitchen-hob", GROUND, "Hob", [5946, 1084, 6466, 1954], [900, 915], "appliance",
-     "Starts 800 from the wall and ends 340 from the open end, 330 of counter behind it on the dining side "
-     "(HJ, 2 Dec 2026). So it is 870 long. GUESS: 520 deep."),
-    ("kc-oven", GROUND, "Oven cabinet", [7566, 284, 8166, 904], [0, 900], "fixture",
-     "Window-wall run, 600 deep, 0-620 from the north wall (HJ, 2 Dec 2026). Facing the window, left."),
-    ("kc-counter-1", GROUND, "Counter", [7566, 904, 8166, 1544], [0, 900], "fixture",
-     "Window-wall counter, 620-1260 from the north wall (HJ, 2 Dec 2026)."),
-    ("kc-sink", GROUND, "Sink basin", [7566, 1544, 8166, 1884], [0, 900], "fixture",
-     "Sink basin 340 wide, 1260-1600; lines up with the Kitchen window (HJ, 2 Dec 2026). Drawn as a plain block."),
-    ("kc-counter-2", GROUND, "Counter", [7566, 1884, 8166, 1929], [0, 900], "fixture",
-     "Strip of counter, 1600-1645 (HJ, 2 Dec 2026)."),
-    ("kc-drainer", GROUND, "Mini drainer", [7566, 1929, 8166, 2089], [0, 900], "fixture",
-     "Mini drainer 160 wide, 1645-1805 (HJ, 2 Dec 2026). Drawn as a plain block."),
-    ("kc-counter-3", GROUND, "Counter", [7566, 2089, 8166, 3205], [0, 900], "fixture",
-     "Counter from the drainer to the corner, 1805-2925; the run goes on to the south wall (HJ, 2 Dec 2026)."),
-    ("kc-corner", GROUND, "Corner counter", [7566, 3205, 8166, 3840], [0, 900], "fixture",
-     "Corner where the window-wall counter meets the return along the south wall (HJ, 2 Dec 2026)."),
-    ("kc-return", GROUND, "Counter return", [7061, 3205, 7566, 3840], [0, 900], "fixture",
-     "Counter along the south wall, 635 deep from the wall, 0-1105 from the east wall (HJ, 2 Dec 2026). "
-     "Sticks out 50 past the front of the window-wall counter. Overlap with the corner is left out."),
-    ("kc-fridge", GROUND, "Fridge", [6151, 3120, 7061, 3840], [0, 1800], "appliance",
-     "Free-standing fridge 910 wide x 720 deep, 1105-2015 from the east wall (HJ, 2 Dec 2026). "
-     "GUESS: height 1800. Bare wall from the fridge (x 6151) to the doorway edge at x 5626, 525 mm (g-i1 is 2540 from the east wall, HJ, 2 Dec 2026)."),
     ("washer", UPPER, "Washing machine", [5870, 10700, 6470, 11300], [0, 850], "appliance",
      "Laundry across from the bath. GUESS: exact position."),
 ]
 
 
-# Blocks that get their own layer (part group) in the viewer instead of their floor's, so they can
-# be shown or hidden on their own. The kitchen: island, hob, the L counter run and the fridge.
-KITCHEN_LAYER = "Kitchen"
-
-
 def block_layer(bid, floor):
-    if bid.startswith(("kitchen-", "kc-")):
-        return KITCHEN_LAYER
     return LEVEL[floor]["name"]
+
 
 # ---------------------------------------------------------------- furniture
 # Other Woodpecker designs placed in the house, live: edit the design and the house follows (the
@@ -220,7 +202,15 @@ def block_layer(bid, floor):
 # frame (x as the plan, y = DEPTH - plan y, z up from the ground-floor floor) and is where the
 # design's bounding-box min corner goes before the turn about z; with deg 180 it is the max corner.
 # (id, design, room, at, z-rotation in degrees, role)
+# The kitchen is placed on its own layer (group "Kitchen", FURNITURE_GROUP). Its `at` is the min
+# corner of designs/kitchen.json as seeded (west face of the island, south end of the kitchen);
+# tests/test_house.py checks it against scripts/kitchen_seed.py.
+KITCHEN_AT = [5616, 10610, 0]
+FURNITURE_GROUP = {"kitchen": "Kitchen"}
 FURNITURE = [
+    ("kitchen", "kitchen", "kook", KITCHEN_AT, 0,
+     "The kitchen fittings (window counter, sink, drainer, island, hob, fridge) as an ordinary design: "
+     "edit `kitchen`, not this script. Positions measured by HJ, 2 Dec 2026."),
     ("tv_cart", "tv-cart", "elutuba", [1982, 5234, 20], 180,
      "The rolling TV cart in the living room, against the solid south wall of the bay, screen toward the room. "
      "GUESS: position; move it here in FURNITURE."),
@@ -230,7 +220,7 @@ FURNITURE = [
 def furniture_parts():
     out = []
     for fid, design, room, at, deg, role in FURNITURE:
-        p = {"id": fid, "name": design, "group": "Furniture", "design": design, "at": at, "role": role}
+        p = {"id": fid, "name": design, "group": FURNITURE_GROUP.get(design, "Furniture"), "design": design, "at": at, "role": role}
         if deg:
             p["rotate"] = {"axis": "z", "deg": deg}
         out.append(p)

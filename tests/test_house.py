@@ -38,7 +38,7 @@ def test_furniture_is_placed_live_inside_its_room():
         # back to drawing coordinates: plan y = DEPTH - Woodpecker y
         x0, x1, y0, y1 = lo[0], hi[0], house.DEPTH - hi[1], house.DEPTH - lo[1]
         assert any(rx0 <= x0 and x1 <= rx1 and ry0 <= y0 and y1 <= ry1 for rx0, ry0, rx1, ry1 in rooms[room]), (fid, lo, hi)
-        assert lo[2] >= 20 - 1e-6, fid  # on the floor, not in it
+        assert lo[2] >= (0 if fid == "kitchen" else 20) - 1e-6, fid  # on the floor, not in it
 
 
 def test_shell_is_exterior_only_and_fits_the_pad():
@@ -198,40 +198,91 @@ def test_cars_clear_the_back_step_only_in_the_concept():
         assert hit is blocked, name
 
 
-def test_kitchen_layout_from_hj_measurements():
-    blocks = {b[0]: b for b in house.BLOCKS}
-    isl = blocks["kitchen-island"][3]
-    east = [blocks[k][3] for k in blocks if k.startswith("kc-") and k not in ("kc-return", "kc-fridge")]
-    front = min(r[0] for r in east)
-    assert front == 8166 - 600
-    assert front - isl[2] == 1050  # clear gap to the window counter
-    assert (isl[2] - isl[0], isl[3] - isl[1]) == (900, 2010)
-    hob = blocks["kitchen-hob"][3]
-    assert hob[0] - isl[0] == 330 and isl[2] - hob[2] == 50
-    assert hob[1] - isl[1] == 800 and isl[3] - hob[3] == 340
-    fr = blocks["kc-fridge"][3]
-    assert (fr[2] - fr[0], fr[3] - fr[1]) == (910, 720)
-    ret = blocks["kc-return"][3]
-    assert ret[3] - ret[1] == 635 and 8166 - ret[0] == 1105
-    for b in blocks.values():
-        if b[0].startswith("kc-") and b[0] != "kc-fridge":
-            assert b[4] == [0, 900]
-    win = next(o for w in house.WALLS if w[0] == "g-e" for o in w[4] if o["name"] == "Kitchen window")
-    assert (win["sill"], win["head"]) == (965, 2035)
+# Where the kitchen fittings stood while house_model.py generated them (plan coordinates,
+# [x0, y0, x1, y1, z0, z1]); the placed `kitchen` design must put them in the same spot (within 1 mm).
+KITCHEN_BEFORE = {
+    "island": [5616, 284, 6516, 2294, 0, 900],
+    "hob": [5946, 1084, 6466, 1954, 900, 915],
+    "oven_cabinet": [7566, 284, 8166, 904, 0, 900],
+    "window_counter_1": [7566, 904, 8166, 1544, 0, 900],
+    "sink": [7566, 1544, 8166, 1884, 0, 900],
+    "window_counter_2": [7566, 1884, 8166, 1929, 0, 900],
+    "drainer": [7566, 1929, 8166, 2089, 0, 900],
+    "window_counter_3": [7566, 2089, 8166, 3205, 0, 900],
+    "corner_counter": [7566, 3205, 8166, 3840, 0, 900],
+    "return_counter": [7061, 3205, 7566, 3840, 0, 900],
+    "fridge": [6151, 3120, 7061, 3840, 0, 1800],
+}
+
+
+def _seed():
+    spec = importlib.util.spec_from_file_location("kitchen_seed", REPO / "scripts" / "kitchen_seed.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_kitchen_is_a_placed_design_at_the_same_positions_as_before():
+    d = model.load(REPO / "designs" / "house.json")
+    assert not d.issues
+    assert not [b for b in house.BLOCKS if b[0].startswith(("kitchen-", "kc-"))]  # no longer generated
+    got = {p.id.split("/", 1)[1]: p for p in d.parts if p.source == "kitchen"}
+    assert set(got) == set(KITCHEN_BEFORE)
+    for pid, (x0, y0, x1, y1, z0, z1) in KITCHEN_BEFORE.items():
+        p = got[pid]
+        have = [p.at[0], house.DEPTH - p.max[1], p.max[0], house.DEPTH - p.at[1], p.at[2], p.max[2]]
+        assert all(abs(a - b) <= 1 for a, b in zip(have, (x0, y0, x1, y1, z0, z1))), (pid, have)
+
+
+def test_kitchen_design_is_ordinary_and_matches_the_seed():
+    seed = _seed()
+    assert house.KITCHEN_AT == seed.origin(seed.rects(house.MEASUREMENTS))
+    k = model.load(REPO / "designs" / "kitchen.json")  # opens on its own
+    assert not k.issues and {p.id for p in k.parts} == set(KITCHEN_BEFORE)
+    assert all(p.group == "Kitchen" for p in k.parts)
+
+
+def test_kitchen_seed_never_overwrites_an_edited_kitchen(tmp_path):
+    import subprocess
+    import sys
+    (tmp_path / "kitchen.json").write_text("{}")
+    r = subprocess.run([sys.executable, str(REPO / "scripts" / "kitchen_seed.py"), str(tmp_path)], capture_output=True, text=True)
+    assert r.returncode != 0 and (tmp_path / "kitchen.json").read_text() == "{}"
 
 
 def test_kitchen_is_its_own_layer():
     d = model.load(REPO / "designs" / "house.json")
-    kitchen = {p.id for p in d.parts if p.group == "Kitchen"}
-    want = {b[0] for b in house.BLOCKS if b[0].startswith(("kitchen-", "kc-"))}
-    assert want and kitchen == want
-    assert {"kitchen-island", "kitchen-hob", "kc-sink", "kc-fridge"} <= kitchen
+    assert {p.id for p in d.parts if p.group == "Kitchen"} == {p.id for p in d.parts if p.source == "kitchen"}
+    assert {"kitchen/island", "kitchen/hob", "kitchen/sink", "kitchen/fridge"} <= {p.id for p in d.parts if p.group == "Kitchen"}
+
+
+def test_measurements_file_is_used_by_the_script():
+    m = house.MEASUREMENTS
+    for key, v in m.items():
+        if not key.startswith("_") and key != "kitchen":
+            assert v["source"] and v["date"], key
+    wall = next(w for w in house.WALLS if w[0] == "g-i1")
+    assert house.EAST_INNER - wall[3][0] == m["g_i1_from_east_wall"]["value"] == 2540
+    win = next(o for w in house.WALLS if w[0] == "g-e" for o in w[4] if o["name"] == "Kitchen window")
+    assert (win["sill"], win["head"]) == (m["kitchen_east_window_sill"]["value"], m["kitchen_east_window_head"]["value"]) == (965, 2035)
+    # a new measurement is data: rerun the script's module with a changed file and the wall follows
+    import json as _json
+    import tempfile
+    changed = _json.loads(_json.dumps(m))
+    changed["g_i1_from_east_wall"]["value"] = 2600
+    src = (REPO / "scripts" / "house_model.py").read_text()
+    with tempfile.TemporaryDirectory() as t:
+        (Path(t) / "house_measurements.json").write_text(_json.dumps(changed))
+        (Path(t) / "house_model.py").write_text(src)
+        (Path(t) / "house_electrical.py").write_text((REPO / "scripts" / "house_electrical.py").read_text())
+        sp = importlib.util.spec_from_file_location("hm2", Path(t) / "house_model.py")
+        mod = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(mod)
+    assert next(w for w in mod.WALLS if w[0] == "g-i1")[3][0] == 8166 - 2600
 
 
 def test_kitchen_south_wall_runs_2540_from_the_east_wall():
-    east = next(w for w in house.WALLS if w[0] == "g-e")
+    d = model.load(REPO / "designs" / "house.json")
     wall = next(w for w in house.WALLS if w[0] == "g-i1")
-    assert east[3][0] == 8166
-    assert 8166 - wall[3][0] == 2540  # HJ, 2 Dec 2026: east wall inner face to the doorway edge
-    fridge = next(b for b in house.BLOCKS if b[0] == "kc-fridge")
-    assert fridge[3][0] - wall[3][0] == 525
+    fridge = next(p for p in d.parts if p.id == "kitchen/fridge")
+    assert fridge.at[0] - wall[3][0] == 525

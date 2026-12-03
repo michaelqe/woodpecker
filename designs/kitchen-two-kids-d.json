@@ -1,0 +1,735 @@
+{
+  "title": "Kitchen · D both at the long counter",
+  "description": "Our kitchen as measured by HJ (HOUSE-3, HOUSE-4): window counter run with oven cabinet, sink and drainer, the island with the hob, the counter return along the south wall and the fridge. Placed live into the house design (FURNITURE in scripts/house_model.py), so move things here, not there. Written once by scripts/kitchen_seed.py; edit with the Woodpecker tools. Keep the island's min corner (the part nearest the north-west of the room) in place, or move the placement in the house with it: the house puts this design's bounding-box min corner at a fixed spot.",
+  "units": "mm",
+  "anchored": "Fitted kitchen: nothing to tip over.",
+  "params": {},
+  "materials": {
+    "fixture": {
+      "name": "Built-in fixture (reference)",
+      "kind": "reference",
+      "color": "#a59e90"
+    },
+    "appliance": {
+      "name": "Appliance (reference)",
+      "kind": "reference",
+      "color": "#e8e8e8"
+    }
+  },
+  "parts": [
+    {
+      "id": "island",
+      "name": "Island",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        900,
+        2010,
+        900
+      ],
+      "at": [
+        0,
+        1546,
+        0
+      ],
+      "role": "Island from the north wall, parallel to the window counter, 1050 clear gap to the front of the window counter (HJ, 2 Dec 2026). Height 900."
+    },
+    {
+      "id": "hob",
+      "name": "Hob",
+      "group": "Kitchen",
+      "material": "appliance",
+      "size": [
+        520,
+        870,
+        15
+      ],
+      "at": [
+        330,
+        1886,
+        900
+      ],
+      "role": "Hob in the island: 800 from the north end, 340 from the open end, 330 of counter behind it on the dining side (HJ, 2 Dec 2026). GUESS: 520 deep."
+    },
+    {
+      "id": "oven_cabinet",
+      "name": "Oven cabinet",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        620,
+        900
+      ],
+      "at": [
+        1950,
+        2936,
+        0
+      ],
+      "role": "Window-wall run, 600 deep, first 620 from the north wall. Facing the window, left (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "window_counter_1",
+      "name": "Window counter",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        640,
+        900
+      ],
+      "at": [
+        1950,
+        2296,
+        0
+      ],
+      "role": "Window-wall counter, 620-1260 from the north wall (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "sink",
+      "name": "Sink",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        340,
+        900
+      ],
+      "at": [
+        1950,
+        1956,
+        0
+      ],
+      "role": "Sink basin 340 wide, 1260-1600; lines up with the kitchen window (HJ, 2 Dec 2026). A plain block."
+    },
+    {
+      "id": "window_counter_2",
+      "name": "Window counter strip",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        45,
+        900
+      ],
+      "at": [
+        1950,
+        1911,
+        0
+      ],
+      "role": "Strip of counter between the sink and the drainer, 1600-1645 (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "drainer",
+      "name": "Drainer",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        160,
+        900
+      ],
+      "at": [
+        1950,
+        1751,
+        0
+      ],
+      "role": "Mini drainer 160 wide, 1645-1805 (HJ, 2 Dec 2026). A plain block."
+    },
+    {
+      "id": "window_counter_3",
+      "name": "Window counter",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        1116,
+        900
+      ],
+      "at": [
+        1950,
+        635,
+        0
+      ],
+      "role": "Counter from the drainer toward the corner, 1805-2925; the run goes on to the south wall (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "corner_counter",
+      "name": "Corner counter",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        600,
+        635,
+        900
+      ],
+      "at": [
+        1950,
+        0,
+        0
+      ],
+      "role": "Corner where the window counter meets the return along the south wall (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "return_counter",
+      "name": "Counter return",
+      "group": "Kitchen",
+      "material": "fixture",
+      "size": [
+        505,
+        635,
+        900
+      ],
+      "at": [
+        1445,
+        0,
+        0
+      ],
+      "role": "Counter along the south wall, 635 deep, 0-1105 from the east wall; 50 further out than the window counter. Overlap with the corner left out (HJ, 2 Dec 2026)."
+    },
+    {
+      "id": "fridge",
+      "name": "Fridge",
+      "group": "Kitchen",
+      "material": "appliance",
+      "size": [
+        910,
+        720,
+        1800
+      ],
+      "at": [
+        535,
+        0,
+        0
+      ],
+      "role": "Free-standing fridge 910 wide x 720 deep, 1105-2015 from the east wall (HJ, 2 Dec 2026). GUESS: height 1800."
+    },
+    {
+      "id": "aisle_island_to_window_counter",
+      "name": "Aisle, island to window counter",
+      "zone": "aisle",
+      "group": "Zones",
+      "color": "#4caf8c",
+      "at": [
+        900.0,
+        1900.0,
+        0.0
+      ],
+      "size": [
+        1050.0,
+        856.0,
+        900.0
+      ],
+      "people": 1,
+      "role": "Clear walking space: the check compares its width with what people need.",
+      "across": "x"
+    },
+    {
+      "id": "aisle_left_beside_the_stools",
+      "name": "Aisle left beside the stools",
+      "zone": "aisle",
+      "group": "Zones",
+      "color": "#4caf8c",
+      "at": [
+        900.0,
+        951.0,
+        0.0
+      ],
+      "size": [
+        650.0,
+        800.0,
+        900.0
+      ],
+      "people": 1,
+      "role": "Clear walking space: the check compares its width with what people need.",
+      "across": "x"
+    },
+    {
+      "id": "reach_of_hj_at_the_hob_north_end",
+      "name": "Reach of HJ at the hob, north end",
+      "zone": "reach",
+      "group": "Zones",
+      "color": "#e8b84a",
+      "shape": "cylinder",
+      "size": [
+        1000.0,
+        1000.0,
+        10
+      ],
+      "who": "adult",
+      "reach_mm": 500.0,
+      "at": [
+        550.0,
+        2350.0,
+        900.0
+      ],
+      "source": "arm reach beyond the body: adult 50 cm, small child 35 cm are assumed typical values; change with reach_mm",
+      "role": "How far a standing person can reach from where they stand."
+    },
+    {
+      "id": "reach_of_hj_at_the_hob_south_end",
+      "name": "Reach of HJ at the hob, south end",
+      "zone": "reach",
+      "group": "Zones",
+      "color": "#e8b84a",
+      "shape": "cylinder",
+      "size": [
+        1000.0,
+        1000.0,
+        10
+      ],
+      "who": "adult",
+      "reach_mm": 500.0,
+      "at": [
+        550.0,
+        1480.0,
+        900.0
+      ],
+      "source": "arm reach beyond the body: adult 50 cm, small child 35 cm are assumed typical values; change with reach_mm",
+      "role": "How far a standing person can reach from where they stand."
+    },
+    {
+      "id": "kid_1_stool",
+      "name": "Kid 1 stool",
+      "zone": "stool",
+      "group": "Zones",
+      "color": "#8f7fd6",
+      "size": [
+        400.0,
+        400.0,
+        450.0
+      ],
+      "at": [
+        1550.0,
+        1351.0,
+        0.0
+      ],
+      "shape": "cylinder",
+      "role": "A stool standing here: must not overlap any part."
+    },
+    {
+      "id": "reach_of_kid_1",
+      "name": "Reach of Kid 1",
+      "zone": "reach",
+      "group": "Zones",
+      "color": "#e8b84a",
+      "shape": "cylinder",
+      "size": [
+        700.0,
+        700.0,
+        10
+      ],
+      "who": "child",
+      "reach_mm": 350.0,
+      "at": [
+        1400.0,
+        1201.0,
+        900.0
+      ],
+      "source": "arm reach beyond the body: adult 50 cm, small child 35 cm are assumed typical values; change with reach_mm",
+      "role": "How far a standing person can reach from where they stand."
+    },
+    {
+      "id": "kid_2_stool",
+      "name": "Kid 2 stool",
+      "zone": "stool",
+      "group": "Zones",
+      "color": "#8f7fd6",
+      "size": [
+        400.0,
+        400.0,
+        450.0
+      ],
+      "at": [
+        1550.0,
+        951.0,
+        0.0
+      ],
+      "shape": "cylinder",
+      "role": "A stool standing here: must not overlap any part."
+    },
+    {
+      "id": "reach_of_kid_2",
+      "name": "Reach of Kid 2",
+      "zone": "reach",
+      "group": "Zones",
+      "color": "#e8b84a",
+      "shape": "cylinder",
+      "size": [
+        700.0,
+        700.0,
+        10
+      ],
+      "who": "child",
+      "reach_mm": 350.0,
+      "at": [
+        1400.0,
+        801.0,
+        900.0
+      ],
+      "source": "arm reach beyond the body: adult 50 cm, small child 35 cm are assumed typical values; change with reach_mm",
+      "role": "How far a standing person can reach from where they stand."
+    },
+    {
+      "id": "hj",
+      "name": "HJ",
+      "zone": "person",
+      "group": "Zones",
+      "color": "#8f7fd6",
+      "size": [
+        300.0,
+        500.0,
+        1700.0
+      ],
+      "at": [
+        1150.0,
+        1100.0,
+        0.0
+      ],
+      "role": "A person standing here: must not overlap any part."
+    },
+    {
+      "id": "hob_keep_clear_aisle_side",
+      "name": "Hob keep-clear (aisle side)",
+      "zone": "keep_clear",
+      "group": "Zones",
+      "color": "#d9473f",
+      "at": [
+        330.0,
+        1886.0,
+        915.0
+      ],
+      "size": [
+        820.0,
+        870.0,
+        600.0
+      ],
+      "of": [
+        "hob"
+      ],
+      "margin_mm": 300.0,
+      "role": "Space to keep free around a hot or busy part."
+    },
+    {
+      "id": "oven_door_open_assumed_45_cm_drop",
+      "name": "Oven door open (assumed 45 cm drop)",
+      "zone": "keep_clear",
+      "group": "Zones",
+      "color": "#d9473f",
+      "at": [
+        1500.0,
+        2996.0,
+        0.0
+      ],
+      "size": [
+        450.0,
+        500.0,
+        600.0
+      ],
+      "margin_mm": 300.0,
+      "role": "Space to keep free around a hot or busy part."
+    },
+    {
+      "id": "fridge_door_open_assumed_one_91_cm_door_hinged_east",
+      "name": "Fridge door open (assumed one 91 cm door, hinged east)",
+      "zone": "door_swing",
+      "group": "Zones",
+      "color": "#d9822b",
+      "shape": "prism",
+      "axis": "z",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -910.0,
+          0.0
+        ],
+        [
+          -879.0,
+          235.5
+        ],
+        [
+          -788.1,
+          455.0
+        ],
+        [
+          -643.5,
+          643.5
+        ],
+        [
+          -455.0,
+          788.1
+        ],
+        [
+          -235.5,
+          879.0
+        ],
+        [
+          0.0,
+          910.0
+        ]
+      ],
+      "length": 1800.0,
+      "at": [
+        1445.0,
+        720.0,
+        0.0
+      ],
+      "of": [
+        "fridge"
+      ],
+      "role": "Space the open door sweeps: nothing should be in it."
+    },
+    {
+      "id": "reach_of_hj_at_the_kettle_and_toaster",
+      "name": "Reach of HJ at the kettle and toaster",
+      "zone": "reach",
+      "group": "Zones",
+      "color": "#e8b84a",
+      "shape": "cylinder",
+      "size": [
+        1200.0,
+        1200.0,
+        10
+      ],
+      "who": "adult",
+      "reach_mm": 600.0,
+      "at": [
+        1300.0,
+        100.0,
+        900.0
+      ],
+      "source": "reach set by hand",
+      "role": "How far a standing person can reach from where they stand."
+    },
+    {
+      "id": "reach_of_hj_at_the_bread_machine",
+      "name": "Reach of HJ at the bread machine",
+      "zone": "reach",
+      "group": "Zones",
+      "color": "#e8b84a",
+      "shape": "cylinder",
+      "size": [
+        1200.0,
+        1200.0,
+        10
+      ],
+      "who": "adult",
+      "reach_mm": 600.0,
+      "at": [
+        1300.0,
+        -385.0,
+        900.0
+      ],
+      "source": "reach set by hand",
+      "role": "How far a standing person can reach from where they stand."
+    },
+    {
+      "id": "reach_of_hj_at_the_dish_drainer",
+      "name": "Reach of HJ at the dish drainer",
+      "zone": "reach",
+      "group": "Zones",
+      "color": "#e8b84a",
+      "shape": "cylinder",
+      "size": [
+        1200.0,
+        1200.0,
+        10
+      ],
+      "who": "adult",
+      "reach_mm": 600.0,
+      "at": [
+        1300.0,
+        1910.0,
+        900.0
+      ],
+      "source": "reach set by hand",
+      "role": "How far a standing person can reach from where they stand."
+    },
+    {
+      "id": "kettle",
+      "name": "Kettle",
+      "item": true,
+      "group": "Items",
+      "size": [
+        200.0,
+        200.0,
+        250.0
+      ],
+      "at": [
+        2350.0,
+        740.0,
+        900.0
+      ],
+      "role": "First from the sink: used most.",
+      "color": "#9fb0bd",
+      "typical": true,
+      "notes": "Typical size, not measured: replace with the real one."
+    },
+    {
+      "id": "toaster",
+      "name": "Toaster",
+      "item": true,
+      "group": "Items",
+      "size": [
+        180.0,
+        300.0,
+        200.0
+      ],
+      "at": [
+        2370.0,
+        410.0,
+        900.0
+      ],
+      "role": "Second from the sink.",
+      "color": "#9fb0bd",
+      "typical": true,
+      "notes": "Typical size, not measured: replace with the real one."
+    },
+    {
+      "id": "bread_machine",
+      "name": "Bread machine",
+      "item": true,
+      "group": "Items",
+      "size": [
+        420.0,
+        250.0,
+        300.0
+      ],
+      "at": [
+        2130.0,
+        90.0,
+        900.0
+      ],
+      "role": "In the corner: used least. 25 x 42 (HJ), fits under the wall cabinets.",
+      "color": "#9fb0bd"
+    },
+    {
+      "id": "oils_tray",
+      "name": "Oils tray",
+      "item": true,
+      "group": "Items",
+      "size": [
+        200.0,
+        300.0,
+        220.0
+      ],
+      "at": [
+        700.0,
+        2790.0,
+        900.0
+      ],
+      "role": "Cooking oils by the hob, not by the clean dishes.",
+      "color": "#9fb0bd",
+      "typical": true,
+      "notes": "Typical size, not measured: replace with the real one."
+    },
+    {
+      "id": "spoon_rest",
+      "name": "Spoon rest",
+      "item": true,
+      "group": "Items",
+      "size": [
+        150.0,
+        250.0,
+        30.0
+      ],
+      "at": [
+        750.0,
+        1560.0,
+        900.0
+      ],
+      "role": "Nearest the aisle.",
+      "color": "#9fb0bd",
+      "typical": true,
+      "notes": "Typical size, not measured: replace with the real one."
+    },
+    {
+      "id": "lid_holder",
+      "name": "Lid holder",
+      "item": true,
+      "group": "Items",
+      "size": [
+        150.0,
+        300.0,
+        250.0
+      ],
+      "at": [
+        590.0,
+        1560.0,
+        900.0
+      ],
+      "role": "Lids up to 30 x 15 (HJ), standing with its long side along the aisle.",
+      "color": "#9fb0bd"
+    },
+    {
+      "id": "spice_rack",
+      "name": "Spice rack",
+      "item": true,
+      "group": "Items",
+      "size": [
+        120.0,
+        300.0,
+        120.0
+      ],
+      "at": [
+        100.0,
+        2150.0,
+        900.0
+      ],
+      "role": "Low and tip-proof (step riser), in the strip behind the hob.",
+      "color": "#9fb0bd",
+      "typical": true,
+      "notes": "Typical size, not measured: replace with the real one."
+    },
+    {
+      "id": "dish_drainer",
+      "name": "Dish drainer",
+      "item": true,
+      "group": "Items",
+      "size": [
+        320.0,
+        420.0,
+        150.0
+      ],
+      "at": [
+        2230.0,
+        2300.0,
+        900.0
+      ],
+      "role": "42 x 32 (HJ), left of the sink (facing the window).",
+      "color": "#9fb0bd"
+    }
+  ],
+  "joints": [],
+  "hardware": [],
+  "option_of": "kitchen",
+  "option_label": "D both at the long counter",
+  "option_note": "Both kids side by side at the long counter, drainer to corner (112 cm); the stools touch and kid 2 is next to the kettle.",
+  "created_by": "agent",
+  "rooms": [
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "label": "kitchen",
+      "rect": [
+        0,
+        0,
+        2550,
+        3556
+      ],
+      "z": [
+        0,
+        2400
+      ],
+      "walls": {
+        "right": "window wall",
+        "left": "dining side",
+        "top": "north wall",
+        "bottom": "interior wall with the fridge"
+      }
+    }
+  ]
+}

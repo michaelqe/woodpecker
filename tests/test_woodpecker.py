@@ -112,3 +112,22 @@ def test_selection_roundtrip(home):
 def test_design_name_validation(home):
     with pytest.raises(DesignError):
         store.design_path("../etc/passwd")
+
+
+def test_generated_designs_refuse_edits(tmp_path, monkeypatch):
+    import pytest
+    from woodpecker import store
+    from woodpecker.model import DesignError
+    monkeypatch.setattr(store, "DESIGNS", tmp_path / "designs")
+    monkeypatch.setattr(store, "STATE", tmp_path / ".woodpecker")
+    (tmp_path / "designs").mkdir()
+    for name, script in [("house", "house_model.py"), ("garage-2car", "garage_options.py"),
+                         ("carport-2car", "garage_options.py"), ("house-carport", "house_carport.py"),
+                         ("house-carport-side-entrance", "house_carport.py")]:
+        with pytest.raises(DesignError, match=script) as e:
+            store.write(name, {"title": "x", "parts": []})
+        assert "ticket" in str(e.value)
+        with pytest.raises(DesignError, match="generated"):
+            store.undo(name)
+    assert store.generated_by("tv-cart") is None
+    assert store.generated_by("house-extension") is None

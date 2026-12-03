@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Run the woodpecker MCP server (stdio) against the LIVE designs on the droplet, from any
+# host that can ssh there (X1). Edits, undo history and the viewer selection are the droplet's,
+# so what the person sees on woodpecker.app.kennedy.ee changes.
+# No MAGPIE_API_TOKEN is set (a non-interactive ssh does not read ~/woodpecker/.env), so this
+# process never publishes pages: the server on the droplet keeps doing that after each change.
+set -euo pipefail
+HOST="${WOODPECKER_DEPLOY_HOST:-michael@running.app.kennedy.ee}"
+OPTS=(-o BatchMode=yes -o ServerAliveInterval=30)
+if ! getent hosts running.app.kennedy.ee >/dev/null 2>&1; then
+  OPTS+=(-o HostName=142.93.133.110)
+fi
+exec ssh "${OPTS[@]}" "$HOST" 'unset MAGPIE_API_TOKEN; export WOODPECKER_HOME="$HOME/woodpecker/data"; exec "$HOME/woodpecker/.venv/bin/woodpecker-mcp"'

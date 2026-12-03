@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "woodpecker": {
+      "command": "scripts/woodpecker-mcp-live"
+    }
+  }
+}

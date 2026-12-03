@@ -122,6 +122,13 @@ undo history, page ids). Deploys add new example designs and catalog files there
 overwrite ones edited on the site (except the generated `house.json`). First time only, in a real terminal on the droplet:
 `sudo ~/woodpecker/deploy/install.sh` (unit, Caddy block, restart rule).
 
+**Agents on X1 (Talk).** `.mcp.talk.json` runs `scripts/woodpecker-mcp-live`: an ssh stdio launcher
+that starts the droplet's `woodpecker-mcp` on `~/woodpecker/data`, so edits, undo and
+`wp_get_selection` act on what is on the site. It sets no Magpie token, so pages are still
+published only by the droplet's server. Generated designs (`house`, `garage-2car`, `carport-*`,
+`house-carport*`) are refused by the tools; change the script that makes them. `.mcp.json` is the
+local config for the checkout's own data.
+
 The Ask tab needs a working `claude` login on the droplet, kept separate from the droplet's
 default one: `CLAUDE_CONFIG_DIR=~/.claude-woodpecker ~/.local/bin/claude` then `/login`
 (or put `ANTHROPIC_API_KEY=...` in `~/woodpecker/.env`). Both users' chats run on that login.

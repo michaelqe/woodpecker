@@ -24,6 +24,16 @@ only where a joint says so (`cut_into` makes the hole). "This" means `wp_get_sel
 `wp_check` after edits, and say so if stability changed. Do not hand-edit design JSON while
 the human is looking; the tools validate and keep undo history.
 
+**Talk runs on X1** reach the live designs through `.mcp.talk.json`: its `woodpecker` server is
+`scripts/woodpecker-mcp-live`, which runs `~/woodpecker/.venv/bin/woodpecker-mcp` on the droplet over
+BatchMode ssh with `WOODPECKER_HOME=~/woodpecker/data`. Designs, undo history, selection
+(`wp_get_selection` = what HJ has selected on woodpecker.app.kennedy.ee) and catalog are the live
+ones. It has no `MAGPIE_API_TOKEN`, so only the droplet's server publishes pages (no duplicates);
+`wp_publish` errors there. There is no delete tool: a throwaway copy is removed with
+`ssh <droplet> 'curl -s -X POST localhost:8514/api/designs/<name>/delete'`. `.mcp.json` stays the
+local (checkout data) config. Generated designs (`house`, `garage-2car`, `carport-*`,
+`house-carport*`) are refused by `store.py` (`GENERATED`), with the script's name: needs a ticket.
+
 **Coding** (changing Woodpecker itself): see below.
 
 ## Layout

@@ -86,6 +86,7 @@ function applyVisibility() {
 // ------------------------------------------------------------------ layers
 // Every part group and every material is a layer. A part shows when its group and its
 // material are both on (and the "reference" switch allows it). Remembered per design.
+const isGhost = (p) => p.kind === "reference" || p.kind === "zone";  // see-through: clicks and snapping go past it
 const groupOf = (p) => p.group || "Parts";
 const matOf = (p) => (p.component ? "Products" : p.material || "Other");
 function partVisible(p) {
@@ -419,7 +420,7 @@ function hits(ev) {
 function pick(ev) {
   const hs = hits(ev);
   // clicks fall through a translucent reference (the TV) to what is behind it
-  const solid = hs.find((h) => meshes.get(h.object.userData.id).part.kind !== "reference");
+  const solid = hs.find((h) => !isGhost(meshes.get(h.object.userData.id).part));
   return (solid || hs[0])?.object.userData.id ?? null;
 }
 
@@ -473,7 +474,7 @@ function select(id) { state.selected = new Set([id]); selectionChanged(); showTa
 // them is drawn and written in the Part tab.
 function measurePoint(e) {
   const hs = hits(e);
-  const h = hs.find((x) => meshes.get(x.object.userData.id).part.kind !== "reference") || hs[0];  // see through glass and the like
+  const h = hs.find((x) => !isGhost(meshes.get(x.object.userData.id).part)) || hs[0];  // see through glass and the like
   if (!h) return null;
   const r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
   const toScreen = (p) => { v.set(...p).project(camera); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; };
@@ -577,6 +578,21 @@ function drawRoomLabels(w, h) {
     say(m.label, P([mid[0] + (m.side === "left" ? 280 : m.side === "right" ? -280 : 0), mid[1] + (m.side === "top" ? -280 : m.side === "bottom" ? 280 : 0), z]),
       along ? 0 : m.side === "left" ? -1 : 1, "#1ba1e2");
   }
+  // small items: numbered front (bottom of the picture) to back, with how far from the front and how high
+  const groups = new Map();
+  for (const { part: p } of meshes.values()) {
+    const isItem = p.kind === "item" || (p.component && state.data.design.components?.[p.component]?.category === "household");
+    if (!isItem || !inRoom(p, r)) continue;
+    const key = p.kind === "item" ? p.id : p.id.split("/")[0];
+    const g = groups.get(key) || { name: p.kind === "item" ? p.name : p.name.split(":")[0], lo: [1e9, 1e9, 1e9], hi: [-1e9, -1e9, -1e9] };
+    for (let k = 0; k < 3; k++) { g.lo[k] = Math.min(g.lo[k], p.at[k]); g.hi[k] = Math.max(g.hi[k], p.max[k]); }
+    groups.set(key, g);
+  }
+  [...groups.values()].sort((a, b) => a.lo[1] - b.lo[1] || a.lo[0] - b.lo[0]).forEach((g, n) => {
+    const cx = (g.lo[0] + g.hi[0]) / 2, top = g.hi[1];
+    say(`${n + 1}. ${g.name}`, P([cx, top + 90, z]), 0, "#ffffff");
+    say(`${num((g.lo[1] - y0) / 10)}–${num((g.hi[1] - y0) / 10)} cm from the front · ${cm(g.hi[2] - g.lo[2])} high`, P([cx, top + 230, z]), 0, "#a0a0a0");
+  });
   octx.restore();
 }
 
@@ -710,14 +726,14 @@ function snapVal(v, candidates) {
 }
 function edgesOf(axis) {
   const out = [];
-  for (const { part } of meshes.values()) if (part.kind !== "reference") out.push(part.at[axis], part.max[axis]);
+  for (const { part } of meshes.values()) if (!isGhost(part)) out.push(part.at[axis], part.max[axis]);
   return out;
 }
 function planePoint(e) {
   // a horizontal plane: the top face under the cursor, or the floor
   let z = board?.z;
   if (z == null) {
-    const hs = hits(e).filter((h) => meshes.get(h.object.userData.id).part.kind !== "reference");
+    const hs = hits(e).filter((h) => !isGhost(meshes.get(h.object.userData.id).part));
     const top = hs.find((h) => h.face && h.face.normal.z > 0.9);
     z = top ? top.point.z : 0;
   } else setRay(e);
@@ -803,6 +819,80 @@ function askBoardName(spec) {
       });
       accept(data, `added ${name}`);
       select(id);
+    } catch (err) { showError(err.message); }
+  };
+}
+
+// ------------------------------------------------------------------ zones and small items
+// "Zones…" menu: an aisle between two selected parts, reach, a door swing, keep-clear, a person or
+// stool. "+ Item": a name and W×D×H in cm becomes a plain box. Both are plain part specs that the
+// server builds (store.add_zone / add_item), so the agent and the viewer add the same things.
+const ZONES = {
+  aisle: { title: "Aisle", help: "Select the two parts the aisle runs between (the island and the counter) first.", fields: ["People"] },
+  reach: { title: "Reach", help: "A disc around where someone stands: in front of the selected part, or beside the design.", fields: ["Who"] },
+  door_swing: { title: "Door swing", help: "Select the part the door belongs to (fridge, oven, dishwasher). The quarter circle starts at its front-right corner: use Move to place it.", fields: ["Width", "Height"] },
+  keep_clear: { title: "Keep-clear", help: "Select the part to keep clear around (the hob). Left, right and front get the margin; the back is left alone.", fields: ["Margin"] },
+  person: { title: "Person footprint", help: "Someone standing in front of the selected part (about 50 × 30 cm). Move it to test a spot.", fields: [] },
+  stool: { title: "Stool footprint", help: "A stool in front of the selected part (about 35 cm across). Move it to test a spot.", fields: [] },
+};
+function zoneOptions(kind, dlg) {
+  const sel = [...state.selected].map((i) => meshes.get(i)?.part).filter(Boolean);
+  const first = sel[0], b = state.data.design.bounds;
+  const front = first ? [(first.at[0] + first.max[0]) / 2, first.at[1] - 350] : [b.min[0], b.min[1] - 600];
+  if (kind === "aisle") {
+    if (sel.length !== 2) throw new Error("Select two parts the aisle runs between (click one, shift-click the other).");
+    return { between: sel.map((p) => p.id), people: +dlg.people };
+  }
+  if (kind === "reach") return { at: front, who: dlg.who };
+  if (kind === "person" || kind === "stool") return { at: front };
+  if (!first) throw new Error("Select the part first.");
+  if (kind === "keep_clear") return { of: first.id, margin_mm: dlg.margin * 10 };
+  return { hinge: [first.max[0], first.at[1]], of: first.id, width_mm: dlg.width * 10, height_mm: dlg.height * 10, direction_deg: 180, sweep_deg: 90 };
+}
+function openZone(kind) {
+  const z = ZONES[kind], dlg = $("#zoneDlg");
+  $("#zdTitle").textContent = z.title; $("#zdHelp").textContent = z.help;
+  for (const f of ["People", "Who", "Margin", "Width", "Height"]) $(`#zd${f}L`).hidden = !z.fields.includes(f);
+  dlg.showModal();
+  dlg.onclose = async () => {
+    if (dlg.returnValue !== "ok") return;
+    try {
+      const body = { kind, ...zoneOptions(kind, { people: $("#zdPeople").value, who: $("#zdWho").value,
+        margin: +$("#zdMargin").value, width: +$("#zdWidth").value, height: +$("#zdHeight").value }) };
+      const data = await api(`/api/designs/${state.name}/zone`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      accept(data, `added ${z.title.toLowerCase()}: see the Check tab`);
+      select(data.added);
+      showTab("check");
+    } catch (err) { showError(err.message); }
+  };
+}
+async function openItem() {
+  const dlg = $("#itemDlg"), preset = $("#itPreset");
+  const typical = (await api("/api/catalog?q=household")).filter((c) => c.category === "household");
+  preset.innerHTML = '<option value="">(your own)</option>' + typical.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  for (const i of ["#itName", "#itW", "#itD", "#itH"]) $(i).value = "";
+  preset.onchange = () => {
+    const c = typical.find((t) => t.id === preset.value);
+    if (!c) return;
+    $("#itName").value = c.name;
+    [$("#itW").value, $("#itD").value, $("#itH").value] = c.size_mm.map((v) => v / 10);
+  };
+  dlg.showModal();
+  dlg.onclose = async () => {
+    if (dlg.returnValue !== "ok") return;
+    const size = [+$("#itW").value, +$("#itD").value, +$("#itH").value].map((v) => Math.round(v * 100) / 10);
+    const c = typical.find((t) => t.id === preset.value);
+    const typicalSize = !!c && c.size_mm.every((v, i) => v === size[i]);   // untouched preset: still a guess
+    const sel = state.selected.size === 1 ? [...state.selected][0] : null;
+    try {
+      const data = await api(`/api/designs/${state.name}/item`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label: $("#itName").value, size_mm: size, typical: typicalSize, ...(sel ? { on: sel } : {}) }),
+      });
+      accept(data, typicalSize ? "added: typical size, change it to the real one" : "added");
+      select(data.added);
     } catch (err) { showError(err.message); }
   };
 }
@@ -1342,6 +1432,8 @@ $("#showDims").addEventListener("change", (e) => { state.showDims = e.target.che
 $("#units").addEventListener("change", (e) => { U.setUnit(e.target.value); renderAll(); });
 $("#snap").addEventListener("change", (e) => { state.snap = +e.target.value; tcontrols.setTranslationSnap(state.snap); });
 $("#addProduct").addEventListener("click", openCatalog);
+$("#addItem").addEventListener("click", openItem);
+$("#zoneAdd").addEventListener("change", (e) => { const k = e.target.value; e.target.value = ""; if (k) openZone(k); });
 $("#undo").addEventListener("click", async () => {
   try { accept(await api(`/api/designs/${state.name}/undo`, { method: "POST" }), "undone"); }
   catch (err) { status(err.message); }

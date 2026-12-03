@@ -68,6 +68,7 @@ def summary(it: dict) -> dict:
         "id": it["id"], "brand": it.get("brand"), "name": it.get("name"),
         "article": it.get("article"), "size_mm": it.get("size"),
         "price": it.get("price"), "load": it.get("load"), "url": it.get("url"),
+        "category": it.get("category"), "assumed": it.get("assumed", []),
     }
 
 

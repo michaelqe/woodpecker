@@ -1,0 +1,21 @@
+{
+  "id": "household-coffee-machine",
+  "brand": "Household",
+  "category": "household",
+  "name": "Coffee machine",
+  "url": "",
+  "retrieved": "2026-12-03",
+  "size": [
+    200,
+    300,
+    320
+  ],
+  "geometry": {
+    "generator": "block"
+  },
+  "assumed": [
+    "typical size, not a maker's published number: replace it with the real item's size"
+  ],
+  "notes": "Typical filter or capsule coffee machine.",
+  "color": "#9fb0bd"
+}

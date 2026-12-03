@@ -176,9 +176,17 @@ def bought_items(design: Design) -> list[dict]:
     """Catalog components (one per instance, not per panel)."""
     seen: "OrderedDict[str, dict]" = OrderedDict()
     for p in design.parts:
+        if p.kind == "item" and p.meta.get("price_eur") is not None:   # a drawn item is bought only if priced
+            it = seen.setdefault(f"item:{p.source}", {
+                "catalog_id": None, "item": p.base_name, "article": None, "url": None,
+                "price": {"amount": p.meta["price_eur"], "currency": "EUR"}, "instances": set()})
+            it["instances"].add(p.instance)
+            continue
         if p.kind != "component":
             continue
         c = design.components.get(p.component, {})
+        if c.get("category") == "household" and not c.get("price"):   # typical-size household things are not shopping
+            continue
         it = seen.setdefault(p.component, {
             "catalog_id": p.component, "item": f"{c.get('brand', '')} {c.get('name', p.component)}".strip(),
             "article": c.get("article"), "url": c.get("url"), "price": c.get("price"),
@@ -309,6 +317,8 @@ def stability(design: Design) -> dict:
     moment = [0.0, 0.0, 0.0]
     breakdown = []
     for p in design.parts:
+        if p.kind == "zone":
+            continue
         m = part_mass(p, materials)
         if m <= 0:
             continue
@@ -329,7 +339,7 @@ def stability(design: Design) -> dict:
 
     pts = []
     for p in design.parts:
-        if abs(p.at[2]) > 0.5:
+        if abs(p.at[2]) > 0.5 or p.kind == "zone":
             continue
         if p.kind == "hardware":
             pts.append(((p.at[0] + p.max[0]) / 2, (p.at[1] + p.max[1]) / 2))
@@ -340,7 +350,7 @@ def stability(design: Design) -> dict:
         return {"total_mass_kg": round(total, 1), "cog_mm": [round(v) for v in cog],
                 "note": "nothing (or only a line) touches the floor at z=0, so no footprint"}
 
-    top = max(p.max[2] for p in design.parts)
+    top = max(p.max[2] for p in design.parts if p.kind != "zone")
     h = max(cog[2], 1.0)
     o = (cog[0], cog[1])
     tips = {}

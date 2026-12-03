@@ -45,6 +45,16 @@
   </span>
   <span class="more">
   <button id="addProduct" title="Add a bought product (IKEA etc.) or one of your designs">+ Add</button>
+  <button id="addItem" title="Add a small item (kettle, toaster…) as a box: name and size in cm">+ Item</button>
+  <select id="zoneAdd" aria-label="Zones" title="Add a clearance, reach or door-swing zone (never built or bought)">
+    <option value="">Zones…</option>
+    <option value="aisle">Aisle (between two selected parts)</option>
+    <option value="reach">Reach (adult 50 cm, child 35 cm)</option>
+    <option value="door_swing">Door swing (selected part’s door)</option>
+    <option value="keep_clear">Keep-clear (around the selected part)</option>
+    <option value="person">Person footprint</option>
+    <option value="stool">Stool footprint</option>
+  </select>
   <span class="opts">
     <select id="snap" aria-label="Snap" title="Snap">
       <option value="1">1 mm</option><option value="10" selected>10 mm</option><option value="50">50 mm</option>
@@ -117,6 +127,30 @@
   </form>
 </dialog>
 
+<dialog id="zoneDlg">
+  <form method="dialog">
+    <h2 id="zdTitle">Zone</h2>
+    <p class="muted" id="zdHelp"></p>
+    <label id="zdPeopleL">For <select id="zdPeople"><option value="1">one cook (90 cm)</option><option value="2">two people (120 cm)</option></select></label>
+    <label id="zdWhoL">Whose reach <select id="zdWho"><option value="adult">an adult (50 cm)</option><option value="child">a small child (35 cm)</option></select></label>
+    <label id="zdMarginL">Keep clear for (cm) <input id="zdMargin" type="number" value="30" min="1" step="1"></label>
+    <label id="zdWidthL">Door width (cm) <input id="zdWidth" type="number" value="80" min="10" step="1"></label>
+    <label id="zdHeightL">Door height (cm) <input id="zdHeight" type="number" value="100" min="5" step="1"></label>
+    <div class="row2 rev"><button value="ok">Add</button><button value="cancel" class="quiet">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="itemDlg">
+  <form method="dialog">
+    <h2>New item</h2>
+    <p class="muted" id="itHelp">A small item as a box: it stands on the selected part, or beside the design.</p>
+    <label>Typical item <select id="itPreset"><option value="">(your own)</option></select></label>
+    <label>Name <input id="itName" placeholder="e.g. Kettle" autocomplete="off"></label>
+    <div class="row2"><label>Width (cm) <input id="itW" type="number" min="0.5" step="0.5"></label>
+      <label>Depth (cm) <input id="itD" type="number" min="0.5" step="0.5"></label>
+      <label>Height (cm) <input id="itH" type="number" min="0.5" step="0.5"></label></div>
+    <div class="row2 rev"><button value="ok">Add</button><button value="cancel" class="quiet">Cancel</button></div>
+  </form>
+</dialog>
 <dialog id="boardDlg">
   <form method="dialog">
     <h2>New board</h2>

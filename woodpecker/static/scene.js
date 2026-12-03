@@ -20,7 +20,7 @@ export function colorFor(part, design) {
   return WOOD[Math.max(0, ids.indexOf(part.material)) % WOOD.length];
 }
 
-export const edgeColor = (part) => (part.kind === "reference" ? EDGE_REF : part.kind === "component" ? EDGE_COMP : EDGE);
+export const edgeColor = (part) => (part.kind === "reference" || part.kind === "zone" ? EDGE_REF : part.kind === "component" ? EDGE_COMP : EDGE);
 
 // Flat shading per face, except faces in a smooth group (a cylinder's side, a sphere),
 // whose vertex normals are averaged within the group so they shade round.
@@ -116,9 +116,10 @@ export function buildMeshes(design, group, wasm) {
     let geom = (wasm && (p.cutouts?.length || p.subtract?.length)) ? cutGeometry(wasm, p, byId) : null;
     geom ||= triangulate(p.mesh);
     const ref = p.kind === "reference" && !(p.component && !p.component.startsWith("design:"));  // catalog cars are solid; a placed design keeps its see-through references
+    const zone = p.kind === "zone";  // clearance and reach areas: very see-through, never in the cut list
     const mat = new THREE.MeshStandardMaterial({
       color: colorFor(p, design), roughness: 0.85, metalness: p.kind === "hardware" ? 0.3 : 0,
-      transparent: ref, opacity: ref ? 0.45 : 1, side: THREE.DoubleSide,
+      transparent: ref || zone, opacity: zone ? 0.3 : ref ? 0.45 : 1, depthWrite: !zone, side: THREE.DoubleSide,
       polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
     });
     const mesh = new THREE.Mesh(geom, mat);

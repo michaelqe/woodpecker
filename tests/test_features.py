@@ -152,6 +152,9 @@ def test_catalog_panels_do_not_overlap(home):
 
 def test_catalog_entries_cite_their_source(home):
     for item in [i for i in catalog.all_items().values() if not i.get("reference")]:  # furniture, not cars
+        if item.get("category") == "household":   # typical sizes: no maker, so no URL; marked as assumed
+            assert item["url"] == "" and "typical size" in item["assumed"][0] and not item.get("price")
+            continue
         assert item["url"].startswith("https://www.ikea.com/")
         assert item["retrieved"] and item["assumed"]
 

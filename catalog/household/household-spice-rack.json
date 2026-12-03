@@ -1,0 +1,21 @@
+{
+  "id": "household-spice-rack",
+  "brand": "Household",
+  "category": "household",
+  "name": "Spice rack",
+  "url": "",
+  "retrieved": "2026-12-03",
+  "size": [
+    300,
+    100,
+    300
+  ],
+  "geometry": {
+    "generator": "block"
+  },
+  "assumed": [
+    "typical size, not a maker's published number: replace it with the real item's size"
+  ],
+  "notes": "Typical countertop spice rack.",
+  "color": "#9fb0bd"
+}

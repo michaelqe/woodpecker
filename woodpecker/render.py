@@ -13,7 +13,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from . import rooms
+from . import rooms, zones
 from .model import WOOD, Design
 
 BG = (243, 241, 236)
@@ -138,8 +138,8 @@ def render(design: Design, view: str = "3d", size=(1200, 900), title: str | None
         return z, col, ids
 
     # catalog references (cars) are solid objects; drawn references (a TV, glazing, zones) see-through
-    solids = [p for p in parts if p.kind != "reference" or p.component]
-    refs = [p for p in parts if p.kind == "reference" and not p.component]
+    solids = [p for p in parts if p.kind != "zone" and (p.kind != "reference" or p.component)]
+    refs = [p for p in parts if p.kind == "zone" or (p.kind == "reference" and not p.component)]
     z, col, ids = pass_(solids)
     img = np.where(np.isinf(z)[..., None], np.array(BG, np.float32), col)
     img = _edges(img, ids, EDGE)
@@ -247,6 +247,30 @@ def _room_overlay(out, design, room, labels, size, proj, title):
         d.line([(pa[0], pa[1]), (pb[0], pb[1])], fill=(27, 161, 226), width=5)
         d.text((tx - d.textlength(mk["label"], font=font) / 2, ty), mk["label"], fill=(20, 110, 160), font=font)
     d.text((20, 46), rooms.orientation(room), fill=INK, font=_font(18))
+    _item_labels(d, design, room, proj)
+
+
+def _item_labels(d, design, room, proj):
+    """Each small item named in the room picture, with how far from the front (the bottom of the
+    picture) it stands and its height, so "behind" can be read off. Front-to-back numbers: 1, 2, ..."""
+    font = _font(14)
+    by_id = {}
+    for p in design.parts:
+        by_id.setdefault(p.id if p.kind == "item" else p.instance, []).append(p)
+    for n, it in enumerate(zones.item_order(design, room)["items"], 1):
+        ps = by_id.get(it["id"])
+        if not ps:
+            continue
+        lo = [min(p.at[i] for p in ps) for i in range(3)]
+        hi = [max(p.max[i] for p in ps) for i in range(3)]
+        (xa, ya), (xb, yb) = proj(np.array([lo[0], lo[1], 0.0])), proj(np.array([hi[0], hi[1], 0.0]))
+        lines = [f"{n}. {it['name']}",
+                 f"{it['from_front_mm'] / 10:g}-{it['to_back_mm'] / 10:g} cm from front, {it['height_mm'] / 10:g} high"]
+        w = max(d.textlength(t, font=font) for t in lines) + 8
+        x, y = (xa + xb) / 2 - w / 2, min(ya, yb) - 38
+        d.rectangle([x, y, x + w, y + 34], fill=(11, 11, 11))
+        d.text((x + 4, y + 2), lines[0], fill=INK, font=font)
+        d.text((x + 4, y + 18), lines[1], fill=(160, 160, 160), font=font)
 
 
 def _tri(t, z, col, ids, c, fid):

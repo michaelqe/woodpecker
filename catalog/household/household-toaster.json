@@ -1,0 +1,21 @@
+{
+  "id": "household-toaster",
+  "brand": "Household",
+  "category": "household",
+  "name": "Toaster, 2 slice",
+  "url": "",
+  "retrieved": "2026-12-03",
+  "size": [
+    300,
+    180,
+    190
+  ],
+  "geometry": {
+    "generator": "block"
+  },
+  "assumed": [
+    "typical size, not a maker's published number: replace it with the real item's size"
+  ],
+  "notes": "Typical 2-slice toaster.",
+  "color": "#9fb0bd"
+}

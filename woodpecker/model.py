@@ -139,7 +139,7 @@ class Part:
     instance: str        # copy id (e.g. "stud[2]"); equals id except for component panels
     name: str
     material: str
-    kind: str            # sheet | lumber | hardware | reference | component
+    kind: str            # sheet | lumber | hardware | reference | component | zone | item
     shape: str
     size: tuple[float, float, float]   # local size, before rotation
     solid: g.Solid                     # world geometry
@@ -160,6 +160,7 @@ class Part:
     axis: str = ""                     # cylinder / prism axis (local)
     color: str | None = None           # own display colour (catalog panels, e.g. tyres)
     exact_volume: float | None = None  # true volume for curved shapes (facets run a little small)
+    meta: dict = field(default_factory=dict)  # zones: type, target, source...; items: price, typical size
 
     def __post_init__(self):
         self.base_name = self.base_name or self.name
@@ -204,6 +205,8 @@ class Part:
             d["length"] = self.size[k]
         if self.color:
             d["color"] = self.color
+        if self.meta:
+            d["meta"] = self.meta
         if any(self.ends):
             d["ends"] = list(self.ends)
         if self.component:
@@ -262,7 +265,7 @@ class Design:
         return [j for j in self.raw.get("joints", []) if keys & set(j.get("parts", []))]
 
     def bounds(self, include_reference: bool = True) -> dict:
-        ps = [p for p in self.parts if include_reference or p.kind != "reference"]
+        ps = [p for p in self.parts if p.kind != "zone" and (include_reference or p.kind not in ("reference", "item"))]
         if not ps:
             return {"min": [0, 0, 0], "max": [0, 0, 0], "size": [0, 0, 0]}
         lo = [min(p.at[i] for p in ps) for i in range(3)]
@@ -467,6 +470,9 @@ def _resolve_spec(sid, sp, params, materials, components, base: Path | None = No
     name = sp.get("name", sid)
     common = dict(group=sp.get("group", ""), role=sp.get("role", ""), notes=sp.get("notes", ""))
 
+    if "zone" in sp or "item" in sp:
+        return _resolve_marker(sid, sp, params, place, aligned, axis_map, name, common)
+
     if "design" in sp:
         return _resolve_design(sid, sp, params, components, place, aligned, axis_map, name, common, base)
 
@@ -479,6 +485,7 @@ def _resolve_spec(sid, sp, params, materials, components, base: Path | None = No
             "construction": item.get("construction", ""),
             "material": item.get("material", ""),
             "color": item.get("color", "#e9e7e2"),
+            "category": item.get("category", ""),
         }
         is_ref = bool(item.get("reference"))
         total_mass = None if is_ref else catalog.mass_kg(item)[0]
@@ -531,6 +538,32 @@ def _resolve_spec(sid, sp, params, materials, components, base: Path | None = No
             p.cutouts.append(csol.transformed(tf))
             p.cut_notes.append(f"{label}: {cs[0]:g} x {cs[1]:g} x {cs[2]:g}")
         out.append(p)
+    return out
+
+
+def _resolve_marker(sid, sp, params, place, aligned, axis_map, name, common) -> list[Part]:
+    """A zone (a clearance, reach or swing area) or a small item (kettle, toaster): a shaped box
+    with no material. Zones are drawn see-through and never built or bought; items are solid."""
+    from . import zones  # late import: zones imports this module
+
+    is_zone = "zone" in sp
+    if is_zone and sp["zone"] not in zones.KINDS:
+        raise DesignError(f"unknown zone {sp['zone']!r}; use one of {', '.join(zones.KINDS)}")
+    local, size, extra = _shape_solid(sp, params)
+    meta = zones.meta_of(sp, params)
+    color = sp.get("color") or (zones.COLORS[sp["zone"]] if is_zone else zones.ITEM_COLOR)
+    mass = evaluate(sp["mass_kg"], params) if "mass_kg" in sp else None
+    out = []
+    for suffix, nsuffix, copy, mirrored in _copies(sp, params):
+        tf = g.mul(copy, place)
+        out.append(Part(
+            id=sid + suffix, source=sid, instance=sid + suffix, name=name + nsuffix, base_name=name,
+            material="", kind="zone" if is_zone else "item", shape=extra["shape"],
+            size=tuple(round(v, 3) for v in size), solid=local.transformed(tf), mass_kg=mass,
+            aligned=aligned, axis_map=axis_map, mirrored=mirrored, axis=extra["axis"], color=color,
+            exact_volume=None if extra["exact_volume"] is None else extra["exact_volume"] * abs(_det3(tf)),
+            meta=dict(meta), **common,
+        ))
     return out
 
 
@@ -595,12 +628,13 @@ def _resolve_design(sid, sp, params, components, place, aligned, axis_map, name,
         for q in inner.parts:
             out.append(Part(
                 id=f"{inst}/{q.id}", source=sid, instance=inst, name=f"{name}{nsuffix}: {q.name}",
-                material=f"@{cid}", kind="reference" if q.kind == "reference" else "component",
+                material=f"@{cid}", kind=q.kind if q.kind in ("reference", "zone") else "component",
                 shape=q.shape, size=q.size, solid=q.solid.transformed(tf),
                 mass_kg=None if q.kind == "reference" else part_mass(q, inner_mats),
                 component=cid, aligned=aligned and q.aligned, axis_map=axis_map, mirrored=mirrored or q.mirrored,
                 axis=q.axis, color=display_color(q, inner), exact_volume=q.exact_volume,
                 cutouts=[c.transformed(tf) for c in q.cutouts], cut_notes=list(q.cut_notes),
+                meta={**q.meta, "of": [f"{inst}/{o}" for o in q.meta["of"]]} if q.meta.get("of") else dict(q.meta),
                 **common,
             ))
     return out
@@ -642,7 +676,7 @@ def check(design: Design) -> list[dict]:
     issues = []
     materials = design.raw.get("materials", {})
     for p in design.parts:
-        if p.kind == "component" or p.component:
+        if p.kind in ("component", "zone", "item") or p.component:
             continue
         m = materials[p.material]
         dims = sorted(p.size)
@@ -656,7 +690,7 @@ def check(design: Design) -> list[dict]:
                     f"{p.name}: section {dims[0]:g}x{dims[1]:g} does not match "
                     f"{p.material} {sec[0]:g}x{sec[1]:g}"))
     for p in design.parts:
-        if p.at[2] < -0.5:
+        if p.at[2] < -0.5 and p.kind != "zone":
             issues.append(_issue("warning", p.id, f"{p.name}: goes below the floor (z={p.at[2]:g})"))
 
     from .rooms import validate as _rooms_ok
@@ -677,7 +711,7 @@ def check(design: Design) -> list[dict]:
                 if a != b:
                     joined.add(frozenset((a, b)))
 
-    solid = [p for p in design.parts if p.kind != "reference"]
+    solid = [p for p in design.parts if p.kind not in ("reference", "zone")]
     boxes = [(p, p.solid.bounds()) for p in solid]
     for i, (a, ab) in enumerate(boxes):
         for b, bb in boxes[i + 1:]:
@@ -698,6 +732,8 @@ def check(design: Design) -> list[dict]:
                 if d > 0.5:
                     issues.append(_issue("warning", a.id,
                         f"{a.name} and {b.name} overlap by {d:.1f} mm with no joint between them"))
+    from . import zones  # late import: zones imports this module
+    issues.extend(zones.check(design))
     return issues
 
 

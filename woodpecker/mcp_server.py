@@ -7,7 +7,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from . import catalog, cutlist, ikea, magpie, measure, render, rooms, store
+from . import catalog, cutlist, ikea, magpie, measure, render, rooms, store, zones
 from .model import EPS, Design, DesignError
 from .server import format_cutlist
 
@@ -101,6 +101,19 @@ Distances: wp_measure(a, b) gives the clear gap between two parts in words and m
 coordinates, to answer "how far is the island from the window counter". For a person standing
 in a room (the house has rooms: wp_list_rooms), wp_export_images with room= gives the Top view
 cropped to it in cm with its walls named in plain words; say which way is up from its `up` line.
+
+Zones and small items (kitchens, rooms): a zone is a part spec with `"zone": "aisle|reach|door_swing|
+keep_clear|person|stool"` instead of a material: drawn see-through, never in the cut list or the
+shopping list, checked by wp_check in plain words. Add them with wp_add_zone (aisle between two
+parts, reach of an adult 50 cm / child 35 cm, door swing from its hinge, keep-clear 30 cm around a
+hob, a person or stool footprint), not by hand. Aisle targets: 90 cm for one cook, 120 cm for two
+(Woodpecker defaults from HJ's brief, not a code; each message says so). The checks report a narrow
+aisle, a door swing that hits a part, a part inside a keep-clear area and a person or stool that
+overlaps a part. An item is `"item": true` with `size` and `at` (no material): a kettle or toaster
+as a plain box, added with wp_add_item (`on` = the counter to stand it on). Sizes in
+catalog/household/ are typical, not measured ("assumed"); tell the human so and ask for the real
+size. Items are in Bought items only with a price_eur. wp_list_items gives front-to-back order
+("the kettle is behind the bread machine"); the room picture labels each item with its depth.
 
 Talking to people (replies in Magpie Talk or the viewer; the same rules as Magpie's design
 talks): describe positions the way someone standing in the room would, e.g. "facing the
@@ -285,7 +298,9 @@ def wp_undo(name: str) -> dict:
 
 @tool()
 def wp_check(name: str) -> dict:
-    """Issues (overlaps, wrong stock sizes, parts below the floor) plus the tip check:
+    """Issues (overlaps, wrong stock sizes, parts below the floor, and for zones: an aisle narrower
+    than its target, a door swing that hits a part, a part inside a keep-clear area, a person or
+    stool that overlaps a part; each in plain words with cm) plus the tip check:
     centre of gravity, how far it can lean before it tips, and the push at the top that
     tips it, in each direction."""
     d = store.load(name)
@@ -377,6 +392,59 @@ def wp_measure(name: str, a: str, b: str) -> dict:
     they overlap along that axis). This is a gap between edges, not centre to centre. Use it
     for "how far is X from Y" instead of working it out from coordinates."""
     return measure.gap(store.load(name), a, b)
+
+
+@tool()
+def wp_add_zone(name: str, kind: str, label: str | None = None, at: list[float] | None = None,
+                size: list[float] | None = None, between: list[str] | None = None,
+                of: str | None = None, people: int | None = None, min_mm: float | None = None,
+                who: str | None = None, reach_mm: float | None = None, margin_mm: float | None = None,
+                sides: list[str] | None = None, hinge: list[float] | None = None,
+                width_mm: float | None = None, direction_deg: float = 0.0, sweep_deg: float = 90.0,
+                height_mm: float | None = None, z: float | None = None) -> dict:
+    """Quick-add a zone: a see-through area that is never built or bought, checked by wp_check.
+    All lengths mm. kind:
+    - aisle: between=[a, b] (two parts facing each other: the aisle fills the gap) or at=[x, y]
+      + size=[width, depth]; people 1 (target 90 cm) or 2 (120 cm), or min_mm. wp_check says
+      "Aisle ... is 105 cm wide, but 120 cm is wanted for two people (source)".
+    - reach: at=[x, y] where the person stands; who "adult" (50 cm) or "child" (35 cm), or reach_mm.
+    - door_swing: hinge=[x, y], width_mm (800), direction_deg (where the closed door points in the
+      Top view, 0 = right, 90 = up the page), sweep_deg (90), height_mm, of=the door's own part
+      (fridge, oven: it is not counted as hit). wp_check reports parts the swing hits.
+    - keep_clear: of=<part> (a hob), margin_mm (300), sides (default left, right, front); wp_check
+      reports parts inside it.
+    - person | stool: at=[x, y] centre of the footprint, optional size=[w, d, h]; wp_check says
+      when it overlaps a part ("does a stool fit there").
+    Edit the result with wp_update_part (its id is in the reply as `added`)."""
+    opts = dict(label=label, at=at, size=size, between=between, of=of, people=people, min_mm=min_mm,
+                who=who, reach_mm=reach_mm, margin_mm=margin_mm, sides=sides, hinge=hinge,
+                width_mm=width_mm, direction_deg=direction_deg, sweep_deg=sweep_deg,
+                height_mm=height_mm, z=z)
+    d = store.add_zone(name, kind, **{k: v for k, v in opts.items() if v is not None})
+    return {**_summary(d), "added": store.read_raw(name)["parts"][-1]["id"]}
+
+
+@tool()
+def wp_add_item(name: str, label: str, size_mm: list[float], at: list[float] | None = None,
+                on: str | None = None, price_eur: float | None = None,
+                typical: bool = False) -> dict:
+    """Quick-add a small item (kettle, toaster, bread machine, dish drainer, spice rack) as a plain
+    box: size_mm = [width, depth, height]. Put it with at=[x, y, z] (its min corner) or `on` = a
+    part to stand it on the middle of (the counter). typical=true marks a size you guessed (the
+    catalog/household/ folder has typical sizes: wp_catalog_search household). It is listed in
+    Bought items only if you give price_eur."""
+    d = store.add_item(name, label, size_mm, at=at, on=on, price_eur=price_eur, typical=typical)
+    return {**_summary(d), "added": store.read_raw(name)["parts"][-1]["id"]}
+
+
+@tool()
+def wp_list_items(name: str, room: str | None = None) -> dict:
+    """Small items in front-to-back order, seen from the front (y = 0; with room=, from the bottom
+    of that room's Top picture): how far each is from the front, its depth and height, and which
+    items stand in front of it ("behind Bread machine"). Use it for "is the kettle behind the
+    bread machine"."""
+    d = store.load(name)
+    return zones.item_order(d, rooms.find(d.raw, room) if room else None)
 
 
 @tool()

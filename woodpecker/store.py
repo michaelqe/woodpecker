@@ -216,6 +216,26 @@ def add_part(name: str, part: dict, after: str | None = None) -> Design:
     return _edit(name, fn)
 
 
+def add_zone(name: str, kind: str, **opts) -> Design:
+    """Quick-add a zone (see zones.build_zone for the options); the new part's id is its name."""
+    from . import zones
+    try:
+        spec = zones.build_zone(load(name), kind, **opts)
+    except TypeError as e:
+        raise DesignError(f"zone: {e}") from None
+    return add_part(name, spec)
+
+
+def add_item(name: str, label: str, size_mm, **opts) -> Design:
+    """Quick-add a small item as a plain box (see zones.build_item)."""
+    from . import zones
+    try:
+        spec = zones.build_item(load(name), label, size_mm, **opts)
+    except TypeError as e:
+        raise DesignError(f"item: {e}") from None
+    return add_part(name, spec)
+
+
 def offset_expr(expr, delta: float):
     """expr + delta, keeping expressions readable: "post_x" -> "post_x + 40"."""
     if abs(delta) < 1e-9:

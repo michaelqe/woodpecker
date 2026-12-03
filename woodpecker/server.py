@@ -20,6 +20,12 @@ mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("application/wasm", ".wasm")
 
 
+def _last_part_id(name: str) -> str:
+    """The id of the spec added last (the viewer selects it)."""
+    parts = store.read_raw(name).get("parts") or [{}]
+    return parts[-1].get("id", "")
+
+
 def design_payload(name: str) -> dict:
     d = store.load(name)
     return {
@@ -200,6 +206,27 @@ class Handler(BaseHTTPRequestHandler):
         b = self._body()
         store.add_part(name, b["part"], b.get("after"))
         self._json(design_payload(name))
+
+    @route("POST", rf"/api/designs/{NAME}/zone")
+    def add_zone(self, name):
+        b = self._body()
+        kind = b.pop("kind", "")
+        store.add_zone(name, kind, **b)
+        self._json({**design_payload(name), "added": _last_part_id(name)})
+
+    @route("POST", rf"/api/designs/{NAME}/item")
+    def add_item(self, name):
+        b = self._body()
+        label, size = b.pop("label", ""), b.pop("size_mm", None)
+        store.add_item(name, label, size, **b)
+        self._json({**design_payload(name), "added": _last_part_id(name)})
+
+    @route("GET", rf"/api/designs/{NAME}/items")
+    def items(self, name):
+        from . import rooms, zones
+        d = store.load(name)
+        room = self._query().get("room")
+        self._json(zones.item_order(d, rooms.find(d.raw, room) if room else None))
 
     @route("POST", rf"/api/designs/{NAME}/parts/{PART}/move")
     def move_part(self, name, part_id):

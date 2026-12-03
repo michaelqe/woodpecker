@@ -1,0 +1,21 @@
+{
+  "id": "household-dish-drainer",
+  "brand": "Household",
+  "category": "household",
+  "name": "Dish drainer",
+  "url": "",
+  "retrieved": "2026-12-03",
+  "size": [
+    450,
+    320,
+    150
+  ],
+  "geometry": {
+    "generator": "block"
+  },
+  "assumed": [
+    "typical size, not a maker's published number: replace it with the real item's size"
+  ],
+  "notes": "Typical plate and cup rack with tray.",
+  "color": "#9fb0bd"
+}

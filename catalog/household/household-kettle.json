@@ -1,0 +1,21 @@
+{
+  "id": "household-kettle",
+  "brand": "Household",
+  "category": "household",
+  "name": "Electric kettle",
+  "url": "",
+  "retrieved": "2026-12-03",
+  "size": [
+    220,
+    160,
+    250
+  ],
+  "geometry": {
+    "generator": "block"
+  },
+  "assumed": [
+    "typical size, not a maker's published number: replace it with the real item's size"
+  ],
+  "notes": "Typical 1.7 L electric kettle on its base.",
+  "color": "#9fb0bd"
+}

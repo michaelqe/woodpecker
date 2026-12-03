@@ -97,6 +97,400 @@
       "color": "#6d7378"
     }
   },
+  "rooms": [
+    {
+      "id": "kook",
+      "name": "Kitchen",
+      "rect": [
+        3034,
+        10610,
+        8166,
+        14166
+      ],
+      "z": [
+        0,
+        2700
+      ],
+      "floor": "Ground floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "kitchen",
+      "walls": {
+        "right": "window wall",
+        "bottom": "fridge wall",
+        "left": "dining side",
+        "top": "north window wall"
+      },
+      "marks": [
+        {
+          "side": "bottom",
+          "label": "doorway",
+          "from": 3034,
+          "to": 5626
+        }
+      ]
+    },
+    {
+      "id": "elutuba",
+      "name": "Living room",
+      "rect": [
+        284,
+        4584,
+        4279,
+        10416
+      ],
+      "z": [
+        0,
+        2700
+      ],
+      "floor": "Ground floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "living room"
+    },
+    {
+      "id": "esik",
+      "name": "Hall",
+      "rect": [
+        4279,
+        4584,
+        8166,
+        10416
+      ],
+      "z": [
+        0,
+        2700
+      ],
+      "floor": "Ground floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "hall"
+    },
+    {
+      "id": "stair-floor",
+      "name": "Under the stair",
+      "rect": [
+        5773,
+        8050,
+        8166,
+        10416
+      ],
+      "z": [
+        0,
+        2700
+      ],
+      "floor": "Ground floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "under the stair"
+    },
+    {
+      "id": "wc0",
+      "name": "WC",
+      "rect": [
+        6245,
+        4584,
+        8166,
+        5684
+      ],
+      "z": [
+        0,
+        2700
+      ],
+      "floor": "Ground floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "wc"
+    },
+    {
+      "id": "kabinet",
+      "name": "Office",
+      "rect": [
+        3034,
+        284,
+        5534,
+        4390
+      ],
+      "z": [
+        0,
+        2700
+      ],
+      "floor": "Ground floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "office"
+    },
+    {
+      "id": "pesuruum",
+      "name": "Sink and storage",
+      "rect": [
+        5626,
+        2398,
+        8166,
+        4390
+      ],
+      "z": [
+        0,
+        2700
+      ],
+      "floor": "Ground floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "sink and storage"
+    },
+    {
+      "id": "tehnoruum",
+      "name": "Plant room",
+      "rect": [
+        5626,
+        284,
+        8166,
+        2306
+      ],
+      "z": [
+        0,
+        2700
+      ],
+      "floor": "Ground floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "plant room"
+    },
+    {
+      "id": "mag1",
+      "name": "Bedroom 1",
+      "rect": [
+        3034,
+        10610,
+        7266,
+        14166
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "bedroom 1"
+    },
+    {
+      "id": "garderoob",
+      "name": "Walk-in wardrobe",
+      "rect": [
+        7358,
+        10610,
+        8166,
+        14166
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "walk-in wardrobe"
+    },
+    {
+      "id": "mag2",
+      "name": "Bedroom 2",
+      "rect": [
+        284,
+        7546,
+        4456,
+        10416
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "bedroom 2"
+    },
+    {
+      "id": "mag3",
+      "name": "Bedroom 3",
+      "rect": [
+        284,
+        4584,
+        4456,
+        7454
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "bedroom 3"
+    },
+    {
+      "id": "trepihall",
+      "name": "Landing",
+      "rect": [
+        4650,
+        4584,
+        6874,
+        10416
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "landing"
+    },
+    {
+      "id": "wc1",
+      "name": "WC",
+      "rect": [
+        6966,
+        6708,
+        8166,
+        8124
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "wc"
+    },
+    {
+      "id": "vann1",
+      "name": "Bathroom, basins",
+      "rect": [
+        5858,
+        4584,
+        8166,
+        6616
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "bathroom, basins"
+    },
+    {
+      "id": "vann2",
+      "name": "Bathroom, bath and laundry",
+      "rect": [
+        5858,
+        2408,
+        8166,
+        4390
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "bathroom, bath and laundry"
+    },
+    {
+      "id": "leil",
+      "name": "Sauna",
+      "rect": [
+        6658,
+        284,
+        8166,
+        2316
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "sauna"
+    },
+    {
+      "id": "mag4",
+      "name": "Bedroom 4",
+      "rect": [
+        3034,
+        284,
+        6566,
+        4390
+      ],
+      "z": [
+        3000,
+        5400
+      ],
+      "floor": "Upper floor",
+      "hide_groups": [
+        "Electrical, ground floor",
+        "Electrical, upper floor",
+        "Electrical, outside"
+      ],
+      "label": "bedroom 4"
+    }
+  ],
   "parts": [
     {
       "id": "g-n-1",

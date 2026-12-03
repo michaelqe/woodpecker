@@ -287,6 +287,7 @@ class Design:
             "parts": [p.to_dict(geometry) for p in self.parts],
             "joints": self.raw.get("joints", []),
             "hardware": self.raw.get("hardware", []),
+            "rooms": self.raw.get("rooms", []),
             "bounds": self.bounds(include_reference=False),
             "issues": self.issues,
         }
@@ -657,6 +658,10 @@ def check(design: Design) -> list[dict]:
     for p in design.parts:
         if p.at[2] < -0.5:
             issues.append(_issue("warning", p.id, f"{p.name}: goes below the floor (z={p.at[2]:g})"))
+
+    from .rooms import validate as _rooms_ok
+    for msg in _rooms_ok(design.raw):
+        issues.append(_issue("error", "", msg))
 
     all_ids = {p.id for p in design.parts}
     joined: set[frozenset] = set()

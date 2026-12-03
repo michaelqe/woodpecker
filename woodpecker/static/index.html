@@ -13,9 +13,13 @@
 <header class="bar">
   <span class="brand">woodpecker</span>
   <select id="design" aria-label="Design"></select>
+  <select id="room" aria-label="Room" title="Show one room, cropped, with its walls named" hidden></select>
+  <button id="moreBtn" class="morebtn" aria-expanded="false" title="More controls">⋯</button>
+  <span class="more">
   <button id="newDesign" title="Start a new design">New</button>
   <button id="dupDesign" title="Copy this design to try a variation; the original stays as it is">Duplicate</button>
   <button id="delDesign" class="quiet" title="Delete this design for good, with its history and Magpie page">Delete</button>
+  </span>
   <nav class="views seg" aria-label="View">
     <button data-view="persp" class="on" title="3D (1)">3D</button>
     <button data-view="front" title="Front (2)">Front</button>
@@ -27,7 +31,9 @@
     <button data-tool="move" title="Move (G)">Move</button>
     <button data-tool="size" title="Resize (S)">Size</button>
     <button data-tool="board" title="Draw a board (B)">Board</button>
+    <button data-tool="measure" title="Tape measure (M): click two points; Esc clears">Measure</button>
   </nav>
+  <button id="undo" title="Undo the last change, yours or the agent's (⌘Z)">Undo</button>
   <span id="boardOpts" class="opts" hidden>
     <select id="boardMat" aria-label="Board material"></select>
     <select id="boardOrient" aria-label="Board orientation">
@@ -37,6 +43,7 @@
     </select>
     <label class="toggle">height <input id="boardLen" type="number" value="1000" step="10" style="width:72px"></label>
   </span>
+  <span class="more">
   <button id="addProduct" title="Add a bought product (IKEA etc.) or one of your designs">+ Add</button>
   <span class="opts">
     <select id="snap" aria-label="Snap" title="Snap">
@@ -46,10 +53,11 @@
   </span>
   <label class="toggle"><input type="checkbox" id="showDims" checked> dims</label>
   <label class="toggle"><input type="checkbox" id="showRef" checked> reference</label>
-  <button id="undo" title="Undo the last change, yours or the agent's (⌘Z)">Undo</button>
   <a id="pageLink" class="pagelink" target="_blank" rel="noopener" hidden>Magpie page</a>
+  </span>
   <span id="status" class="status"></span>
 </header>
+<div id="roomNote" class="roomnote" hidden></div>
 <main>
   <section id="viewport">
     <canvas id="canvas"></canvas>

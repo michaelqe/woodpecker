@@ -41,6 +41,7 @@ local (checkout data) config. Generated designs (`house`, `garage-2car`, `carpor
 - `woodpecker/model.py` — load + resolve a design into world-space convex solids (safe expression evaluator, params, rotate/ends/repeat/mirror, components, joint cuts, checks). Python is the single source of geometry; the viewer draws `mesh` as sent.
 - `woodpecker/geometry.py` — matrices, convex solids, volume/centroid, SAT overlap
 - Placed designs: a part spec `{"design": "<name>"}` puts a whole other design in this one, live (`_resolve_design` in `model.py`; parts become `component` `design:<name>`, colours carried over, `at` = its min corner, cycles refused). `store.mtime` includes placed designs so the viewer reloads. Viewer: `+ Add` → Your designs; Duplicate = New with `copy_from`; Delete asks first, warns with `store.placed_in()`, and removes the design for good: file, `.woodpecker/history/<name>/` and its Magpie page (`magpie.delete_page`). Several selected parts move together (`POST /move-parts`, one undo); `Group…` sets `group` on their specs (`POST /group`); clicking a group name in the part list selects it. Turning: R / Shift+R or the Part tab's ↺ 90°, ↻ 90°, Turn… (`POST /rotate-parts`, `store.rotate_parts`): about z, about the selection's footprint middle, merged into a trailing z turn, one undo.
+- Room view and tape measure: a design may carry `rooms` (`woodpecker/rooms.py`: rect, floor height band, plain-words `walls` per Top-view side, `marks` like a doorway, `hide_groups`). The house gets them from `room_entries()` in `scripts/house_model.py`, names from `room_labels` in `scripts/house_measurements.json` (HJ's words, with source/date: new names are data, not ids). Viewer: room picker (header) crops to the Top view of the room, names the walls, shows cm and which way is up, `Picture` = `GET /api/designs/<n>/render/top?room=<id>`; agent: `wp_export_images(name, room=)`, `wp_list_rooms`. Measure (M): two clicks snapping to corners/edges/faces (`static/measure.js`), kept until Esc, never saved; two selected parts show their clear gap (`GET /api/designs/<n>/measure?a=&b=`, `wp_measure(name, a, b)` via `woodpecker/measure.py`). `wp_design_for_page(page_id)` maps a Magpie page to its design (`.woodpecker/magpie.json`): in a Talk the page decides "this design".
 - `woodpecker/catalog.py` + `catalog/<brand>/*.json` — bought products (published dims + `assumed`), panel generators (`cube_grid`, `carcass`, `table`, `block`)
 - `woodpecker/render.py` — server-side PNG drawings (numpy z-buffer, 5 views)
 - `woodpecker/magpie.py` — one Magpie page per design, rewritten above `## Notes`; background sync in the server; off without `MAGPIE_API_TOKEN`
@@ -72,7 +73,7 @@ cd ~/Personal/Woodpecker
 python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/woodpecker serve          # http://127.0.0.1:8790
 .venv/bin/pytest
-node tests/ui_smoke.mjs             # with the server running; drives the viewer in headless Chrome
+node tests/ui_smoke.mjs             # with the server running; drives the viewer in headless Chrome (CHROME=... if not found)
 .venv/bin/woodpecker cutlist tv-cart
 ```
 
@@ -83,3 +84,8 @@ Restart `woodpecker serve` after Python changes (no auto-reload). The user's she
 
 Only the maker's published numbers go in `catalog/`, with `url` and `retrieved`. Anything
 else (panel thickness, shelf positions) goes in `assumed`. Never invent prices.
+
+## Running the viewer locally
+
+Start it with `env -u MAGPIE_API_TOKEN ...`: a server that sees the token publishes a Magpie page for every
+design in the checkout (duplicates of the droplet's pages).

@@ -7,7 +7,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from . import catalog, cutlist, ikea, magpie, render, store
+from . import catalog, cutlist, ikea, magpie, measure, render, rooms, store
 from .model import EPS, Design, DesignError
 from .server import format_cutlist
 
@@ -83,6 +83,10 @@ Model rules:
   which is how a bracket or connection gets explained.
 
 Working loop:
+0. In a Talk on a Magpie page, the page decides which design is meant: call wp_design_for_page
+   with the page id first. That design is "this design". The live selection (wp_get_selection)
+   only counts when it is a part of that design; if it is in another design, ignore it and do not
+   ask about it. Without a page, "this design" is the one the selection is in.
 1. "this" / "the selected part" means wp_get_selection. Use wp_explain_part to explain it.
 2. Edit with the smallest tool (wp_set_param before wp_update_part before rewriting).
 3. After edits, run wp_check: fix new warnings (overlaps, wrong stock sizes, floating
@@ -92,6 +96,11 @@ Working loop:
 5. wp_undo reverts the last write if the human does not like a change.
 Do not edit design files by hand while the viewer is open; use the tools (they validate
 and keep undo history).
+
+Distances: wp_measure(a, b) gives the clear gap between two parts in words and mm; use it, not
+coordinates, to answer "how far is the island from the window counter". For a person standing
+in a room (the house has rooms: wp_list_rooms), wp_export_images with room= gives the Top view
+cropped to it in cm with its walls named in plain words; say which way is up from its `up` line.
 
 Talking to people (replies in Magpie Talk or the viewer; the same rules as Magpie's design
 talks): describe positions the way someone standing in the room would, e.g. "facing the
@@ -350,6 +359,37 @@ def wp_ikea_import(ref: str, refresh: bool = False) -> dict:
 
 
 @tool()
+def wp_list_rooms(name: str) -> list[dict]:
+    """The rooms of a design (the house has them) with how their walls are called in plain words,
+    as seen in the Top view (left, right, top, bottom of the page). Empty for ordinary designs."""
+    d = store.load(name)
+    return [{"id": r["id"], "name": r.get("name"), "label": r.get("label"), "size_cm": [
+        (r["rect"][2] - r["rect"][0]) / 10, (r["rect"][3] - r["rect"][1]) / 10],
+        "walls": r.get("walls") or {}, "marks": r.get("marks") or [], "up": rooms.orientation(r)}
+        for r in d.raw.get("rooms", [])]
+
+
+@tool()
+def wp_measure(name: str, a: str, b: str) -> dict:
+    """The clear distance between two parts, in words and mm: "105 cm between Island and Window
+    counter (left to right)". a and b are part ids or names ("island", "fridge"); a name shared
+    by several parts uses the closest pair. gap_mm gives the empty space along x, y and z (0 where
+    they overlap along that axis). This is a gap between edges, not centre to centre. Use it
+    for "how far is X from Y" instead of working it out from coordinates."""
+    return measure.gap(store.load(name), a, b)
+
+
+@tool()
+def wp_design_for_page(page_id: int) -> dict:
+    """Which design a Magpie page belongs to. In a Talk on a design's page, call this first:
+    that design is "this design" (the live selection only counts when it is in that design)."""
+    design = magpie.design_for_page(page_id)
+    if not design:
+        raise ToolError(f"no design has Magpie page {page_id}; wp_list_designs shows the designs")
+    return {"design": design, "page_id": page_id}
+
+
+@tool()
 def wp_publish(name: str) -> dict:
     """Create or refresh the design's Magpie page now (drawings from 5 angles, shopping
     list, cut list, parameters, tip check). Returns the page link. Anything people wrote
@@ -358,15 +398,25 @@ def wp_publish(name: str) -> dict:
 
 
 @tool()
-def wp_export_images(name: str, views: list[str] | None = None) -> dict:
+def wp_export_images(name: str, views: list[str] | None = None, room: str | None = None,
+                     labels: bool = True) -> dict:
     """Render PNG drawings of a design and save them under .woodpecker/exports/<name>/.
     views: any of 3d, 3d-back, front, side, top (default all). Front/side/top are flat
     scale views with overall dimensions. Returns the file paths (and the Magpie page link,
-    where the same pictures are published)."""
+    where the same pictures are published).
+    room: a room of the design (id, name or label; wp_list_rooms) gives ONE picture instead: the
+    Top view cropped to that room, in cm, with its walls named in plain words ("window wall",
+    "fridge wall", "doorway") when labels is true, and a line saying which way is up. Use it
+    when the person is standing in the room."""
     d = store.load(name)
     out_dir = store.STATE / "exports" / name
     out_dir.mkdir(parents=True, exist_ok=True)
     files = {}
+    if room:
+        r = rooms.find(d.raw, room)
+        f = out_dir / f"{name}-room-{r['id']}.png"
+        f.write_bytes(render.render(d, "top", room=r, labels=labels))
+        return {"files": {f"room:{r['id']}": str(f)}, "up": rooms.orientation(r), "page": magpie.info(name)}
     for v in views or list(render.VIEWS):
         if v not in render.VIEWS:
             raise DesignError(f"unknown view {v!r}; use {', '.join(render.VIEWS)}")

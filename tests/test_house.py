@@ -259,7 +259,7 @@ def test_kitchen_is_its_own_layer():
 def test_measurements_file_is_used_by_the_script():
     m = house.MEASUREMENTS
     for key, v in m.items():
-        if not key.startswith("_") and key != "kitchen":
+        if not key.startswith("_") and key not in ("kitchen", "room_labels"):
             assert v["source"] and v["date"], key
     wall = next(w for w in house.WALLS if w[0] == "g-i1")
     assert house.EAST_INNER - wall[3][0] == m["g_i1_from_east_wall"]["value"] == 2540
@@ -279,6 +279,17 @@ def test_measurements_file_is_used_by_the_script():
         mod = importlib.util.module_from_spec(sp)
         sp.loader.exec_module(mod)
     assert next(w for w in mod.WALLS if w[0] == "g-i1")[3][0] == 8166 - 2600
+
+
+def test_room_labels_are_data_with_a_source():
+    k = house.MEASUREMENTS["room_labels"]["kook"]
+    assert k["source"] and k["date"] and k["walls"]["right"] == "window wall"
+    rooms = {r["id"]: r for r in house.room_entries()}
+    assert rooms["kook"]["walls"] == k["walls"] and rooms["kook"]["label"] == "kitchen"
+    assert set(rooms) == {r[0] for r in house.ROOMS if r[6] != "outside"}
+    for r in rooms.values():
+        x0, y0, x1, y1 = r["rect"]
+        assert x0 < x1 and y0 < y1 and 0 <= y0 and y1 <= house.DEPTH
 
 
 def test_kitchen_south_wall_runs_2540_from_the_east_wall():

@@ -6,6 +6,7 @@ import { ACCENT, buildMeshes, disposeMeshes, edgeColor, loadManifold, makeLights
 import { drawDims, overallDims, partDims } from "./dims.js";
 import { boardSvg, sheetSvg } from "./layouts.js";
 import * as U from "./units.js";
+import { dist, gapBetween, gapSegment, snapTo } from "./measure.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -18,6 +19,8 @@ const state = {
   selected: new Set(), view: qs.get("view") || "persp", showRef: true, showDims: true, fitted: false,
   tool: "select", snap: 10, busy: false,
   layers: { groups: {}, mats: {} },  // layer name -> false when hidden
+  room: null,                        // a design.rooms entry while the room view is on
+  measures: [], mPending: null, mHover: null,  // tape measure: finished [{a, b}], first point, snapped hover
 };
 
 // ------------------------------------------------------------------ three setup
@@ -86,6 +89,7 @@ function applyVisibility() {
 const groupOf = (p) => p.group || "Parts";
 const matOf = (p) => (p.component ? "Products" : p.material || "Other");
 function partVisible(p) {
+  if (state.room && !inRoom(p, state.room)) return false;
   if (!state.showRef && p.kind === "reference") return false;
   return state.layers.groups[groupOf(p)] !== false && state.layers.mats[matOf(p)] !== false;
 }
@@ -169,8 +173,77 @@ function applySelection() {
 }
 
 // ------------------------------------------------------------------ cameras / views
+// ------------------------------------------------------------------ room view
+// Same rule as woodpecker/rooms.py visible_parts: parts on the room's floor, near its rectangle,
+// minus the groups it hides (wiring). The Top view is cropped to the room and its walls are named.
+const ROOM_MARGIN = 300;
+function inRoom(p, r) {
+  const [x0, y0, x1, y1] = r.rect, [zlo, zhi] = r.z || [-1e9, 1e9];
+  if ((r.hide_groups || []).includes(p.group)) return false;
+  if (!(p.at[2] >= zlo - 1 && p.at[2] < zhi)) return false;
+  return !(p.max[0] < x0 - ROOM_MARGIN || p.at[0] > x1 + ROOM_MARGIN || p.max[1] < y0 - ROOM_MARGIN || p.at[1] > y1 + ROOM_MARGIN);
+}
+function roomBounds(r) {
+  const [x0, y0, x1, y1] = r.rect, [z0, z1] = r.z || [0, 2700];
+  const FX = 1100, FY = 1000;  // room for the wall names and the size lines around the walls
+  const min = [x0 - FX, y0 - FY, z0], max = [x1 + FX, y1 + FY, z1];
+  return { min, max, size: max.map((v, i) => v - min[i]) };
+}
+const viewBounds = () => (state.room ? roomBounds(state.room) : state.data.design.bounds);
+const cm = (mm) => `${num(mm / 10)} cm`;
+const fmtM = (mm) => (U.getUnit() === "in" ? U.len(mm) : cm(mm));  // tape readings: cm unless inches
+function roomOrientation(r) {
+  const w = r.walls || {}, bits = [];
+  for (const [side, word] of [["top", "at the top"], ["right", "at the right"], ["bottom", "at the bottom"], ["left", "at the left"]]) {
+    if (w[side]) bits.push(`${w[side]} ${word}`);
+  }
+  return bits.length ? `Looking down from above: ${bits.join(", ")}.` : "Looking down from above.";
+}
+function fillRooms() {
+  const sel = $("#room"), rooms = state.data.design.rooms || [];
+  sel.hidden = !rooms.length;
+  const floors = [...new Set(rooms.map((r) => r.floor || ""))];
+  const opt = (r) => `<option value="${esc(r.id)}">${esc(r.label || r.name || r.id)}</option>`;
+  sel.innerHTML = `<option value="">whole design</option>` + (floors.length > 1
+    ? floors.map((f) => `<optgroup label="${esc(f)}">${rooms.filter((r) => (r.floor || "") === f).map(opt).join("")}</optgroup>`).join("")
+    : rooms.map(opt).join(""));
+  if (state.room && !rooms.some((r) => r.id === state.room.id)) state.room = null;
+  state.room = state.room ? rooms.find((r) => r.id === state.room.id) : null;
+  sel.value = state.room?.id || "";
+  roomNote(); clipToRoom();
+}
+function roomNote() {
+  const el = $("#roomNote"), r = state.room;
+  el.hidden = !r;
+  $("#overall").hidden = !!r;  // the whole design's size means nothing in a room
+  if (!r) return;
+  const [x0, y0, x1, y1] = r.rect;
+  el.innerHTML = `<b>${esc(r.label || r.name)}</b> · ${cm(x1 - x0)} × ${cm(y1 - y0)}<br><span class="muted">${esc(roomOrientation(r))}</span>
+    <a class="btn" target="_blank" rel="noopener" href="/api/designs/${esc(state.name)}/render/top?room=${encodeURIComponent(r.id)}" title="The same view as a picture, to keep or send">Picture</a>`;
+}
+// Parts reaching past the room (other rooms' floors) are cut off at its walls.
+function clipToRoom() {
+  const r = state.room;
+  if (!r) { renderer.clippingPlanes = []; return; }
+  const [x0, y0, x1, y1] = r.rect, m = ROOM_MARGIN;
+  renderer.clippingPlanes = [
+    new THREE.Plane(new THREE.Vector3(1, 0, 0), -(x0 - m)), new THREE.Plane(new THREE.Vector3(-1, 0, 0), x1 + m),
+    new THREE.Plane(new THREE.Vector3(0, 1, 0), -(y0 - m)), new THREE.Plane(new THREE.Vector3(0, -1, 0), y1 + m),
+  ];
+}
+function setRoom(id) {
+  state.room = (state.data.design.rooms || []).find((r) => r.id === id) || null;
+  $("#room").value = state.room?.id || "";
+  roomNote();
+  clipToRoom();
+  applyVisibility();
+  state.selected = new Set([...state.selected].filter((i) => !state.room || meshes.get(i)?.mesh.visible));
+  setView(state.room ? "top" : state.view);
+  status(state.room ? `${state.room.label || state.room.name}: Top view, walls named. Choose “whole design” to go back.` : "whole design");
+}
+
 function bounds() {
-  const b = state.data.design.bounds;
+  const b = viewBounds();
   const c = b.min.map((v, i) => (v + b.max[i]) / 2);
   return { b, c, r: Math.max(...b.size, 300) };
 }
@@ -191,7 +264,7 @@ function resize() {
   persp.updateProjectionMatrix();
   if (state.data && camera === ortho) {
     const z = ortho.zoom, pos = ortho.position.clone(), t = controls?.target.clone();
-    orthoFor(state.view, state.data.design.bounds, w / h, ortho);
+    orthoFor(state.view, viewBounds(), w / h, ortho);
     ortho.zoom = z; ortho.position.copy(pos); ortho.updateProjectionMatrix();
     if (t) controls.target.copy(t);
   }
@@ -207,7 +280,7 @@ function setView(view) {
     camera.position.set(c[0] - r * 1.3, c[1] - r * 2.2, c[2] + r * 1.1);
   } else {
     const { w, h } = size();
-    camera = orthoFor(view, state.data.design.bounds, w / h, ortho);
+    camera = orthoFor(view, viewBounds(), w / h, ortho);
   }
   controls = new OrbitControls(camera, canvas);
   controls.target.set(...c);
@@ -356,6 +429,7 @@ canvas.addEventListener("pointerup", (e) => {
   if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return;
   if (tcontrols.dragging || tcontrols.axis) return;
   if (state.tool === "board") return boardClick(e);
+  if (state.tool === "measure") return measureClick(e);
   const id = pick(e);
   if (e.shiftKey || e.metaKey) {
     if (id) state.selected.has(id) ? state.selected.delete(id) : state.selected.add(id);
@@ -366,6 +440,7 @@ canvas.addEventListener("pointerup", (e) => {
 });
 canvas.addEventListener("pointermove", (e) => {
   if (state.tool === "board") return boardMove(e);
+  if (state.tool === "measure") return measureMove(e);
   const h = $("#hover");
   if (e.buttons || tcontrols.dragging) { h.hidden = true; return; }
   const id = pick(e);
@@ -391,6 +466,119 @@ function selectionChanged() {
   });
 }
 function select(id) { state.selected = new Set([id]); selectionChanged(); showTab("part"); }
+
+// ------------------------------------------------------------------ tape measure
+// M: click two points, snapping to part corners, edges and faces. Readings stay on screen
+// until Esc and are never saved in the design. With two parts selected, the clear gap between
+// them is drawn and written in the Part tab.
+function measurePoint(e) {
+  const hs = hits(e);
+  const h = hs.find((x) => meshes.get(x.object.userData.id).part.kind !== "reference") || hs[0];  // see through glass and the like
+  if (!h) return null;
+  const r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
+  const toScreen = (p) => { v.set(...p).project(camera); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; };
+  const depth = (p) => camera.position.distanceTo(v.set(...p));
+  const parts = [...meshes.values()].filter((m) => m.mesh.visible).map((m) => m.part);
+  return snapTo({ point: h.point.toArray() }, parts, [e.clientX - r.left, e.clientY - r.top], toScreen, depth);
+}
+function measureClick(e) {
+  const s = measurePoint(e);
+  if (!s) return;
+  if (!state.mPending) {
+    state.mPending = s.point;
+    status("Click the second point (Esc clears).");
+  } else {
+    state.measures.push({ a: state.mPending, b: s.point });
+    state.mPending = null;
+    const m = state.measures.at(-1), d = m.b.map((v, i) => Math.abs(v - m.a[i]));
+    status(`${fmtM(dist(m.a, m.b))} (across ${fmtM(d[0])}, deep ${fmtM(d[1])}, up ${fmtM(d[2])}). Esc clears.`);
+  }
+}
+function measureMove(e) {
+  const s = measurePoint(e);
+  state.mHover = s;
+  const h = $("#hover");
+  if (!s) { h.hidden = true; return; }
+  const r = canvas.getBoundingClientRect();
+  h.textContent = { corner: "corner", edge: "edge", face: "face" }[s.kind] + (state.mPending ? ` · ${fmtM(dist(state.mPending, s.point))}` : "");
+  h.style.left = `${e.clientX - r.left + 14}px`; h.style.top = `${e.clientY - r.top + 10}px`;
+  h.hidden = false;
+}
+function clearMeasures() { state.measures = []; state.mPending = null; state.mHover = null; }
+function selectedPair() {
+  if (state.selected.size !== 2) return null;
+  const [a, b] = [...state.selected].map(partById);
+  return a && b ? [a, b] : null;
+}
+function gapWords(a, b) {
+  const g = gapBetween(a, b);
+  if (!g.apart.length) return `${a.name} and ${b.name} touch or overlap.`;
+  const way = { x: "left to right", y: "front to back", z: "up" };
+  if (g.apart.length === 1) return `${fmtM(g.clear)} between ${a.name} and ${b.name} (${way[g.apart[0]]}); they overlap along the other directions.`;
+  return `${a.name} and ${b.name} are ${fmtM(g.straight)} apart in a straight line (${g.apart.map((k) => `${fmtM(g.gap[k])} ${way[k]}`).join(", ")}).`;
+}
+function drawMeasures(w, h) {
+  const v = new THREE.Vector3();
+  const P = (p) => { v.set(...p).project(camera); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h, v.z]; };
+  const line = (a, b, label, color) => {
+    const A = P(a), B = P(b);
+    if (A[2] > 1 || B[2] > 1) return;
+    octx.strokeStyle = color; octx.fillStyle = color; octx.lineWidth = 2;
+    octx.beginPath(); octx.moveTo(A[0], A[1]); octx.lineTo(B[0], B[1]); octx.stroke();
+    for (const p of [A, B]) { octx.beginPath(); octx.arc(p[0], p[1], 4, 0, 7); octx.fill(); }
+    if (!label) return;
+    octx.font = "13px Segoe UI, system-ui, sans-serif";
+    const tw = octx.measureText(label).width, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+    octx.fillStyle = "rgba(11,11,11,.9)"; octx.fillRect(mx - tw / 2 - 5, my - 11, tw + 10, 22);
+    octx.fillStyle = color; octx.textBaseline = "middle"; octx.fillText(label, mx - tw / 2, my + 1);
+  };
+  octx.save();
+  for (const m of state.measures) line(m.a, m.b, fmtM(dist(m.a, m.b)), "#f0a30a");
+  if (state.mPending) {
+    const end = state.mHover?.point;
+    line(state.mPending, end || state.mPending, end ? fmtM(dist(state.mPending, end)) : "", "#f0a30a");
+  } else if (state.tool === "measure" && state.mHover) {
+    const P0 = P(state.mHover.point);
+    octx.fillStyle = "#f0a30a"; octx.beginPath(); octx.arc(P0[0], P0[1], 5, 0, 7); octx.fill();
+  }
+  const pair = selectedPair();
+  const seg = pair && gapSegment(pair[0], pair[1]);
+  if (seg) line(seg.a, seg.b, fmtM(seg.mm), "#1ba1e2");
+  octx.restore();
+}
+// A room's walls named in plain words, drawn just outside each wall.
+function drawRoomLabels(w, h) {
+  const r = state.room;
+  if (!r || state.view !== "top") return;
+  const [x0, y0, x1, y1] = r.rect, z = r.z?.[0] ?? 0, mx = (x0 + x1) / 2, my = (y0 + y1) / 2, v = new THREE.Vector3();
+  const P = (p) => { v.set(...p).project(camera); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; };
+  octx.save();
+  octx.font = "600 13px Segoe UI, system-ui, sans-serif"; octx.textBaseline = "middle";
+  const say = (txt, p, rot = 0, color = "#e6e6e6") => {  // rot: quarter turns, side walls read along the wall
+    const tw = octx.measureText(txt).width;
+    octx.save(); octx.translate(p[0], p[1]); octx.rotate(rot * Math.PI / 2);
+    octx.fillStyle = "rgba(11,11,11,.88)"; octx.fillRect(-tw / 2 - 4, -11, tw + 8, 22);
+    octx.fillStyle = color; octx.fillText(txt, -tw / 2, 0);
+    octx.restore();
+  };
+  const W = r.walls || {};
+  if (W.top) say(W.top, P([mx, y1 + 450, z]));
+  if (W.bottom) say(W.bottom, P([mx, y0 - 450, z]));
+  const upper = y1 - (y1 - y0) * 0.18;  // above the middle, where the size line has its number
+  if (W.left) say(W.left, P([x0 - 550, upper, z]), -1);
+  if (W.right) say(W.right, P([x1 + 550, upper, z]), 1);
+  for (const m of r.marks || []) {
+    const along = m.side === "top" || m.side === "bottom";
+    const at = (t) => (along ? [t, m.side === "top" ? y1 : y0, z] : [m.side === "left" ? x0 : x1, t, z]);
+    const A = P(at(m.from)), B = P(at(m.to));
+    octx.strokeStyle = "#1ba1e2"; octx.lineWidth = 4;
+    octx.beginPath(); octx.moveTo(A[0], A[1]); octx.lineTo(B[0], B[1]); octx.stroke();
+    const mid = at((m.from + m.to) / 2);
+    say(m.label, P([mid[0] + (m.side === "left" ? 280 : m.side === "right" ? -280 : 0), mid[1] + (m.side === "top" ? -280 : m.side === "bottom" ? 280 : 0), z]),
+      along ? 0 : m.side === "left" ? -1 : 1, "#1ba1e2");
+  }
+  octx.restore();
+}
 
 // ------------------------------------------------------------------ move / size handles
 let drag = null;
@@ -625,13 +813,15 @@ function setTool(t) {
   document.querySelectorAll(".tools button[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t));
   $("#boardOpts").hidden = t !== "board";
   board = null; preview.visible = false;
-  canvas.style.cursor = t === "board" ? "crosshair" : "";
+  canvas.style.cursor = t === "board" || t === "measure" ? "crosshair" : "";
+  state.mPending = null;
   attachHandles();
   const hints = {
     select: "Click a part to inspect it.",
     move: "Select a part, then drag an arrow. Copies move together.",
     size: "Select a part, then drag a handle to make it longer, wider or thicker.",
     board: "Click on the floor or on a top face, then click again to finish.",
+    measure: "Tape measure: click two points (they snap to corners, edges and faces). Esc clears.",
   };
   status(hints[t]);
 }
@@ -813,7 +1003,9 @@ function renderPart() {
   } else {
     const groups = {};
     for (const p of d.parts) (groups[p.group || "Parts"] ||= []).push(p);
+    const pair = selectedPair();
     el.innerHTML = `
+      ${pair ? `<h3>Gap</h3><p id="gapWords">${esc(gapWords(pair[0], pair[1]))}</p>` : ""}
       <h2>${esc(d.title)}</h2>
       <p class="muted">${esc(d.description)}</p>
       ${state.selected.size > 1 ? `<p>${state.selected.size} parts selected. Move (G) moves them together.</p>
@@ -988,6 +1180,7 @@ function accept(data, msg) {
   state.data = data; state.mtime = data.mtime;
   if (state.layersFor !== state.name) { loadLayers(); state.layersFor = state.name; }  // per design
   showError(null);
+  fillRooms();
   buildScene(); renderAll(); renderLayers();
   if (msg) status(msg);
 }
@@ -1007,6 +1200,7 @@ async function loadDesign(name, { keepView = false } = {}) {
   try {
     const data = await api(`/api/designs/${name}`);
     const switched = state.name !== name;
+    if (switched) { state.room = null; state.measures = []; state.mPending = null; }
     state.name = name;
     accept(data);
     if (switched) refreshPageLink();
@@ -1138,6 +1332,11 @@ $("#panel").addEventListener("keydown", async (e) => {
     showTab("params");
   } catch (err) { showError(err.message); }
 });
+$("#room").addEventListener("change", (e) => setRoom(e.target.value));
+$("#moreBtn").addEventListener("click", () => {
+  const bar = document.querySelector(".bar"), open = bar.classList.toggle("open");
+  $("#moreBtn").setAttribute("aria-expanded", String(open));
+});
 $("#showRef").addEventListener("change", (e) => { state.showRef = e.target.checked; applyVisibility(); });
 $("#showDims").addEventListener("change", (e) => { state.showDims = e.target.checked; });
 $("#units").addEventListener("change", (e) => { U.setUnit(e.target.value); renderAll(); });
@@ -1157,11 +1356,12 @@ document.addEventListener("keydown", (e) => {
   if (e.target.closest("input, select, textarea, dialog")) return;
   if (e.key === "Escape") {
     if (board) { board = null; preview.visible = false; status("cancelled"); return; }
+    if (state.measures.length || state.mPending) { clearMeasures(); status("measurements cleared"); return; }
     state.selected.clear(); selectionChanged();
   }
   const views = { 1: "persp", 2: "front", 3: "side", 4: "top" };
   if (views[e.key]) setView(views[e.key]);
-  const tools = { v: "select", g: "move", s: "size", b: "board" };
+  const tools = { v: "select", g: "move", s: "size", b: "board", m: "measure" };
   if (tools[e.key]) setTool(tools[e.key]);
   if (e.key === "f") fit();
   if ((e.key === "r" || e.key === "R") && !e.metaKey && !e.ctrlKey) turnSelection(e.shiftKey ? -90 : 90);
@@ -1187,18 +1387,24 @@ function frame() {
   octx.clearRect(0, 0, w, h);
   if (state.showDims && state.data) {
     const ds = [];
-    if (state.view !== "persp") ds.push(...overallDims(state.view, state.data.design.bounds));
+    if (state.view !== "persp" && !state.room) ds.push(...overallDims(state.view, state.data.design.bounds));
+    if (state.room && state.view === "top") {
+      const [x0, y0, x1, y1] = state.room.rect, z = state.room.z?.[0] ?? 0;
+      ds.push({ a: [x0, y0, z], b: [x1, y0, z], dir: [0, -1, 0], off: 900, label: cm(x1 - x0) },
+        { a: [x0, y0, z], b: [x0, y1, z], dir: [-1, 0, 0], off: 950, label: cm(y1 - y0) });
+    }
     if (state.selected.size === 1) {
       const p = partById([...state.selected][0]);
       if (p) ds.push(...partDims(state.view, p, "#1ba1e2"));
     }
     drawDims(octx, camera, w, h, ds);
   }
+  if (state.data) { drawRoomLabels(w, h); drawMeasures(w, h); }
   requestAnimationFrame(frame);
 }
 
 // handle for debugging and the UI smoke test (tests/ui_smoke.mjs)
-window.wp = { state, tcontrols, proxy, renderPart, get camera() { return camera; }, get controls() { return controls; }, setTool, select, fit, meshes: () => meshes };
+window.wp = { setRoom, clearMeasures, gapWords, state, tcontrols, proxy, renderPart, get camera() { return camera; }, get controls() { return controls; }, setTool, select, fit, meshes: () => meshes };
 
 (async function init() {
   $("#units").value = U.getUnit();
@@ -1215,6 +1421,7 @@ window.wp = { state, tcontrols, proxy, renderPart, get camera() { return camera;
   await loadDesign(start);
   // holes (Manifold, WebAssembly) arrive a moment later; redraw when they do
   loadManifold().then((w) => { state.wasm = w; if (w && state.data) buildScene(); });
+  if (qs.get("room")) setRoom(qs.get("room"));
   if (qs.get("select")) select(qs.get("select"));
   if (qs.get("tab")) showTab(qs.get("tab"));
   setInterval(poll, 1000);

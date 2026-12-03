@@ -133,6 +133,14 @@ def info(name: str) -> dict:
     return out
 
 
+def design_for_page(page_id: int) -> str | None:
+    """The design whose Magpie page this is (from .woodpecker/magpie.json)."""
+    for name, s in _load_state().items():
+        if isinstance(s, dict) and s.get("page_id") is not None and str(s["page_id"]) == str(page_id):
+            return name
+    return None
+
+
 # ---------------------------------------------------------------- page body
 
 def _fmt(n, d=0):

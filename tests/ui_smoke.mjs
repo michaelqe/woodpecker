@@ -8,7 +8,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = process.env.WOODPECKER_URL || "http://127.0.0.1:8790";
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome",
+  "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync) || "google-chrome";
 const PORT = 9333;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const api = async (path, body) => {
@@ -61,6 +62,7 @@ try {
     await send("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
     await send("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
   };
+  const part2 = async (pid) => (await api("/api/designs/house")).design.parts.find((p) => p.id === pid);
   const part = async (pid) => (await api("/api/designs/ui-smoke")).design.parts.find((p) => p.id === pid);
 
   // open the page ourselves: newer Chrome ignores the URL given to /json/new
@@ -286,6 +288,48 @@ try {
   check(dialogText.includes("UI smoke test (copy)"), "the confirm names the design it is placed in");
   check(!(await api("/api/designs")).some((d) => d.name === "ui-smoke"), "it is gone from the list");
   ws.removeEventListener("message", onDialog);
+
+  // ---- room view and tape measure on the house's kitchen, at phone size with touch
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  await send("Page.navigate", { url: `${BASE}/?design=house` });
+  check(await waitFor("!!window.wp?.state.data && wp.state.name === 'house'", 20000), "the house loads at 390 px");
+  check(await evaluate("!document.querySelector('#room').hidden && [...document.querySelector('#room').options].some((o) => o.textContent === 'kitchen')"),
+    "the room picker lists the kitchen");
+  await evaluate("document.querySelector('#room').value = 'kook'; document.querySelector('#room').dispatchEvent(new Event('change')); true");
+  check(await waitFor("wp.state.room?.id === 'kook' && wp.state.view === 'top'"), "picking a room shows the Top view of it");
+  check(await evaluate("[...wp.meshes().values()].filter((m) => m.mesh.visible).length < wp.state.data.design.parts.length / 3"),
+    "only the kitchen's parts show");
+  const note = await evaluate("document.querySelector('#roomNote').innerText");
+  check(/513\.2 cm × 355\.6 cm/.test(note) && /window wall at the right/.test(note) && /fridge wall at the bottom/.test(note),
+    `the note gives cm and which way is up (${note.replace(/\n/g, " ")})`);
+  const png = await fetch(`${BASE}/api/designs/house/render/top?room=kook`);
+  check(png.ok && (await png.arrayBuffer()).byteLength > 5000, "the room picture comes from the server");
+  const tap = async ([x, y]) => {
+    await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await sleep(150);
+  };
+  await evaluate("document.querySelector('[data-tool=measure]').click(); true");
+  const isl = await part2("kitchen/island"), wc = await part2("kitchen/window_counter_3");
+  await tap(await screen(isl.max[0], isl.at[1], isl.max[2]));
+  await tap(await screen(wc.at[0], wc.max[1], wc.max[2]));
+  const taped = await evaluate("wp.state.measures.map((m) => m.b.map((v, i) => Math.abs(v - m.a[i])))");
+  check(taped.length === 1 && Math.abs(taped[0][0] - 1050) < 1, `two taps on corners measure 1050 mm across (got ${JSON.stringify(taped)})`);
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape" });
+  check(await evaluate("wp.state.measures.length === 0"), "Esc clears the measurements");
+  await evaluate("wp.state.selected = new Set(['kitchen/island', 'kitchen/window_counter_3']); wp.renderPart(); true");
+  const gapText = await evaluate("document.querySelector('#gapWords')?.textContent");
+  const srv = await api("/api/designs/house/measure?a=kitchen/island&b=kitchen/window_counter_3");
+  check(/105 cm between/.test(gapText || "") && srv.clear_mm === 1050, `two selected parts show their gap (${gapText})`);
+  for (const t of ["params", "cut", "check", "ask", "part"]) {
+    await evaluate(`document.querySelector('[data-tab=${t}]').click(); true`);
+    check(await evaluate(`!document.querySelector('#tab-${t}').hidden`), `tab ${t} opens`);
+  }
+  await evaluate("document.querySelector('#room').value = ''; document.querySelector('#room').dispatchEvent(new Event('change')); true");
+  check(await evaluate("wp.state.room === null && document.querySelector('#roomNote').hidden"), "whole design again");
+  await send("Emulation.setDeviceMetricsOverride", { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false });
+  await send("Emulation.setTouchEmulationEnabled", { enabled: false });
 
   // ---- holes are cut once Manifold arrives
   check(await waitFor("!!wp.state.wasm", 20000), "Manifold (WebAssembly) loads");

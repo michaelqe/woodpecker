@@ -18,5 +18,13 @@
         "source": "HJ: along the south wall, 635 deep, 0-1105 from the east wall", "date": "2026-12-02"},
     "fridge": {"value": {"width": 910, "depth": 720, "from_east_wall": 1105, "height_guess": 1800},
         "source": "HJ: free-standing, 910 x 720, 1105-2015 from the east wall. Height 1800 is a GUESS", "date": "2026-12-02"}
+  },
+  "room_labels": {
+    "_about": "Plain-words names for room walls, as seen in the Top view (up the page = the plan's top). Used by scripts/house_model.py for the room view (`rooms` in designs/house.json). label = how HJ says the room; walls: left/right/top/bottom; marks: a labelled stretch along a wall, from/to in plan x (mm). Add rooms as HJ names their walls.",
+    "kook": {"label": "kitchen",
+      "walls": {"right": "window wall", "bottom": "fridge wall", "left": "dining side", "top": "north window wall"},
+      "marks": [{"side": "bottom", "label": "doorway", "from": 3034, "to": 5626}],
+      "source": "HJ's words in WOOD-22 (window wall, fridge wall, doorway, dining side); which wall gets which follows the kitchen layout of 2 Dec 2026. Check with HJ.",
+      "date": "2026-12-03"}
   }
 }

@@ -409,6 +409,30 @@ def interior_parts(walls=None, rooms=None, blocks=None):
     return parts
 
 
+def room_entries():
+    """`rooms` of designs/house.json: every room as a rectangle in Woodpecker's frame, with the
+    plain-words wall names from house_measurements.json (room_labels)."""
+    labels = MEASUREMENTS.get("room_labels", {})
+    hide = ["Electrical, ground floor", "Electrical, upper floor", "Electrical, outside"]
+    out = []
+    for rid, f, plan_name, en, _area, rects, kind, _ in ROOMS:
+        if kind == "outside":
+            continue
+        x0, y0 = min(r[0] for r in rects), min(r[1] for r in rects)
+        x1, y1 = max(r[2] for r in rects), max(r[3] for r in rects)
+        lv = LEVEL[f]
+        e = {"id": rid, "name": en, "rect": [x0, DEPTH - y1, x1, DEPTH - y0],
+             "z": [lv["z"], lv["z"] + lv["h"] - 300], "floor": lv["name"], "hide_groups": hide}
+        lab = labels.get(rid, {})
+        e["label"] = lab.get("label", en.lower())
+        if lab.get("walls"):
+            e["walls"] = lab["walls"]
+        if lab.get("marks"):
+            e["marks"] = lab["marks"]
+        out.append(e)
+    return out
+
+
 def build():
     parts = interior_parts()
     parts += electrical.fixture_parts(WALLS, BLOCKS, ROOMS, LEVEL, box)
@@ -429,6 +453,7 @@ def build():
         "magpie_project": 38,
         "params": {},
         "materials": {**MATERIALS, **electrical.MATERIALS},
+        "rooms": room_entries(),
         "parts": parts,
         "joints": [],
         "hardware": [],

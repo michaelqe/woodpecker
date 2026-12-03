@@ -13,6 +13,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from . import rooms
 from .model import WOOD, Design
 
 BG = (243, 241, 236)
@@ -70,27 +71,41 @@ def _font(size):
         return ImageFont.load_default()
 
 
-def render(design: Design, view: str = "3d", size=(1200, 900), title: str | None = None) -> bytes:
+def render(design: Design, view: str = "3d", size=(1200, 900), title: str | None = None,
+           room: dict | None = None, labels: bool = False) -> bytes:
+    """`room` (a dict from design.raw["rooms"]) crops the Top view to that room, in cm, and with
+    `labels` names its walls in the room's own words; `view` is ignored then."""
+    if room:
+        view = "top"
     look, up_hint, label = VIEWS[view]
     r, u, f = _basis(look, up_hint)
     W, H = size[0] * SS, size[1] * SS
     flat = view in ("front", "side", "top")
-    parts = [p for p in design.parts if p.solid is not None]
+    parts = rooms.visible_parts(design, room) if room else [p for p in design.parts if p.solid is not None]
     if not parts:
         img = Image.new("RGB", size, BG)
         ImageDraw.Draw(img).text((24, 20), f"{title or design.title}: no parts yet", fill=INK, font=_font(22))
         return _png(img)
 
-    allv = np.concatenate([np.asarray(p.solid.verts, float) for p in parts])
-    sx, sy = allv @ r, allv @ u
-    margin_frac = 0.16 if flat else 0.08
-    span_x, span_y = sx.max() - sx.min(), sy.max() - sy.min()
-    scale = min(W * (1 - 2 * margin_frac) / max(span_x, 1), H * (1 - 2 * margin_frac - 0.06) / max(span_y, 1))
-    cx, cy = (sx.max() + sx.min()) / 2, (sy.max() + sy.min()) / 2
+    if room:  # frame the room itself, with room outside the walls for their names
+        rx0, ry0, rx1, ry1 = room["rect"]
+        mx, mt, mb = (260, 130, 140) if labels else (90, 90, 90)
+        span_x, span_y = rx1 - rx0 + 2 * rooms.MARGIN, ry1 - ry0 + 2 * rooms.MARGIN
+        scale = min((W - 2 * mx * SS) / span_x, (H - (mt + mb) * SS) / span_y)
+        cx, cy = (rx0 + rx1) / 2, (ry0 + ry1) / 2
+        yoff = (mt - mb) * SS / 2
+    else:
+        allv = np.concatenate([np.asarray(p.solid.verts, float) for p in parts])
+        sx, sy = allv @ r, allv @ u
+        margin_frac = 0.16 if flat else 0.08
+        span_x, span_y = sx.max() - sx.min(), sy.max() - sy.min()
+        scale = min(W * (1 - 2 * margin_frac) / max(span_x, 1), H * (1 - 2 * margin_frac - 0.06) / max(span_y, 1))
+        cx, cy = (sx.max() + sx.min()) / 2, (sy.max() + sy.min()) / 2
+        yoff = 0.03 * H
 
     def project(v):
         v = np.asarray(v, float)
-        return np.stack([W / 2 + (v @ r - cx) * scale, H / 2 + 0.03 * H - (v @ u - cy) * scale, v @ f], axis=-1)
+        return np.stack([W / 2 + (v @ r - cx) * scale, H / 2 + yoff - (v @ u - cy) * scale, v @ f], axis=-1)
 
     light = -np.array(look, float) / np.linalg.norm(look) * 0.55 + np.array([-0.35, -0.25, 0.75])
     light /= np.linalg.norm(light)
@@ -136,6 +151,9 @@ def render(design: Design, view: str = "3d", size=(1200, 900), title: str | None
 
     out = Image.fromarray(img.astype(np.uint8)).resize(size, Image.LANCZOS)
     d = ImageDraw.Draw(out)
+    if room:
+        _room_overlay(out, design, room, labels, size, lambda v: project(v)[..., :2] / SS, title)
+        return _png(out)
     b = design.bounds(include_reference=False)
     if not any(b["size"]):
         b = design.bounds(include_reference=True)
@@ -147,6 +165,88 @@ def render(design: Design, view: str = "3d", size=(1200, 900), title: str | None
     if flat and sz:
         _dims(d, design, view, lambda v: project(v)[..., :2] / SS)
     return _png(out)
+
+
+def _text_wrapped(d, xy, text, font, anchor_x, width):
+    """Draw `text` in at most two lines of `width` px; anchor_x: l, m or r. Returns the lines' height."""
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if cur and d.textlength(t, font=font) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = t
+    lines.append(cur)
+    x, y = xy
+    for ln in lines:
+        tw = d.textlength(ln, font=font)
+        d.text((x - (tw if anchor_x == "r" else tw / 2 if anchor_x == "m" else 0), y), ln, fill=INK, font=font)
+        y += 24
+    return 24 * len(lines)
+
+
+def _vtext(img, xy, text, font):
+    """Text turned to read upwards, centred on xy."""
+    d0 = ImageDraw.Draw(img)
+    w = int(d0.textlength(text, font=font)) + 6
+    tmp = Image.new("RGBA", (w, 26), (0, 0, 0, 0))
+    ImageDraw.Draw(tmp).text((3, 2), text, fill=INK, font=font)
+    tmp = tmp.rotate(90, expand=True)
+    img.paste(tmp, (int(xy[0] - tmp.width / 2), int(xy[1] - tmp.height / 2)), tmp)
+
+
+def _room_overlay(out, design, room, labels, size, proj, title):
+    """Clip to the room and its walls, then: title, clear size in cm, the names of the walls and
+    which way is up."""
+    d = ImageDraw.Draw(out)
+    x0, y0, x1, y1 = room["rect"]
+    m = rooms.MARGIN
+    (eL, eB), (eR, eT) = proj(np.array([x0 - m, y0 - m, 0.0])), proj(np.array([x1 + m, y1 + m, 0.0]))
+    for box in ((0, 0, size[0], eT), (0, eB, size[0], size[1]), (0, 0, eL, size[1]), (eR, 0, size[0], size[1])):
+        d.rectangle(box, fill=BG)
+    (left, bottom), (right, top) = proj(np.array([x0, y0, 0.0])), proj(np.array([x1, y1, 0.0]))
+    f_big, f_mid, font = _font(24), _font(20), _font(17)
+    name = room.get("label") or room.get("name") or room["id"]
+    d.text((20, 14), f"{title or design.title}: {name}", fill=INK, font=f_big)
+    d.text((20, size[1] - 34), f"{(x1 - x0) / 10:g} x {(y1 - y0) / 10:g} cm clear. All sizes in cm.", fill=INK, font=f_mid)
+    yb = eB + (72 if labels else 26)
+    d.line([(left, yb), (right, yb)], fill=INK, width=1)
+    for x in (left, right):
+        d.line([(x, yb - 7), (x, yb + 7)], fill=INK, width=1)
+    t = f"{(x1 - x0) / 10:g} cm"
+    d.text(((left + right) / 2 - d.textlength(t, font=font) / 2, yb + 8), t, fill=INK, font=font)
+    xl = eL - (205 if labels else 26)
+    d.line([(xl, top), (xl, bottom)], fill=INK, width=1)
+    for y in (top, bottom):
+        d.line([(xl - 7, y), (xl + 7, y)], fill=INK, width=1)
+    _vtext(out, (xl - 18, (top + bottom) / 2), f"{(y1 - y0) / 10:g} cm", font)
+    if not labels:
+        return
+    w = room.get("walls") or {}
+    mid_x, mid_y = (left + right) / 2, (top + bottom) / 2
+    if w.get("top"):
+        _text_wrapped(d, (mid_x, eT - 54), w["top"], f_mid, "m", 360)
+    if w.get("bottom"):
+        _text_wrapped(d, (mid_x, eB + 8), w["bottom"], f_mid, "m", 360)
+    if w.get("left"):
+        _text_wrapped(d, (eL - 12, mid_y - 24), w["left"], f_mid, "r", 170)
+    if w.get("right"):
+        _text_wrapped(d, (eR + 12, mid_y - 24), w["right"], f_mid, "l", 190)
+    for mk in room.get("marks") or []:
+        a, b = mk["from"], mk["to"]
+        if mk["side"] in ("top", "bottom"):
+            yy = y1 if mk["side"] == "top" else y0
+            pa, pb = proj(np.array([a, yy, 0.0])), proj(np.array([b, yy, 0.0]))
+            ty = pa[1] + (-30 if mk["side"] == "top" else 10)
+            tx = (pa[0] + pb[0]) / 2
+        else:
+            xx = x0 if mk["side"] == "left" else x1
+            pa, pb = proj(np.array([xx, a, 0.0])), proj(np.array([xx, b, 0.0]))
+            tx, ty = pa[0] + (-50 if mk["side"] == "left" else 50), (pa[1] + pb[1]) / 2 - 9
+        d.line([(pa[0], pa[1]), (pb[0], pb[1])], fill=(27, 161, 226), width=5)
+        d.text((tx - d.textlength(mk["label"], font=font) / 2, ty), mk["label"], fill=(20, 110, 160), font=font)
+    d.text((20, 46), rooms.orientation(room), fill=INK, font=_font(18))
 
 
 def _tri(t, z, col, ids, c, fid):

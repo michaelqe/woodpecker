@@ -135,3 +135,34 @@ dialog label input, #catQ { display: block; width: 100%; margin-top: 4px; }
 @media (max-width: 900px) { .navhint { display: none; } }
 .grp h3.click { cursor: pointer; }
 .grp h3.click:hover { color: var(--accent, #1ba1e2); }
+
+/* room view note, tape measure, phones */
+.roomnote { background: var(--panel); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: 13px; }
+.roomnote .btn { margin-left: 6px; padding: 1px 8px; font-size: 12px; }
+.more { display: contents; }
+.morebtn { display: none; }
+@media (max-width: 800px) {
+  .bar { padding: 6px 8px; gap: 6px; }
+  .brand { display: none; }
+  .bar > select { flex: 1 1 120px; min-width: 0; }
+  .morebtn { display: inline-block; }
+  .more { display: none; }
+  .bar.open .more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+  .views { flex: 1 1 100%; }
+  .tools { flex: 1 1 0; min-width: 0; }
+  .views button, .tools button { flex: 1; padding: 4px 2px; }
+  #undo { flex: none; }
+  .status { display: none; }
+  main { grid-template-rows: 60vh auto; }
+  .roomnote { font-size: 12px; padding: 4px 8px; }
+  .navpad { right: 6px; bottom: 8px; grid-template-columns: repeat(3, 38px) 42px; }
+  .navpad button { height: 38px; }
+  .layers { left: 6px; top: 6px; }
+  .overlay { display: none; }
+  .tab { padding: 10px 12px 24px; }
+}
+@media (pointer: coarse) {
+  button, select { min-height: 40px; }
+  .tabs button { min-height: 44px; }
+  .chip, .plist .row { padding-top: 8px; padding-bottom: 8px; }
+}

@@ -165,10 +165,26 @@ class Handler(BaseHTTPRequestHandler):
 
     @route("GET", rf"/api/designs/{NAME}/render/([a-z0-9-]+)")
     def render_png(self, name, view):
-        from . import render
+        from . import render, rooms
         if view not in render.VIEWS:
             raise DesignError(f"view must be one of {', '.join(render.VIEWS)}")
-        self._send(HTTPStatus.OK, render.render(store.load(name), view), "image/png")
+        d, q = store.load(name), self._query()
+        room = None
+        if q.get("room"):
+            try:
+                room = rooms.find(d.raw, q["room"])
+            except ValueError as e:
+                raise DesignError(str(e))
+        png = render.render(d, view, room=room, labels=q.get("labels", "1") != "0")
+        self._send(HTTPStatus.OK, png, "image/png")
+
+    @route("GET", rf"/api/designs/{NAME}/measure")
+    def measure_parts(self, name):
+        from . import measure
+        q = self._query()
+        if not q.get("a") or not q.get("b"):
+            raise DesignError("measure needs a= and b= (part ids)")
+        self._json(measure.gap(store.load(name), q["a"], q["b"]))
 
     @route("POST", rf"/api/designs/{NAME}/undo")
     def undo(self, name):

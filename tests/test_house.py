@@ -349,6 +349,46 @@ def test_every_heating_part_lies_inside_its_room():
     assert sorted(l[3] for l in ht.LOOPS if l[2] == "Heating" and l[1] == 1) == [1, 2]
 
 
+def test_ventilation_layer_has_unit_ducts_and_numbered_terminals():
+    d = json.loads((REPO / "designs" / "house.json").read_text())
+    vt = [p for p in d["parts"] if p["id"].startswith("vt-")]
+    ids = {p["id"] for p in vt}
+    assert "vt-sv1" in ids
+    assert "vt-d-riser-v" in ids
+    for n in list(range(101, 107)) + list(range(201, 210)):
+        assert f"vt-{n}" in ids, n
+    groups = {p["group"] for p in vt}
+    assert groups == {"Ventilation", "Ventilation, supply", "Ventilation, extract"}
+    assert {p["group"] for p in vt if p["id"].startswith("vt-1") or p["id"].startswith("vt-2")} == {
+        "Ventilation, supply", "Ventilation, extract"}
+    for p in vt:
+        assert "Drawn (2007 passport plan)" in p["role"], p["id"]
+    # measured airflows appear on the terminals
+    assert any("23 l/s" in p["role"] for p in vt if p["id"] == "vt-101")
+    assert any("22 l/s" in p["role"] for p in vt if p["id"] == "vt-208")
+
+
+def test_every_ventilation_terminal_sits_inside_its_room():
+    vt = house.ventilation
+    rooms = {r[0]: r for r in house.ROOMS}
+
+    def contains(r, x, y):
+        return any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in r[5])
+
+    for t in vt.TERMINALS:
+        tid, f, rid, side, typ, q, cx, cy, w, d, _ = t
+        assert rooms[rid][1] == f, tid
+        assert contains(rooms[rid], cx, cy), (tid, cx, cy)
+        x0, y0, x1, y1 = vt._terminal_rect(t)
+        assert contains(rooms[rid], (x0 + x1) / 2, (y0 + y1) / 2), tid
+        assert side in ("supply", "extract") and q > 0 and typ
+    # unit in the plant room
+    _, f, rid, rect, *_ = vt.UNIT
+    assert rooms[rid][1] == f and rid == "tehnoruum"
+    cx, cy = (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2
+    assert contains(rooms[rid], cx, cy)
+
+
 def test_cad_positions_are_marked_in_the_parts():
     """HOUSE-11: fixtures placed from the as-built CAD say so in their notes; the rest say they were traced."""
     from house_electrical_cad import CAD_POSITIONS

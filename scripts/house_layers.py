@@ -12,9 +12,12 @@ GAS = "Gas"
 WATER = "Water"
 SEWER = "Sewer"
 VENTILATION = "Ventilation"
+VENTILATION_SUPPLY = "Ventilation, supply"    # terminals and supply ducts (HOUSE-14)
+VENTILATION_EXTRACT = "Ventilation, extract"  # terminals and extract ducts (HOUSE-14)
 OUTDOOR_SERVICES = "Outdoor services"
 
-SUBGROUPS = (HEATING_ALT,)  # extra layers of a system; names start with the system name
+# Extra layers of a system; names start with the system name so the Layers panel groups them.
+SUBGROUPS = (HEATING_ALT, VENTILATION_SUPPLY, VENTILATION_EXTRACT)
 SYSTEM_GROUPS = (ELECTRICAL, HEATING, GAS, WATER, SEWER, VENTILATION, OUTDOOR_SERVICES)
 
 SYSTEM_COLORS = {

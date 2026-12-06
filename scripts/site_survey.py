@@ -140,7 +140,7 @@ def _marker(pid, name, group, material, c, d, h, z, role):
             "size": [d, d, h], "at": [round(c[0] - d / 2, 1), round(c[1] - d / 2, 1), z], "role": role}
 
 
-def _service(kind, label, group, material, lines, covers, source, guess):
+def _service(kind, label, group, material, lines, covers, source, guess, measured=None):
     out = []
     d = PIPE_D[kind]
     for li, line in enumerate(lines):
@@ -152,9 +152,14 @@ def _service(kind, label, group, material, lines, covers, source, guess):
             zb = -(1000 * cv[1] + d / 2)
             a = (*to_site(pts[i]), za)
             b = (*to_site(pts[i + 1]), zb)
-            role = (f"{label} from the 2019 as-built survey 19-G617 (segment {i + 1} of {len(pts) - 1}), "
-                    f"{d} mm {'(GUESS: diameter) ' if guess else ''}centre line placed through the fitted "
-                    f"survey transform. {source}")
+            if measured:
+                role = (f"{label}, {measured} (segment {i + 1} of {len(pts) - 1}), "
+                        f"{d} mm {'(GUESS: diameter) ' if guess else ''}centre line placed through the fitted "
+                        f"survey transform. {source}")
+            else:
+                role = (f"{label} from the 2019 as-built survey 19-G617 (segment {i + 1} of {len(pts) - 1}), "
+                        f"{d} mm {'(GUESS: diameter) ' if guess else ''}centre line placed through the fitted "
+                        f"survey transform. {source}")
             out.append(_segment(f"{kind}-{li + 1}-{i + 1}", f"{label} {li + 1}.{i + 1}", group, material, a, b, d, role))
     return out
 
@@ -175,8 +180,10 @@ def site_parts():
             pts.append(pts[0])
         for i in range(len(pts) - 1):
             P.append(_flat_bar(f"{pid}-{i + 1}", f"{label} {i + 1}", outdoor, mat_o, pts[i], pts[i + 1], w, 30, 0, role))
-    gas_src = "Cover 0.35-0.85 m from the gas as-built long profile."
-    P += _service("gas", "Gas pipe PE 32", layers.GAS, "sys-gas", S.GAS, GAS_COVER_M, gas_src, False)
+    gas_src = ("Route matches the 2019 survey GTRASS and the 2007 as-built 231-07-GD points 1-6; "
+               "cover 0.35-0.85 m from the 2007 long profile (PROFIIL). PE 32 x 3.0.")
+    P += _service("gas", "Gas pipe PE 32", layers.GAS, "sys-gas", S.GAS, GAS_COVER_M, gas_src, False,
+                  measured="measured 2007")
     P += _service("water", "Water pipe", layers.WATER, "sys-water", S.WATER, WATER_COVER_M,
                   "GUESS: depth (1.5 m cover) and diameter, neither is on the survey.", True)
     P += _service("sewer", "Sewer pipe", layers.SEWER, "sys-sewer", S.SEWER, SEWER_COVER_M,

@@ -51,6 +51,9 @@ def test_house_has_each_service_on_its_layer():
     buried = [p for p in d.parts if p.underground]
     assert buried and all(p.group in ("Gas", "Water", "Sewer", "Outdoor services") for p in buried)
     assert not [i for i in model.check(d) if "below the floor" in i["message"]]
+    # outdoor gas PE 32 is attributed measured 2007 (HOUSE-13)
+    gas_pipe = [p for p in groups["Gas"] if p.id.startswith("gas-1-") or p.id.startswith("gas-2-")]
+    assert gas_pipe and all("measured 2007" in p.role for p in gas_pipe)
 
 
 def test_surveyed_outline_sits_on_the_traced_walls():

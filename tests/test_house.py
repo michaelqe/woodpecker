@@ -389,6 +389,32 @@ def test_every_ventilation_terminal_sits_inside_its_room():
     assert contains(rooms[rid], cx, cy)
 
 
+def test_gas_layer_has_indoor_route_and_outdoor_pipe():
+    """HOUSE-13: Gas layer from ground valve to boiler and hob."""
+    d = json.loads((REPO / "designs" / "house.json").read_text())
+    gas = [p for p in d["parts"] if p.get("group") == "Gas"]
+    ids = {p["id"] for p in gas}
+    assert any(i.startswith("gas-1-") for i in ids), "outdoor PE 32"
+    assert "gas-rma" in ids
+    for need in ("gas-ball-entry", "gas-solenoid", "gas-regulator", "gas-filter", "gas-meter",
+                 "gas-cu22-boiler", "gas-cu15-hob", "gas-ball-hob", "gas-grill-point"):
+        assert need in ids, need
+    indoor = [p for p in gas if p["id"].startswith("gas-") and not (
+        p["id"].startswith("gas-1-") or p["id"].startswith("gas-2-") or p["id"].startswith("gas_fitting"))]
+    for p in indoor:
+        assert "Drawn (2007 design)" in p["role"], p["id"]
+    outdoor = [p for p in gas if p["id"].startswith("gas-1-") or p["id"].startswith("gas-2-")]
+    assert outdoor and all("measured 2007" in p["role"] for p in outdoor)
+    meter = next(p for p in gas if p["id"] == "gas-meter")
+    assert "Intergaz BK-G4MT" in meter["name"] and "Intergaz" in meter["role"]
+    filtr = next(p for p in gas if p["id"] == "gas-filter")
+    assert "Dungs GF 507/1" in filtr["name"]
+    # thin cylinders at drawn diameters
+    assert next(p for p in gas if p["id"] == "gas-cu15-hob")["size"][1] == 15.0
+    assert next(p for p in gas if p["id"] == "gas-cu22-boiler")["size"][1] == 22.0
+    assert next(p for p in gas if p["id"] == "gas-rma")["size"][1] == 33.7
+
+
 def test_cad_positions_are_marked_in_the_parts():
     """HOUSE-11: fixtures placed from the as-built CAD say so in their notes; the rest say they were traced."""
     from house_electrical_cad import CAD_POSITIONS

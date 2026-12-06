@@ -160,6 +160,7 @@ class Part:
     axis: str = ""                     # cylinder / prism axis (local)
     color: str | None = None           # own display colour (catalog panels, e.g. tyres)
     exact_volume: float | None = None  # true volume for curved shapes (facets run a little small)
+    underground: bool = False          # buried on purpose (pipes, cables): no 'below the floor' warning
     meta: dict = field(default_factory=dict)  # zones: type, target, source...; items: price, typical size
 
     def __post_init__(self):
@@ -531,6 +532,7 @@ def _resolve_spec(sid, sp, params, materials, components, base: Path | None = No
             material=mat, kind=kind, shape=shape, size=tuple(round(s, 3) for s in size),
             solid=local.transformed(tf), leg=leg, ends=ends, mass_kg=mass,
             aligned=aligned, axis_map=axis_map, mirrored=mirrored, axis=extra["axis"],
+            underground=bool(sp.get("underground")),
             exact_volume=None if extra["exact_volume"] is None else extra["exact_volume"] * abs(_det3(tf)),
             **common,
         )
@@ -705,7 +707,7 @@ def check(design: Design) -> list[dict]:
                     f"{p.name}: section {dims[0]:g}x{dims[1]:g} does not match "
                     f"{p.material} {sec[0]:g}x{sec[1]:g}"))
     for p in design.parts:
-        if p.at[2] < -0.5 and p.kind != "zone":
+        if p.at[2] < -0.5 and p.kind != "zone" and not p.underground:
             issues.append(_issue("warning", p.id, f"{p.name}: goes below the floor (z={p.at[2]:g})"))
 
     from .rooms import validate as _rooms_ok

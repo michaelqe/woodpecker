@@ -115,6 +115,9 @@ catalog/household/ are typical, not measured ("assumed"); tell the human so and 
 size. Items are in Bought items only with a price_eur. wp_list_items gives front-to-back order
 ("the kettle is behind the bread machine"); the room picture labels each item with its depth.
 
+Buried parts (pipes, cables): `"underground": true` on a part spec means z below 0 is intended, so
+wp_check does not warn "goes below the floor". The house's outdoor services use it (generated).
+
 Options: to try layouts side by side (kitchen A/B/C/D) do not stack copies by hand. wp_make_option(name,
 label, note) copies the design (or any option of it) into a real design linked to its base
 (`option_of`, `option_label`, `option_note`; titled "<design> · <label>"); change an option with the

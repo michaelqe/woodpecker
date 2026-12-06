@@ -74,6 +74,11 @@ KINDS = {
     "light-sauna": ("Sauna light, wall (IP55)", "light", 200, 200, 100, "wall"),
 }
 
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import house_layers as layers  # noqa: E402
+
 MATERIALS = {
     "socket": {"name": "Socket (reference)", "kind": "reference", "color": "#f3efe6"},
     "switch": {"name": "Switch or sensor (reference)", "kind": "reference", "color": "#9fb0bb"},
@@ -359,7 +364,7 @@ def fixture_parts(walls, blocks, rooms, level, box):
         height = "" if h is None else f" Centre {h} mm above the floor." if h else " At floor level."
         role = f"{desc}: {label} ({where.lower()}). {circ}{height} From drawing {sheet} (2006)."
         notes = "Position read off the 2006 wiring drawing, about 250 mm. " + note
-        group = "Electrical, outside" if room == "OUT" else f"Electrical, {level[f]['name'].lower()}"
+        group = layers.ELECTRICAL
         short = desc.split(",")[0].split(" (")[0].lower()
         named = any(w in label.lower() for w in ("light", "switch", "outlet", "thermostat", "supply", "board", "sensor"))
         parts.append(box(fid, label if named else f"{label} {short}", group,

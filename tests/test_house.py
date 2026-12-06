@@ -297,3 +297,18 @@ def test_kitchen_south_wall_runs_2540_from_the_east_wall():
     wall = next(w for w in house.WALLS if w[0] == "g-i1")
     fridge = next(p for p in d.parts if p.id == "kitchen/fridge")
     assert fridge.at[0] - wall[3][0] == 525
+
+
+def test_system_layers_use_the_agreed_group_names():
+    layers = house.layers
+    assert layers.SYSTEM_GROUPS == ("Electrical", "Heating", "Gas", "Water", "Sewer", "Ventilation", "Outdoor services")
+    d = json.loads((REPO / "designs" / "house.json").read_text())
+    groups = {p.get("group") for p in d["parts"]}
+    assert "Electrical" in groups
+    # no stray per-floor spellings: anything called Electrical/Heating/... is exactly a system name
+    for g in groups:
+        for s in layers.SYSTEM_GROUPS:
+            if g and g.lower().startswith(s.lower()):
+                assert g == s, g
+    assert all(p["group"] == "Electrical" for p in d["parts"] if p["id"].startswith("el-"))
+    assert set(layers.SYSTEM_COLORS) == set(layers.SYSTEM_GROUPS)

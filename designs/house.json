@@ -95,6 +95,41 @@
       "name": "Distribution board (reference)",
       "kind": "reference",
       "color": "#6d7378"
+    },
+    "sys-electrical": {
+      "name": "Electrical (reference)",
+      "kind": "reference",
+      "color": "#f2c94c"
+    },
+    "sys-heating": {
+      "name": "Heating (reference)",
+      "kind": "reference",
+      "color": "#d9473b"
+    },
+    "sys-gas": {
+      "name": "Gas (reference)",
+      "kind": "reference",
+      "color": "#e8872b"
+    },
+    "sys-water": {
+      "name": "Water (reference)",
+      "kind": "reference",
+      "color": "#2f7fd1"
+    },
+    "sys-sewer": {
+      "name": "Sewer (reference)",
+      "kind": "reference",
+      "color": "#7a5a3a"
+    },
+    "sys-ventilation": {
+      "name": "Ventilation (reference)",
+      "kind": "reference",
+      "color": "#4fb39a"
+    },
+    "sys-outdoor-services": {
+      "name": "Outdoor services (reference)",
+      "kind": "reference",
+      "color": "#9b6fc9"
     }
   },
   "rooms": [
@@ -113,9 +148,7 @@
       ],
       "floor": "Ground floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "kitchen",
       "walls": {
@@ -148,9 +181,7 @@
       ],
       "floor": "Ground floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "living room"
     },
@@ -169,9 +200,7 @@
       ],
       "floor": "Ground floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "hall"
     },
@@ -190,9 +219,7 @@
       ],
       "floor": "Ground floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "under the stair"
     },
@@ -211,9 +238,7 @@
       ],
       "floor": "Ground floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "wc"
     },
@@ -232,9 +257,7 @@
       ],
       "floor": "Ground floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "office"
     },
@@ -253,9 +276,7 @@
       ],
       "floor": "Ground floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "sink and storage"
     },
@@ -274,9 +295,7 @@
       ],
       "floor": "Ground floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "plant room"
     },
@@ -295,9 +314,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "bedroom 1"
     },
@@ -316,9 +333,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "walk-in wardrobe"
     },
@@ -337,9 +352,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "bedroom 2"
     },
@@ -358,9 +371,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "bedroom 3"
     },
@@ -379,9 +390,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "landing"
     },
@@ -400,9 +409,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "wc"
     },
@@ -421,9 +428,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "bathroom, basins"
     },
@@ -442,9 +447,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "bathroom, bath and laundry"
     },
@@ -463,9 +466,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "sauna"
     },
@@ -484,9 +485,7 @@
       ],
       "floor": "Upper floor",
       "hide_groups": [
-        "Electrical, ground floor",
-        "Electrical, upper floor",
-        "Electrical, outside"
+        "Electrical"
       ],
       "label": "bedroom 4"
     }
@@ -3830,7 +3829,7 @@
     {
       "id": "el-g01",
       "name": "5P socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -3848,7 +3847,7 @@
     {
       "id": "el-g02",
       "name": "6P socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -3866,7 +3865,7 @@
     {
       "id": "el-g03",
       "name": "Under-cabinet lighting supply",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         30,
@@ -3884,7 +3883,7 @@
     {
       "id": "el-g04",
       "name": "7P socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -3902,7 +3901,7 @@
     {
       "id": "el-g05",
       "name": "9P4 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -3920,7 +3919,7 @@
     {
       "id": "el-g06",
       "name": "9P5 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -3938,7 +3937,7 @@
     {
       "id": "el-g07",
       "name": "9P6 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -3956,7 +3955,7 @@
     {
       "id": "el-g08",
       "name": "8P socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -3974,7 +3973,7 @@
     {
       "id": "el-g09",
       "name": "9P3 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -3992,7 +3991,7 @@
     {
       "id": "el-g10",
       "name": "9P2 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4010,7 +4009,7 @@
     {
       "id": "el-g11",
       "name": "9P1 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4028,7 +4027,7 @@
     {
       "id": "el-g12",
       "name": "Gas hob supply from the floor",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         100.0,
@@ -4046,7 +4045,7 @@
     {
       "id": "el-g13",
       "name": "Cooker hood supply from the ceiling",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         100.0,
@@ -4064,7 +4063,7 @@
     {
       "id": "el-g14",
       "name": "11P9 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4082,7 +4081,7 @@
     {
       "id": "el-g15",
       "name": "11P10 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4100,7 +4099,7 @@
     {
       "id": "el-g16",
       "name": "Thermostat 3",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "thermostat",
       "size": [
         85.0,
@@ -4118,7 +4117,7 @@
     {
       "id": "el-g17",
       "name": "Thermostat 4",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "thermostat",
       "size": [
         25,
@@ -4136,7 +4135,7 @@
     {
       "id": "el-g18",
       "name": "Thermostat 1",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "thermostat",
       "size": [
         85.0,
@@ -4154,7 +4153,7 @@
     {
       "id": "el-g19",
       "name": "Thermostat 2",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "thermostat",
       "size": [
         85.0,
@@ -4172,7 +4171,7 @@
     {
       "id": "el-g20",
       "name": "TV outlet",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         80.0,
@@ -4190,7 +4189,7 @@
     {
       "id": "el-g21",
       "name": "11P8 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4208,7 +4207,7 @@
     {
       "id": "el-g22",
       "name": "11P7 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4226,7 +4225,7 @@
     {
       "id": "el-g23",
       "name": "11P6 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4244,7 +4243,7 @@
     {
       "id": "el-g24",
       "name": "11P (veranda) socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         40,
@@ -4262,7 +4261,7 @@
     {
       "id": "el-g25",
       "name": "TV outlet",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         80.0,
@@ -4280,7 +4279,7 @@
     {
       "id": "el-g26",
       "name": "Phone outlet",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         80.0,
@@ -4298,7 +4297,7 @@
     {
       "id": "el-g27",
       "name": "11P5 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4316,7 +4315,7 @@
     {
       "id": "el-g28",
       "name": "11P4 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4334,7 +4333,7 @@
     {
       "id": "el-g29",
       "name": "11P3 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4352,7 +4351,7 @@
     {
       "id": "el-g30",
       "name": "11P2 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4370,7 +4369,7 @@
     {
       "id": "el-g31",
       "name": "11P1 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4388,7 +4387,7 @@
     {
       "id": "el-g32",
       "name": "27P1 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         85.0,
@@ -4406,7 +4405,7 @@
     {
       "id": "el-g33",
       "name": "Gas boiler supply",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         100.0,
@@ -4424,7 +4423,7 @@
     {
       "id": "el-g34",
       "name": "Underfloor heating manifold supply",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         30,
@@ -4442,7 +4441,7 @@
     {
       "id": "el-g35",
       "name": "External gates supply",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         100.0,
@@ -4460,7 +4459,7 @@
     {
       "id": "el-g36",
       "name": "Outdoor socket socket",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         85.0,
@@ -4478,7 +4477,7 @@
     {
       "id": "el-g37",
       "name": "26P (washing machine) socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         85.0,
@@ -4496,7 +4495,7 @@
     {
       "id": "el-g38",
       "name": "12P1 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4514,7 +4513,7 @@
     {
       "id": "el-g39",
       "name": "13P1 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4532,7 +4531,7 @@
     {
       "id": "el-g40",
       "name": "13P2 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4550,7 +4549,7 @@
     {
       "id": "el-g41",
       "name": "13P3 socket",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4568,7 +4567,7 @@
     {
       "id": "el-g42",
       "name": "Phone + data outlet",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         25,
@@ -4586,7 +4585,7 @@
     {
       "id": "el-g43",
       "name": "PJK main distribution board",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "panel",
       "size": [
         500.0,
@@ -4604,7 +4603,7 @@
     {
       "id": "el-u01",
       "name": "12P8 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4622,7 +4621,7 @@
     {
       "id": "el-u02",
       "name": "12P7 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4640,7 +4639,7 @@
     {
       "id": "el-u03",
       "name": "12P9 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4658,7 +4657,7 @@
     {
       "id": "el-u04",
       "name": "12P10 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4676,7 +4675,7 @@
     {
       "id": "el-u05",
       "name": "12P6 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4694,7 +4693,7 @@
     {
       "id": "el-u06",
       "name": "12P5 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4712,7 +4711,7 @@
     {
       "id": "el-u07",
       "name": "12P4 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4730,7 +4729,7 @@
     {
       "id": "el-u08",
       "name": "12P3 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4748,7 +4747,7 @@
     {
       "id": "el-u09",
       "name": "12P2 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         80.0,
@@ -4766,7 +4765,7 @@
     {
       "id": "el-u10",
       "name": "27P2 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         85.0,
@@ -4784,7 +4783,7 @@
     {
       "id": "el-u11",
       "name": "27P3 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         85.0,
@@ -4802,7 +4801,7 @@
     {
       "id": "el-u12",
       "name": "Whirlpool bath supply",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         30,
@@ -4820,7 +4819,7 @@
     {
       "id": "el-u13",
       "name": "Sauna heater supply (elektrikeris)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         30,
@@ -4838,7 +4837,7 @@
     {
       "id": "el-u14",
       "name": "Thermostat 5",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "thermostat",
       "size": [
         25,
@@ -4856,7 +4855,7 @@
     {
       "id": "el-u15",
       "name": "13P6 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4874,7 +4873,7 @@
     {
       "id": "el-u16",
       "name": "13P5 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4892,7 +4891,7 @@
     {
       "id": "el-u17",
       "name": "13P4 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4910,7 +4909,7 @@
     {
       "id": "el-u18",
       "name": "Phone + data outlet",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         25,
@@ -4928,7 +4927,7 @@
     {
       "id": "el-u19",
       "name": "TV outlet",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         25,
@@ -4946,7 +4945,7 @@
     {
       "id": "el-u20",
       "name": "13P12 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4964,7 +4963,7 @@
     {
       "id": "el-u21",
       "name": "13P11 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -4982,7 +4981,7 @@
     {
       "id": "el-u22",
       "name": "13P10 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -5000,7 +4999,7 @@
     {
       "id": "el-u23",
       "name": "Phone + data outlet",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         25,
@@ -5018,7 +5017,7 @@
     {
       "id": "el-u24",
       "name": "TV outlet",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         80.0,
@@ -5036,7 +5035,7 @@
     {
       "id": "el-u25",
       "name": "13P9 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -5054,7 +5053,7 @@
     {
       "id": "el-u26",
       "name": "13P8 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -5072,7 +5071,7 @@
     {
       "id": "el-u27",
       "name": "13P7 socket",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "socket",
       "size": [
         25,
@@ -5090,7 +5089,7 @@
     {
       "id": "el-u28",
       "name": "Thermostat with floor sensor",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "thermostat",
       "size": [
         25,
@@ -5108,7 +5107,7 @@
     {
       "id": "el-u29",
       "name": "Phone + data outlet",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         25,
@@ -5126,7 +5125,7 @@
     {
       "id": "el-u30",
       "name": "TV outlet",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "data",
       "size": [
         25,
@@ -5144,7 +5143,7 @@
     {
       "id": "el-g44",
       "name": "Kitchen downlight (switch 3)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         100.0,
@@ -5162,7 +5161,7 @@
     {
       "id": "el-g45",
       "name": "Kitchen downlight (switch 3)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         100.0,
@@ -5180,7 +5179,7 @@
     {
       "id": "el-g46",
       "name": "Kitchen downlight (switch 3)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         100.0,
@@ -5198,7 +5197,7 @@
     {
       "id": "el-g47",
       "name": "Kitchen downlight (switch 4)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         100.0,
@@ -5216,7 +5215,7 @@
     {
       "id": "el-g48",
       "name": "Kitchen downlight (switch 4)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         100.0,
@@ -5234,7 +5233,7 @@
     {
       "id": "el-g49",
       "name": "Kitchen table light (switch 5)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5252,7 +5251,7 @@
     {
       "id": "el-g50",
       "name": "Switches 3-4-5 (kitchen lights)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -5270,7 +5269,7 @@
     {
       "id": "el-g51",
       "name": "Switches 1-2 (hall lights)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -5288,7 +5287,7 @@
     {
       "id": "el-g52",
       "name": "Two-way switch (stair light, with the upper floor)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -5306,7 +5305,7 @@
     {
       "id": "el-g53",
       "name": "Hall spotlight (switch 2)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120.0,
@@ -5324,7 +5323,7 @@
     {
       "id": "el-g54",
       "name": "Hall spotlight (switch 2)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120.0,
@@ -5342,7 +5341,7 @@
     {
       "id": "el-g55",
       "name": "Hall spotlight (switch 2)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120.0,
@@ -5360,7 +5359,7 @@
     {
       "id": "el-g56",
       "name": "Hall spotlight (switch 2)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120.0,
@@ -5378,7 +5377,7 @@
     {
       "id": "el-g57",
       "name": "Entrance light (switch 1)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -5396,7 +5395,7 @@
     {
       "id": "el-g58",
       "name": "Entrance light (switch 1)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -5414,7 +5413,7 @@
     {
       "id": "el-g59",
       "name": "Switches 1-2 by the front door",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -5432,7 +5431,7 @@
     {
       "id": "el-g60",
       "name": "Front door wall light",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120,
@@ -5450,7 +5449,7 @@
     {
       "id": "el-g61",
       "name": "House number light",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120,
@@ -5468,7 +5467,7 @@
     {
       "id": "el-g62",
       "name": "Outdoor light supply (provision)",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         30,
@@ -5486,7 +5485,7 @@
     {
       "id": "el-g63",
       "name": "Outdoor light supply (provision)",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         30,
@@ -5504,7 +5503,7 @@
     {
       "id": "el-g64",
       "name": "Outdoor light supply (provision)",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         100.0,
@@ -5522,7 +5521,7 @@
     {
       "id": "el-g65",
       "name": "Twilight switch sensor (HL)",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         50,
@@ -5540,7 +5539,7 @@
     {
       "id": "el-g66",
       "name": "Wall light with its own switch",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         100,
@@ -5558,7 +5557,7 @@
     {
       "id": "el-g67",
       "name": "Switches 1-2 (living room lights)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -5576,7 +5575,7 @@
     {
       "id": "el-g68",
       "name": "Living room ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5594,7 +5593,7 @@
     {
       "id": "el-g69",
       "name": "Living room ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5612,7 +5611,7 @@
     {
       "id": "el-g70",
       "name": "Veranda ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5630,7 +5629,7 @@
     {
       "id": "el-g71",
       "name": "Veranda ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5648,7 +5647,7 @@
     {
       "id": "el-g72",
       "name": "Switch (veranda lights)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -5666,7 +5665,7 @@
     {
       "id": "el-g73",
       "name": "Switches 1-2 (living room lights)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -5684,7 +5683,7 @@
     {
       "id": "el-g74",
       "name": "Two-way switch (office light, with bedroom 4 upstairs)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -5702,7 +5701,7 @@
     {
       "id": "el-g75",
       "name": "Office ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5720,7 +5719,7 @@
     {
       "id": "el-g76",
       "name": "Office ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5738,7 +5737,7 @@
     {
       "id": "el-g77",
       "name": "WC ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -5756,7 +5755,7 @@
     {
       "id": "el-g78",
       "name": "Sink room ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -5774,7 +5773,7 @@
     {
       "id": "el-g79",
       "name": "Sink room ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -5792,7 +5791,7 @@
     {
       "id": "el-g80",
       "name": "Switches 1-2 (WC and sink room)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -5810,7 +5809,7 @@
     {
       "id": "el-g81",
       "name": "Mirror light supply",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "supply",
       "size": [
         100.0,
@@ -5828,7 +5827,7 @@
     {
       "id": "el-g82",
       "name": "Plant room ceiling light",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5846,7 +5845,7 @@
     {
       "id": "el-g83",
       "name": "Switches 1-2 (plant room)",
-      "group": "Electrical, ground floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -5864,7 +5863,7 @@
     {
       "id": "el-u31",
       "name": "Bedroom 1 spotlight",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120.0,
@@ -5882,7 +5881,7 @@
     {
       "id": "el-u32",
       "name": "Bedroom 1 spotlight",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120.0,
@@ -5900,7 +5899,7 @@
     {
       "id": "el-u33",
       "name": "Bedroom 1 spotlight",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120.0,
@@ -5918,7 +5917,7 @@
     {
       "id": "el-u34",
       "name": "Bedroom 1 ceiling light (switch 1)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -5936,7 +5935,7 @@
     {
       "id": "el-u35",
       "name": "Bedside wall light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         200.0,
@@ -5954,7 +5953,7 @@
     {
       "id": "el-u36",
       "name": "Bedside wall light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         200.0,
@@ -5972,7 +5971,7 @@
     {
       "id": "el-u37",
       "name": "Bedside switches 1-2",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -5990,7 +5989,7 @@
     {
       "id": "el-u38",
       "name": "Switches 1-2 (bedroom 1)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -6008,7 +6007,7 @@
     {
       "id": "el-u39",
       "name": "Switch (balcony light)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -6026,7 +6025,7 @@
     {
       "id": "el-u40",
       "name": "Balcony light",
-      "group": "Electrical, outside",
+      "group": "Electrical",
       "material": "light",
       "size": [
         120,
@@ -6044,7 +6043,7 @@
     {
       "id": "el-u41",
       "name": "Stairwell light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6062,7 +6061,7 @@
     {
       "id": "el-u42",
       "name": "Stairwell light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6080,7 +6079,7 @@
     {
       "id": "el-u43",
       "name": "Stairwell light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6098,7 +6097,7 @@
     {
       "id": "el-u44",
       "name": "Two-way switches (stair, with the ground floor)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -6116,7 +6115,7 @@
     {
       "id": "el-u45",
       "name": "Landing ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -6134,7 +6133,7 @@
     {
       "id": "el-u46",
       "name": "Landing ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -6152,7 +6151,7 @@
     {
       "id": "el-u47",
       "name": "Landing ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -6170,7 +6169,7 @@
     {
       "id": "el-u48",
       "name": "WC ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6188,7 +6187,7 @@
     {
       "id": "el-u49",
       "name": "WC wall light with its own switch",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         200.0,
@@ -6206,7 +6205,7 @@
     {
       "id": "el-u50",
       "name": "Switch (WC light)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -6224,7 +6223,7 @@
     {
       "id": "el-u51",
       "name": "Bathroom ceiling light (switch 1)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6242,7 +6241,7 @@
     {
       "id": "el-u52",
       "name": "Bathroom ceiling light (switch 1)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6260,7 +6259,7 @@
     {
       "id": "el-u53",
       "name": "Bathroom ceiling light (switch 1)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6278,7 +6277,7 @@
     {
       "id": "el-u54",
       "name": "Bathroom ceiling light (switch 1)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6296,7 +6295,7 @@
     {
       "id": "el-u55",
       "name": "Cornice light (switch 4)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         60,
@@ -6314,7 +6313,7 @@
     {
       "id": "el-u56",
       "name": "Bathroom ceiling light (switch 2)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6332,7 +6331,7 @@
     {
       "id": "el-u57",
       "name": "Bathroom ceiling light (switch 2)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6350,7 +6349,7 @@
     {
       "id": "el-u58",
       "name": "Bathroom ceiling light (switch 2)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         220.0,
@@ -6368,7 +6367,7 @@
     {
       "id": "el-u59",
       "name": "Cornice light (switch 5)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         60,
@@ -6386,7 +6385,7 @@
     {
       "id": "el-u60",
       "name": "Sauna light (switch 3)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         200.0,
@@ -6404,7 +6403,7 @@
     {
       "id": "el-u61",
       "name": "Sauna light (switch 3)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         200.0,
@@ -6422,7 +6421,7 @@
     {
       "id": "el-u62",
       "name": "Switches 1-5 (bathroom, sauna)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -6440,7 +6439,7 @@
     {
       "id": "el-u63",
       "name": "Switch (bedroom 2)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -6458,7 +6457,7 @@
     {
       "id": "el-u64",
       "name": "Bedroom 2 ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -6476,7 +6475,7 @@
     {
       "id": "el-u65",
       "name": "Bedroom 2 ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -6494,7 +6493,7 @@
     {
       "id": "el-u66",
       "name": "Switch (bedroom 3)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         15,
@@ -6512,7 +6511,7 @@
     {
       "id": "el-u67",
       "name": "Bedroom 3 ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -6530,7 +6529,7 @@
     {
       "id": "el-u68",
       "name": "Bedroom 3 ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -6548,7 +6547,7 @@
     {
       "id": "el-u69",
       "name": "Switch (bedroom 4)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -6566,7 +6565,7 @@
     {
       "id": "el-u70",
       "name": "Two-way switch (office light downstairs)",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "switch",
       "size": [
         80.0,
@@ -6584,7 +6583,7 @@
     {
       "id": "el-u71",
       "name": "Bedroom 4 ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,
@@ -6602,7 +6601,7 @@
     {
       "id": "el-u72",
       "name": "Bedroom 4 ceiling light",
-      "group": "Electrical, upper floor",
+      "group": "Electrical",
       "material": "light",
       "size": [
         300.0,

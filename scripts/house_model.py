@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import house_layers as layers  # noqa: E402  (one group name per building system)
 import house_electrical as electrical  # noqa: E402  (sockets, switches, lights: HOUSE-2)
 
 MEASUREMENTS = json.loads((Path(__file__).resolve().parent / "house_measurements.json").read_text())
@@ -413,7 +414,7 @@ def room_entries():
     """`rooms` of designs/house.json: every room as a rectangle in Woodpecker's frame, with the
     plain-words wall names from house_measurements.json (room_labels)."""
     labels = MEASUREMENTS.get("room_labels", {})
-    hide = ["Electrical, ground floor", "Electrical, upper floor", "Electrical, outside"]
+    hide = [layers.ELECTRICAL]
     out = []
     for rid, f, plan_name, en, _area, rects, kind, _ in ROOMS:
         if kind == "outside":
@@ -452,7 +453,7 @@ def build():
         "anchored": "A house: nothing to tip over.",
         "magpie_project": 38,
         "params": {},
-        "materials": {**MATERIALS, **electrical.MATERIALS},
+        "materials": {**MATERIALS, **electrical.MATERIALS, **layers.SYSTEM_MATERIALS},
         "rooms": room_entries(),
         "parts": parts,
         "joints": [],

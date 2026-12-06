@@ -102,6 +102,7 @@ function loadLayers() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(`wp.layers.${state.name}`) || "null"); } catch { /* private mode */ }
   state.layers = { groups: saved?.groups || {}, mats: saved?.mats || {} };
+  if (!saved) for (const g of state.data.design.hidden_groups || []) state.layers.groups[g] = false;  // design's own defaults
 }
 function layerList() {
   const d = state.data.design, groups = new Map(), mats = new Map();

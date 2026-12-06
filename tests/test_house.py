@@ -309,6 +309,41 @@ def test_system_layers_use_the_agreed_group_names():
     for g in groups:
         for s in layers.SYSTEM_GROUPS:
             if g and g.lower().startswith(s.lower()):
-                assert g == s, g
+                assert g == s or g in layers.SUBGROUPS, g
     assert all(p["group"] == "Electrical" for p in d["parts"] if p["id"].startswith("el-"))
     assert set(layers.SYSTEM_COLORS) == set(layers.SYSTEM_GROUPS)
+
+
+def test_heating_layer_is_drawn_2007_design_with_hidden_alternative():
+    d = json.loads((REPO / "designs" / "house.json").read_text())
+    ht = [p for p in d["parts"] if p["id"].startswith("ht-")]
+    ids = {p["id"] for p in ht}
+    assert {"ht-boiler", "ht-manifold-1", "ht-manifold-2", "ht-manifold-rad"} <= ids
+    assert sum(1 for i in ids if i.startswith("ht-rad-")) == 5
+    assert {p["group"] for p in ht} == {"Heating", "Heating, alternative design"}
+    assert d["hidden_groups"] == ["Heating, alternative design"]
+    for p in ht:
+        assert "Drawn (2007 design)" in p["role"] and "not checked as built" in p["role"], p["id"]
+    assert any("6 actuators" in p.get("notes", "") for p in ht if p["id"] in ("ht-manifold-1", "ht-g-k7"))
+    # issue A upstairs loops are only in the alternative group
+    assert all(p["group"] == "Heating, alternative design" for p in ht if p["id"].startswith("ht-alt-"))
+
+
+def test_every_heating_part_lies_inside_its_room():
+    ht = house.heating
+    rooms = {r[0]: r for r in house.ROOMS}
+
+    def inside(r, rect):
+        return any(x0 <= rect[0] and rect[2] <= x1 and y0 <= rect[1] and rect[3] <= y1 for x0, y0, x1, y1 in r[5])
+
+    for loop in ht.LOOPS:
+        assert loop[1] == rooms[loop[7][0][0]][1], loop[0]
+        for rid, rect in ht.loop_regions(house.ROOMS, loop):
+            assert inside(rooms[rid], rect), (loop[0], rid)
+    for rad in ht.RADIATORS:
+        assert inside(rooms[rad[1]], ht.radiator_rect(house.ROOMS, rad)), rad[0]
+    for pid, f, rid, _n, rect, *_ in ht.EQUIPMENT:
+        assert rooms[rid][1] == f and inside(rooms[rid], rect), pid
+    # ground-floor loops K.1-K.7 and upstairs issue B K.1-K.2 are all there
+    assert sorted(l[3] for l in ht.LOOPS if l[1] == 0) == list(range(1, 8))
+    assert sorted(l[3] for l in ht.LOOPS if l[2] == "Heating" and l[1] == 1) == [1, 2]

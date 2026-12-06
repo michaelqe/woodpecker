@@ -7,12 +7,14 @@ pale walls (#d6d4ce) and from each other. Electrical's fixtures keep their per-k
 """
 ELECTRICAL = "Electrical"
 HEATING = "Heating"
+HEATING_ALT = "Heating, alternative design"  # issue A upstairs; hidden by default
 GAS = "Gas"
 WATER = "Water"
 SEWER = "Sewer"
 VENTILATION = "Ventilation"
 OUTDOOR_SERVICES = "Outdoor services"
 
+SUBGROUPS = (HEATING_ALT,)  # extra layers of a system; names start with the system name
 SYSTEM_GROUPS = (ELECTRICAL, HEATING, GAS, WATER, SEWER, VENTILATION, OUTDOOR_SERVICES)
 
 SYSTEM_COLORS = {

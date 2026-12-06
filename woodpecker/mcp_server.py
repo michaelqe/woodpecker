@@ -102,6 +102,7 @@ coordinates, to answer "how far is the island from the window counter". For a pe
 in a room (the house has rooms: wp_list_rooms), wp_export_images with room= gives the Top view
 cropped to it in cm with its walls named in plain words; say which way is up from its `up` line.
 
+A design may list `"hidden_groups": [...]`: part groups the viewer's Layers panel starts switched off (until the human sets their own).
 Zones and small items (kitchens, rooms): a zone is a part spec with `"zone": "aisle|reach|door_swing|
 keep_clear|person|stool"` instead of a material: drawn see-through, never in the cut list or the
 shopping list, checked by wp_check in plain words. Add them with wp_add_zone (aisle between two

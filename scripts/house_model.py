@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import house_heating as heating  # noqa: E402
 import house_layers as layers  # noqa: E402  (one group name per building system)
 import house_electrical as electrical  # noqa: E402  (sockets, switches, lights: HOUSE-2)
 import site_survey  # noqa: E402  (plot and outdoor services from the 2019 survey: HOUSE-10)
@@ -443,6 +444,7 @@ def build():
         p["at"] = [round(v, 1) for v in p["at"]]
     parts += site_survey.to_house_frame(site_survey.site_parts())
     parts += furniture_parts()
+    parts += heating.heating_parts(ROOMS, LEVEL, box)
     return {
         "title": "Our house (digital twin)",
         "description": (
@@ -456,7 +458,8 @@ def build():
         "anchored": "A house: nothing to tip over.",
         "magpie_project": 38,
         "params": {},
-        "materials": {**MATERIALS, **electrical.MATERIALS, **layers.SYSTEM_MATERIALS},
+        "materials": {**MATERIALS, **electrical.MATERIALS, **heating.MATERIALS, **layers.SYSTEM_MATERIALS},
+        "hidden_groups": [layers.HEATING_ALT],
         "rooms": room_entries(),
         "parts": parts,
         "joints": [],

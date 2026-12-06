@@ -292,6 +292,7 @@ class Design:
             "joints": self.raw.get("joints", []),
             "hardware": self.raw.get("hardware", []),
             "rooms": self.raw.get("rooms", []),
+            "hidden_groups": self.raw.get("hidden_groups", []),
             "bounds": self.bounds(include_reference=False),
             "issues": self.issues,
         }

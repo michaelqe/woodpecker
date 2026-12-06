@@ -96,6 +96,16 @@
       "kind": "reference",
       "color": "#6d7378"
     },
+    "heat-loop": {
+      "name": "Underfloor loop area (drawn)",
+      "kind": "reference",
+      "color": "#f0a090"
+    },
+    "heat-loop-alt": {
+      "name": "Underfloor loop area, alternative design",
+      "kind": "reference",
+      "color": "#c9a0e0"
+    },
     "sys-electrical": {
       "name": "Electrical (reference)",
       "kind": "reference",
@@ -132,6 +142,9 @@
       "color": "#9b6fc9"
     }
   },
+  "hidden_groups": [
+    "Heating, alternative design"
+  ],
   "rooms": [
     {
       "id": "kook",
@@ -9053,6 +9066,564 @@
         "axis": "z",
         "deg": 180
       }
+    },
+    {
+      "id": "ht-boiler",
+      "name": "Gas condensing boiler",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        500,
+        350,
+        800
+      ],
+      "at": [
+        7500,
+        350,
+        1100
+      ],
+      "role": "Gas condensing boiler, heating and hot water. Designs say Viessmann Vitodens 300, 32 kW (gas design), 'about 32 kW' (heating note), '24 kW' (issue B diagram). The boiler photographed on 5 Dec 2026 is a newer Viessmann wall boiler (rating not read), so not the 2007 unit. Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Position GUESS inside the boiler room; size assumed for a wall boiler. Separate hot-water tank beside it is not drawn."
+    },
+    {
+      "id": "ht-manifold-1",
+      "name": "Underfloor manifold no. 1",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        120,
+        600,
+        200
+      ],
+      "at": [
+        5646,
+        1550,
+        200
+      ],
+      "role": "Jaotuskollektor nr. 1, about 0.2 m above the floor, 7 circuits (KV-1), ground-floor loops K.1-K.7. Underfloor system: Wirsbo pePEX 20 x 2.0. Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Open question: the photos of 5 Dec 2026 show 6 actuators on the boiler-room underfloor manifold, the design has 7 loops (K.1-K.7); not explained. Position GUESS inside the boiler room."
+    },
+    {
+      "id": "ht-manifold-rad",
+      "name": "Radiator manifold (4 outlets)",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        120,
+        450,
+        200
+      ],
+      "at": [
+        5646,
+        1000,
+        200
+      ],
+      "role": "Separate 4-outlet radiator manifold (PEALE flow / TAGASI return) next to the underfloor manifold, seen in the photos of 5 Dec 2026; radiator circuit 70/50 C, evalPEX 16 x 2.0 (issue B). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Not in the 2007 drawings as a manifold; from the photos only (drawn from them, not from the design). Position GUESS."
+    },
+    {
+      "id": "ht-manifold-2",
+      "name": "Underfloor manifold no. 2",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        460,
+        120,
+        200
+      ],
+      "at": [
+        5878,
+        2530,
+        3200
+      ],
+      "role": "Manifold no. 2 by the sauna, about 0.2 m above the floor, 6 outlets (KV-2 issue A), riser DN32 from the boiler room. In issue B only K.1 and K.2 (bathroom area) hang on it. Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Position GUESS: the drawing puts it by the sauna; the exact spot and whether it is in a cupboard are not known. Issue B's drawing does not show where the bathroom loops' manifold is."
+    },
+    {
+      "id": "ht-rad-mag1-a",
+      "name": "Radiator PP22-500-1400",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        1400,
+        100,
+        500
+      ],
+      "at": [
+        3434,
+        14046,
+        3150
+      ],
+      "role": "Panel radiator PP22-500-1400 (1470 W), bedroom 1. Issue B, KV-2 (scan p. 8); 70/50 C. Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Size from the type code (500 high, 1400 long); depth assumed from the type; position GUESS on an outer wall of the room (not dimensioned on the drawing). Household confirmed radiators in each bedroom on 5 Dec 2026."
+    },
+    {
+      "id": "ht-rad-mag1-b",
+      "name": "Radiator PP11-500-400",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        400,
+        66,
+        500
+      ],
+      "at": [
+        5234,
+        14080,
+        3150
+      ],
+      "role": "Panel radiator PP11-500-400 (300 W), bedroom 1. Issue B, KV-2 (scan p. 8); 70/50 C. Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Size from the type code (500 high, 400 long); depth assumed from the type; position GUESS on an outer wall of the room (not dimensioned on the drawing). Household confirmed radiators in each bedroom on 5 Dec 2026."
+    },
+    {
+      "id": "ht-rad-mag2",
+      "name": "Radiator PP22-500-1200",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        100,
+        1200,
+        500
+      ],
+      "at": [
+        304,
+        8416,
+        3150
+      ],
+      "role": "Panel radiator PP22-500-1200 (1070 W), bedroom 2. Issue B, KV-2 (scan p. 8); 70/50 C. Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Size from the type code (500 high, 1200 long); depth assumed from the type; position GUESS on an outer wall of the room (not dimensioned on the drawing). Household confirmed radiators in each bedroom on 5 Dec 2026."
+    },
+    {
+      "id": "ht-rad-mag3",
+      "name": "Radiator PP22-500-1200",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        100,
+        1200,
+        500
+      ],
+      "at": [
+        304,
+        5454,
+        3150
+      ],
+      "role": "Panel radiator PP22-500-1200 (1080 W), bedroom 3. Issue B, KV-2 (scan p. 8); 70/50 C. Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Size from the type code (500 high, 1200 long); depth assumed from the type; position GUESS on an outer wall of the room (not dimensioned on the drawing). Household confirmed radiators in each bedroom on 5 Dec 2026."
+    },
+    {
+      "id": "ht-rad-mag4",
+      "name": "Radiator PP22-500-1400",
+      "group": "Heating",
+      "material": "sys-heating",
+      "size": [
+        1400,
+        100,
+        500
+      ],
+      "at": [
+        3634,
+        304,
+        3150
+      ],
+      "role": "Panel radiator PP22-500-1400 (1570 W), bedroom 4. Issue B, KV-2 (scan p. 8); 70/50 C. Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Size from the type code (500 high, 1400 long); depth assumed from the type; position GUESS on an outer wall of the room (not dimensioned on the drawing). Household confirmed radiators in each bedroom on 5 Dec 2026."
+    },
+    {
+      "id": "ht-g-k1",
+      "name": "Underfloor loop K.1",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        2240,
+        1692,
+        10
+      ],
+      "at": [
+        5776,
+        2548,
+        20
+      ],
+      "role": "Underfloor loop K.1, sink and storage (ground floor): pitch 200 mm, 73 W/m2, 34 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs."
+    },
+    {
+      "id": "ht-g-k2-1",
+      "name": "Underfloor loop K.2",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        1194,
+        5532,
+        10
+      ],
+      "at": [
+        4429,
+        4734,
+        20
+      ],
+      "role": "Underfloor loop K.2, hall (ground floor): pitch 150 mm, 86 W/m2, 58 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Served area read from the drawing: hall by the stairs and WC."
+    },
+    {
+      "id": "ht-g-k2-2",
+      "name": "Underfloor loop K.2",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        2093,
+        1174,
+        10
+      ],
+      "at": [
+        5923,
+        6726,
+        20
+      ],
+      "role": "Underfloor loop K.2, hall (ground floor): pitch 150 mm, 86 W/m2, 58 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Served area read from the drawing: hall by the stairs and WC."
+    },
+    {
+      "id": "ht-g-k2-3",
+      "name": "Underfloor loop K.2",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        80,
+        1692,
+        10
+      ],
+      "at": [
+        5923,
+        4734,
+        20
+      ],
+      "role": "Underfloor loop K.2, hall (ground floor): pitch 150 mm, 86 W/m2, 58 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Served area read from the drawing: hall by the stairs and WC."
+    },
+    {
+      "id": "ht-g-k2-4",
+      "name": "Underfloor loop K.2",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        1621,
+        800,
+        10
+      ],
+      "at": [
+        6395,
+        4734,
+        20
+      ],
+      "role": "Underfloor loop K.2, wc (ground floor): pitch 150 mm, 86 W/m2, 58 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Served area read from the drawing: hall by the stairs and WC."
+    },
+    {
+      "id": "ht-g-k3",
+      "name": "Underfloor loop K.3",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        2266.0,
+        3256,
+        10
+      ],
+      "at": [
+        3184,
+        10760,
+        20
+      ],
+      "role": "Underfloor loop K.3, kitchen (ground floor): pitch 200 mm, 91 W/m2, 68 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Kitchen shared with K.4; the split into west/east halves is a GUESS."
+    },
+    {
+      "id": "ht-g-k4",
+      "name": "Underfloor loop K.4",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        2266.0,
+        3256,
+        10
+      ],
+      "at": [
+        5750.0,
+        10760,
+        20
+      ],
+      "role": "Underfloor loop K.4, kitchen (ground floor): pitch 200 mm, 89 W/m2, 64 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Kitchen shared with K.3; the split is a GUESS."
+    },
+    {
+      "id": "ht-g-k5",
+      "name": "Underfloor loop K.5",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        2166,
+        5532,
+        10
+      ],
+      "at": [
+        434,
+        4734,
+        20
+      ],
+      "role": "Underfloor loop K.5, living room (ground floor): pitch 200 mm, 75 W/m2, 66 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Living room shared with K.6; the split is a GUESS."
+    },
+    {
+      "id": "ht-g-k6",
+      "name": "Underfloor loop K.6",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        1229,
+        5532,
+        10
+      ],
+      "at": [
+        2900,
+        4734,
+        20
+      ],
+      "role": "Underfloor loop K.6, living room (ground floor): pitch 200 mm, 75 W/m2, 64 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Living room shared with K.5; the split is a GUESS."
+    },
+    {
+      "id": "ht-g-k7",
+      "name": "Underfloor loop K.7",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        2200,
+        3806,
+        10
+      ],
+      "at": [
+        3184,
+        434,
+        20
+      ],
+      "role": "Underfloor loop K.7, office (ground floor): pitch 150 mm, 81 W/m2, 36 m of pipe (whole loop). Sheet KV-1 (scan p. 12). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Printed 'Elutuba 10.22 m2' on the heating drawing: the office (Kabinet). Open question: the photos of 5 Dec 2026 show 6 actuators on the boiler-room underfloor manifold, the design has 7 loops (K.1-K.7); not explained."
+    },
+    {
+      "id": "ht-u-k1-1",
+      "name": "Underfloor loop K.1",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        2008,
+        1682,
+        10
+      ],
+      "at": [
+        6008,
+        2558,
+        3020
+      ],
+      "role": "Underfloor loop K.1, bathroom, bath and laundry (upper floor): pitch not read, 62 W/m2, 64 m of pipe (whole loop). Sheet KV-2 issue B (scan p. 8). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue B. Bathroom (bath side) and sauna area; which rooms the loop covers is a GUESS."
+    },
+    {
+      "id": "ht-u-k1-2",
+      "name": "Underfloor loop K.1",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        1208,
+        1732,
+        10
+      ],
+      "at": [
+        6808,
+        434,
+        3020
+      ],
+      "role": "Underfloor loop K.1, sauna (upper floor): pitch not read, 62 W/m2, 64 m of pipe (whole loop). Sheet KV-2 issue B (scan p. 8). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue B. Bathroom (bath side) and sauna area; which rooms the loop covers is a GUESS."
+    },
+    {
+      "id": "ht-u-k2-1",
+      "name": "Underfloor loop K.2",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        2008,
+        1732,
+        10
+      ],
+      "at": [
+        6008,
+        4734,
+        3020
+      ],
+      "role": "Underfloor loop K.2, bathroom, basins (upper floor): pitch not read, 64 W/m2, 58 m of pipe (whole loop). Sheet KV-2 issue B (scan p. 8). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue B. Bathroom (basins) and WC; which rooms the loop covers is a GUESS."
+    },
+    {
+      "id": "ht-u-k2-2",
+      "name": "Underfloor loop K.2",
+      "group": "Heating",
+      "material": "heat-loop",
+      "size": [
+        900,
+        1116,
+        10
+      ],
+      "at": [
+        7116,
+        6858,
+        3020
+      ],
+      "role": "Underfloor loop K.2, wc (upper floor): pitch not read, 64 W/m2, 58 m of pipe (whole loop). Sheet KV-2 issue B (scan p. 8). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue B. Bathroom (basins) and WC; which rooms the loop covers is a GUESS."
+    },
+    {
+      "id": "ht-alt-k1",
+      "name": "Underfloor loop K.1 (alternative)",
+      "group": "Heating, alternative design",
+      "material": "heat-loop-alt",
+      "size": [
+        2008,
+        1682,
+        10
+      ],
+      "at": [
+        6008,
+        2558,
+        3020
+      ],
+      "role": "Underfloor loop K.1, bathroom, bath and laundry (upper floor): pitch 200 mm, 75 W/m2, 68 m of pipe (whole loop). Sheet KV-2 issue A (scan p. 13). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue A. Bathroom, sauna side."
+    },
+    {
+      "id": "ht-alt-k2-1",
+      "name": "Underfloor loop K.2 (alternative)",
+      "group": "Heating, alternative design",
+      "material": "heat-loop-alt",
+      "size": [
+        2008,
+        1732,
+        10
+      ],
+      "at": [
+        6008,
+        4734,
+        3020
+      ],
+      "role": "Underfloor loop K.2, bathroom, basins (upper floor): pitch 200 mm, 75 W/m2, 68 m of pipe (whole loop). Sheet KV-2 issue A (scan p. 13). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue A. Bathroom, WC side."
+    },
+    {
+      "id": "ht-alt-k2-2",
+      "name": "Underfloor loop K.2 (alternative)",
+      "group": "Heating, alternative design",
+      "material": "heat-loop-alt",
+      "size": [
+        900,
+        1116,
+        10
+      ],
+      "at": [
+        7116,
+        6858,
+        3020
+      ],
+      "role": "Underfloor loop K.2, wc (upper floor): pitch 200 mm, 75 W/m2, 68 m of pipe (whole loop). Sheet KV-2 issue A (scan p. 13). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue A. Bathroom, WC side."
+    },
+    {
+      "id": "ht-alt-k3",
+      "name": "Underfloor loop K.3 (alternative)",
+      "group": "Heating, alternative design",
+      "material": "heat-loop-alt",
+      "size": [
+        3932,
+        3256,
+        10
+      ],
+      "at": [
+        3184,
+        10760,
+        3020
+      ],
+      "role": "Underfloor loop K.3, bedroom 1 (upper floor): pitch 200 mm, 81 W/m2, 96 m of pipe (whole loop). Sheet KV-2 issue A (scan p. 13). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue A. Bedroom 1 (15.09 m2 'with wardrobe'; wardrobe not drawn as covered)."
+    },
+    {
+      "id": "ht-alt-k4",
+      "name": "Underfloor loop K.4 (alternative)",
+      "group": "Heating, alternative design",
+      "material": "heat-loop-alt",
+      "size": [
+        3872,
+        2570,
+        10
+      ],
+      "at": [
+        434,
+        7696,
+        3020
+      ],
+      "role": "Underfloor loop K.4, bedroom 2 (upper floor): pitch 200 mm, 76 W/m2, 104 m of pipe (whole loop). Sheet KV-2 issue A (scan p. 13). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue A. Bedroom 2 (11.97 m2)."
+    },
+    {
+      "id": "ht-alt-k5",
+      "name": "Underfloor loop K.5 (alternative)",
+      "group": "Heating, alternative design",
+      "material": "heat-loop-alt",
+      "size": [
+        3872,
+        2570,
+        10
+      ],
+      "at": [
+        434,
+        4734,
+        3020
+      ],
+      "role": "Underfloor loop K.5, bedroom 3 (upper floor): pitch 200 mm, 75 W/m2, 98 m of pipe (whole loop). Sheet KV-2 issue A (scan p. 13). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue A. Bedroom 3 (11.98 m2)."
+    },
+    {
+      "id": "ht-alt-k6-1",
+      "name": "Underfloor loop K.6 (alternative)",
+      "group": "Heating, alternative design",
+      "material": "heat-loop-alt",
+      "size": [
+        2432,
+        3806,
+        10
+      ],
+      "at": [
+        3184,
+        434,
+        3020
+      ],
+      "role": "Underfloor loop K.6, bedroom 4 (upper floor): pitch 150 mm, 78 W/m2, 52 m of pipe (whole loop). Sheet KV-2 issue A (scan p. 13). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue A. Bedroom 4 (12.76 m2)."
+    },
+    {
+      "id": "ht-alt-k6-2",
+      "name": "Underfloor loop K.6 (alternative)",
+      "group": "Heating, alternative design",
+      "material": "heat-loop-alt",
+      "size": [
+        408,
+        1732,
+        10
+      ],
+      "at": [
+        6008,
+        434,
+        3020
+      ],
+      "role": "Underfloor loop K.6, bedroom 4 (upper floor): pitch 150 mm, 78 W/m2, 52 m of pipe (whole loop). Sheet KV-2 issue A (scan p. 13). Drawn (2007 design), not checked as built.",
+      "notes": "Drawn (2007 design), not checked as built. Drawn as an area (the room's floor inset 150 mm), not as pipe runs. Issue A. Bedroom 4 (12.76 m2)."
     }
   ],
   "joints": [],

@@ -3851,11 +3851,11 @@
       ],
       "at": [
         8141,
-        13830.0,
+        13936.0,
         980.0
       ],
-      "role": "Socket, earthed, flush: 5P (kitchen). Circuit: schedule row 5, Kitchen microwave socket (crossed out on the schedule; check). Centre 1000 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "role": "Socket, earthed, flush: 5P (kitchen). Circuit: schedule row 5, Kitchen oven (praehi), B16 (the 2007 panel schedule; the printed schedule photo reads crossed out). Centre 1000 mm above the floor. From drawing EX-01 (2006).",
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 112 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g02",
@@ -3869,11 +3869,11 @@
       ],
       "at": [
         8141,
-        13580.0,
+        13672.0,
         1480.0
       ],
-      "role": "Socket, earthed, flush: 6P (kitchen). Circuit: schedule row 6, Kitchen socket, amended schedule entry (check). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "role": "Socket, earthed, flush: 6P (kitchen). Circuit: schedule row 6, Kitchen microwave (mikrolaineahi), B16 (the 2007 panel schedule). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 98 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g03",
@@ -3891,7 +3891,7 @@
         1470.0
       ],
       "role": "Supply point (cable left for an appliance or light): Under-cabinet lighting supply (kitchen). Circuit not shown on the drawing (check). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g04",
@@ -3905,11 +3905,11 @@
       ],
       "at": [
         8141,
-        12080.0,
+        12153.0,
         180.0
       ],
       "role": "Socket, earthed, flush: 7P (kitchen). Circuit: schedule row 7, Dishwasher. Centre 200 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 81 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g05",
@@ -3927,7 +3927,7 @@
         1080.0
       ],
       "role": "Socket, earthed, flush: 9P4 (kitchen). Circuit: schedule row 9, Kitchen sockets. Centre 1100 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm. Moved clear of the kitchen window; the drawing has it about 300 mm closer."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD. Moved clear of the kitchen window; the drawing has it about 300 mm closer."
     },
     {
       "id": "el-g06",
@@ -3945,7 +3945,7 @@
         1080.0
       ],
       "role": "Socket, earthed, flush: 9P5 (kitchen). Circuit: schedule row 9, Kitchen sockets. Centre 1100 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm. Moved clear of the kitchen window; the drawing has it about 300 mm closer."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD. Moved clear of the kitchen window; the drawing has it about 300 mm closer."
     },
     {
       "id": "el-g07",
@@ -3963,7 +3963,7 @@
         1080.0
       ],
       "role": "Socket, earthed, flush: 9P6 (kitchen). Circuit: schedule row 9, Kitchen sockets. Centre 1100 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm. Moved clear of the kitchen window; the drawing has it about 300 mm closer."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD. Moved clear of the kitchen window; the drawing has it about 300 mm closer."
     },
     {
       "id": "el-g08",
@@ -3981,7 +3981,7 @@
         180.0
       ],
       "role": "Socket, earthed, flush: 8P (kitchen). Circuit: schedule row 8, Fridge. Centre 200 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g09",
@@ -3994,12 +3994,12 @@
         80.0
       ],
       "at": [
-        6070.0,
+        6128.0,
         14141,
         1080.0
       ],
       "role": "Socket, earthed, flush: 9P3 (kitchen). Circuit: schedule row 9, Kitchen sockets. Centre 1100 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 81 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g10",
@@ -4012,12 +4012,12 @@
         80.0
       ],
       "at": [
-        5830.0,
+        5876.0,
         14141,
         1080.0
       ],
       "role": "Socket, earthed, flush: 9P2 (kitchen). Circuit: schedule row 9, Kitchen sockets. Centre 1100 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 73 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g11",
@@ -4030,12 +4030,12 @@
         80.0
       ],
       "at": [
-        5610.0,
+        5660.0,
         14141,
         1080.0
       ],
       "role": "Socket, earthed, flush: 9P1 (kitchen). Circuit: schedule row 9, Kitchen sockets. Centre 1100 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 77 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g12",
@@ -4053,7 +4053,7 @@
         20
       ],
       "role": "Supply point (cable left for an appliance or light): Gas hob supply from the floor (kitchen). Circuit: schedule row 14, Gas hob electric ignition. At floor level. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g13",
@@ -4071,7 +4071,7 @@
         2600
       ],
       "role": "Supply point (cable left for an appliance or light): Cooker hood supply from the ceiling (kitchen). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g14",
@@ -4084,12 +4084,12 @@
         80.0
       ],
       "at": [
-        4690.0,
+        4761.0,
         14141,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P9 (kitchen). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 72 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g15",
@@ -4097,17 +4097,17 @@
       "group": "Electrical",
       "material": "socket",
       "size": [
-        25,
         80.0,
+        25,
         80.0
       ],
       "at": [
-        5858,
-        10240.0,
+        5825.0,
+        10391,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P10 (under the stair). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 130 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g16",
@@ -4125,7 +4125,7 @@
         1477.5
       ],
       "role": "Underfloor heating thermostat: Thermostat 3 (kitchen). Circuit: schedule row 22, Underfloor heating manifolds (thermostat cables 4x0.75 go to the manifold). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g17",
@@ -4143,7 +4143,7 @@
         1477.5
       ],
       "role": "Underfloor heating thermostat: Thermostat 4 (hall). Circuit: schedule row 22, Underfloor heating manifolds (thermostat cables 4x0.75 go to the manifold). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g18",
@@ -4161,7 +4161,7 @@
         1477.5
       ],
       "role": "Underfloor heating thermostat: Thermostat 1 (living room). Circuit: schedule row 22, Underfloor heating manifolds (thermostat cables 4x0.75 go to the manifold). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g19",
@@ -4179,7 +4179,7 @@
         1477.5
       ],
       "role": "Underfloor heating thermostat: Thermostat 2 (office). Circuit: schedule row 22, Underfloor heating manifolds (thermostat cables 4x0.75 go to the manifold). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g20",
@@ -4192,12 +4192,12 @@
         80.0
       ],
       "at": [
-        3630.0,
+        3701.0,
         14141,
         280.0
       ],
       "role": "TV antenna outlet: TV outlet (kitchen). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 123 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g21",
@@ -4210,12 +4210,12 @@
         80.0
       ],
       "at": [
-        3290.0,
+        3395.0,
         14141,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P8 (kitchen). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 140 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g22",
@@ -4228,12 +4228,12 @@
         80.0
       ],
       "at": [
-        3100.0,
+        3178.0,
         14141,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P7 (kitchen). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 122 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g23",
@@ -4247,11 +4247,11 @@
       ],
       "at": [
         3034,
-        10630.0,
+        10596.0,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P6 (kitchen). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 676 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g24",
@@ -4269,7 +4269,7 @@
         277.5
       ],
       "role": "Socket, earthed, with lid (IP44): 11P (veranda) (terrace). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 274 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g25",
@@ -4282,12 +4282,12 @@
         80.0
       ],
       "at": [
-        2830.0,
+        2876.0,
         10391,
         280.0
       ],
       "role": "TV antenna outlet: TV outlet (living room). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 46 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g26",
@@ -4300,12 +4300,12 @@
         80.0
       ],
       "at": [
-        2640.0,
+        2647.0,
         10391,
         280.0
       ],
       "role": "Phone outlet: Phone outlet (living room). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 9 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g27",
@@ -4318,12 +4318,12 @@
         80.0
       ],
       "at": [
-        2360.0,
+        2413.0,
         10391,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P5 (living room). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 54 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g28",
@@ -4336,12 +4336,12 @@
         80.0
       ],
       "at": [
-        2110.0,
+        2161.0,
         10391,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P4 (living room). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 52 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g29",
@@ -4354,12 +4354,12 @@
         80.0
       ],
       "at": [
-        1890.0,
+        1945.0,
         10391,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P3 (living room). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 56 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g30",
@@ -4373,11 +4373,11 @@
       ],
       "at": [
         284,
-        4810.0,
+        4804.0,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P2 (living room). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 47 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g31",
@@ -4390,12 +4390,12 @@
         80.0
       ],
       "at": [
-        5700.0,
+        5680.0,
         4584,
         280.0
       ],
       "role": "Socket, earthed, flush: 11P1 (hall). Circuit: schedule row 11, Ground-floor sockets: kitchen, living room, veranda, hall. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 20 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g32",
@@ -4408,12 +4408,12 @@
         85.0
       ],
       "at": [
-        7277.5,
+        7327.5,
         4350,
         277.5
       ],
       "role": "Socket, earthed, with lid (IP44): 27P1 (sink and storage). Circuit: schedule row 27, Bathroom sockets. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 53 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g33",
@@ -4431,7 +4431,7 @@
         1470.0
       ],
       "role": "Supply point (cable left for an appliance or light): Gas boiler supply (plant room). Circuit: schedule row 21, Gas boiler. Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g34",
@@ -4449,7 +4449,7 @@
         1470.0
       ],
       "role": "Supply point (cable left for an appliance or light): Underfloor heating manifold supply (plant room). Circuit: schedule row 22, Underfloor heating manifolds (thermostat cables 4x0.75 go to the manifold). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g35",
@@ -4467,7 +4467,7 @@
         270.0
       ],
       "role": "Supply point (cable left for an appliance or light): External gates supply (outside). Circuit: schedule row 32, External gates. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g36",
@@ -4480,12 +4480,12 @@
         85.0
       ],
       "at": [
-        7947.5,
+        8026.5,
         -40,
         277.5
       ],
       "role": "Socket, earthed, with lid (IP44): Outdoor socket (outside). Circuit: schedule row 28, Outdoor sockets. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 207 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g37",
@@ -4498,12 +4498,12 @@
         85.0
       ],
       "at": [
-        5957.5,
+        5986.5,
         284,
         277.5
       ],
       "role": "Socket, earthed, with lid (IP44): 26P (washing machine) (plant room). Circuit: schedule row 26, Washing machine. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 99 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g38",
@@ -4516,12 +4516,12 @@
         80.0
       ],
       "at": [
-        4360.0,
+        4368.0,
         4365,
         280.0
       ],
       "role": "Socket, earthed, flush: 12P1 (office). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 13 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g39",
@@ -4535,11 +4535,11 @@
       ],
       "at": [
         3034,
-        1110.0,
+        1045.0,
         280.0
       ],
       "role": "Socket, earthed, flush: 13P1 (office). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 65 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g40",
@@ -4553,11 +4553,11 @@
       ],
       "at": [
         3034,
-        860.0,
+        810.0,
         280.0
       ],
       "role": "Socket, earthed, flush: 13P2 (office). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 50 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g41",
@@ -4571,11 +4571,11 @@
       ],
       "at": [
         3034,
-        610.0,
+        577.0,
         280.0
       ],
       "role": "Socket, earthed, flush: 13P3 (office). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-01 (HOUSE-11), 33 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g42",
@@ -4593,7 +4593,7 @@
         280.0
       ],
       "role": "Phone + data outlet: Phone + data outlet (office). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g43",
@@ -4611,7 +4611,7 @@
         1170.0
       ],
       "role": "Distribution board: PJK main distribution board (plant room). Circuit not shown on the drawing (check). Centre 1500 mm above the floor. From drawing EX-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u01",
@@ -4624,12 +4624,12 @@
         80.0
       ],
       "at": [
-        6730.0,
+        6753.0,
         14141,
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P8 (bedroom 1). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 28 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u02",
@@ -4642,12 +4642,12 @@
         80.0
       ],
       "at": [
-        4480.0,
+        4522.0,
         14141,
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P7 (bedroom 1). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 47 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u03",
@@ -4660,12 +4660,12 @@
         80.0
       ],
       "at": [
-        5670.0,
+        5755.0,
         10610,
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P9 (bedroom 1). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 85 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u04",
@@ -4679,11 +4679,11 @@
       ],
       "at": [
         6849,
-        7930.0,
+        7962.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P10 (landing). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 33 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u05",
@@ -4696,12 +4696,12 @@
         80.0
       ],
       "at": [
-        3630.0,
+        3656.0,
         10391,
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P6 (bedroom 2). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 36 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u06",
@@ -4715,11 +4715,11 @@
       ],
       "at": [
         4431,
-        8700.0,
+        8743.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P5 (bedroom 2). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 44 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u07",
@@ -4732,12 +4732,12 @@
         80.0
       ],
       "at": [
-        3570.0,
+        3565.0,
         7429,
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P4 (bedroom 3). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 13 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u08",
@@ -4751,11 +4751,11 @@
       ],
       "at": [
         4431,
-        5710.0,
+        5750.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P3 (bedroom 3). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 40 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u09",
@@ -4773,7 +4773,7 @@
         3260.0
       ],
       "role": "Socket, earthed, flush: 12P2 (bedroom 4). Circuit: schedule row 12, Ground- and upper-floor sockets: bedrooms 1-4, stairs. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 2 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u10",
@@ -4786,12 +4786,12 @@
         85.0
       ],
       "at": [
-        7837.5,
+        7632.5,
         6576,
         4557.5
       ],
       "role": "Socket, earthed, with lid (IP44): 27P2 (bathroom, basins). Circuit: schedule row 27, Bathroom sockets. Centre 1600 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 206 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u11",
@@ -4804,12 +4804,12 @@
         85.0
       ],
       "at": [
-        7787.5,
+        7632.5,
         4584,
         4557.5
       ],
       "role": "Socket, earthed, with lid (IP44): 27P3 (bathroom, basins). Circuit: schedule row 27, Bathroom sockets. Centre 1600 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 155 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u12",
@@ -4827,7 +4827,7 @@
         3250.0
       ],
       "role": "Supply point (cable left for an appliance or light): Whirlpool bath supply (bathroom, bath and laundry). Circuit: schedule row 30, Upper-floor whirlpool bath. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u13",
@@ -4845,7 +4845,7 @@
         3250.0
       ],
       "role": "Supply point (cable left for an appliance or light): Sauna heater supply (elektrikeris) (sauna). Circuit: schedule row 2, Sauna heater (elektrikeris), 25 A. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u14",
@@ -4863,7 +4863,7 @@
         4457.5
       ],
       "role": "Underfloor heating thermostat: Thermostat 5 (bathroom, basins). Circuit: schedule row 22, Underfloor heating manifolds (thermostat cables 4x0.75 go to the manifold). Centre 1500 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u15",
@@ -4877,11 +4877,11 @@
       ],
       "at": [
         3034,
-        2430.0,
+        2252.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P6 (bedroom 4). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 179 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u16",
@@ -4895,11 +4895,11 @@
       ],
       "at": [
         3034,
-        2190.0,
+        2000.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P5 (bedroom 4). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 191 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u17",
@@ -4913,11 +4913,11 @@
       ],
       "at": [
         3034,
-        1940.0,
+        1784.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P4 (bedroom 4). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 157 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u18",
@@ -4935,7 +4935,7 @@
         3260.0
       ],
       "role": "Phone + data outlet: Phone + data outlet (bedroom 4). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u19",
@@ -4949,11 +4949,11 @@
       ],
       "at": [
         3034,
-        1500.0,
+        1349.0,
         3260.0
       ],
       "role": "TV antenna outlet: TV outlet (bedroom 4). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 151 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u20",
@@ -4967,11 +4967,11 @@
       ],
       "at": [
         284,
-        8510.0,
+        8525.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P12 (bedroom 2). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 21 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u21",
@@ -4985,11 +4985,11 @@
       ],
       "at": [
         284,
-        8260.0,
+        8274.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P11 (bedroom 2). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 21 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u22",
@@ -5003,11 +5003,11 @@
       ],
       "at": [
         284,
-        8030.0,
+        8057.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P10 (bedroom 2). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 31 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u23",
@@ -5025,7 +5025,7 @@
         3260.0
       ],
       "role": "Phone + data outlet: Phone + data outlet (bedroom 2). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u24",
@@ -5033,17 +5033,17 @@
       "group": "Electrical",
       "material": "data",
       "size": [
-        80.0,
         25,
+        80.0,
         80.0
       ],
       "at": [
-        340.0,
-        7546,
+        284,
+        7613.0,
         3260.0
       ],
       "role": "TV antenna outlet: TV outlet (bedroom 2). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 124 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u25",
@@ -5057,11 +5057,11 @@
       ],
       "at": [
         284,
-        5580.0,
+        5586.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P9 (bedroom 3). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 239 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u26",
@@ -5075,11 +5075,11 @@
       ],
       "at": [
         284,
-        5370.0,
+        5334.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P8 (bedroom 3). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 242 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u27",
@@ -5093,11 +5093,11 @@
       ],
       "at": [
         284,
-        5180.0,
+        5118.0,
         3260.0
       ],
       "role": "Socket, earthed, flush: 13P7 (bedroom 3). Circuit: schedule row 13, Computer sockets: office, bedrooms 2-4. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 248 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u28",
@@ -5115,7 +5115,7 @@
         4457.5
       ],
       "role": "Underfloor heating thermostat: Thermostat with floor sensor (bedroom 3). Circuit: schedule row 22, Underfloor heating manifolds (thermostat cables 4x0.75 go to the manifold). Centre 1500 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u29",
@@ -5133,7 +5133,7 @@
         3260.0
       ],
       "role": "Phone + data outlet: Phone + data outlet (bedroom 3). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u30",
@@ -5147,11 +5147,11 @@
       ],
       "at": [
         284,
-        4750.0,
+        4660.0,
         3260.0
       ],
       "role": "TV antenna outlet: TV outlet (bedroom 3). Low-current outlet: UTP 4x2x0.5 Cat 5 or RG 6, to the low-current panel; no mains circuit. Centre 300 mm above the floor. From drawing EX-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EX-02 (HOUSE-11), 90 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g44",
@@ -5164,12 +5164,12 @@
         15
       ],
       "at": [
-        6960.0,
-        13200.0,
+        6916.0,
+        13160.0,
         2685
       ],
       "role": "Recessed ceiling downlight: Kitchen downlight (switch 3) (kitchen). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 59 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g45",
@@ -5182,12 +5182,12 @@
         15
       ],
       "at": [
-        6880.0,
-        12130.0,
+        6916.0,
+        12160.0,
         2685
       ],
       "role": "Recessed ceiling downlight: Kitchen downlight (switch 3) (kitchen). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 47 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g46",
@@ -5200,12 +5200,12 @@
         15
       ],
       "at": [
-        6930.0,
-        11180.0,
+        6916.0,
+        11160.0,
         2685
       ],
       "role": "Recessed ceiling downlight: Kitchen downlight (switch 3) (kitchen). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 24 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g47",
@@ -5218,12 +5218,12 @@
         15
       ],
       "at": [
-        5870.0,
-        12150.0,
+        5916.0,
+        12160.0,
         2685
       ],
       "role": "Recessed ceiling downlight: Kitchen downlight (switch 4) (kitchen). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 47 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g48",
@@ -5236,12 +5236,12 @@
         15
       ],
       "at": [
-        5910.0,
-        11190.0,
+        5916.0,
+        11160.0,
         2685
       ],
       "role": "Recessed ceiling downlight: Kitchen downlight (switch 4) (kitchen). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 31 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g49",
@@ -5259,7 +5259,7 @@
         2620
       ],
       "role": "Ceiling light (IP20): Kitchen table light (switch 5) (kitchen). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g50",
@@ -5272,12 +5272,12 @@
         80.0
       ],
       "at": [
-        5670.0,
+        5654.0,
         10610,
         880.0
       ],
       "role": "Light switch, flush: Switches 3-4-5 (kitchen lights) (kitchen). Circuit: schedule row 15, Lighting: hall and kitchen. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 70 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g51",
@@ -5295,7 +5295,7 @@
         880.0
       ],
       "role": "Light switch, flush: Switches 1-2 (hall lights) (under the stair). Circuit: schedule row 15, Lighting: hall and kitchen. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g52",
@@ -5313,7 +5313,7 @@
         880.0
       ],
       "role": "Light switch, flush: Two-way switch (stair light, with the upper floor) (under the stair). Circuit: schedule row 16, Lighting: living room, office, stairwell. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g53",
@@ -5326,12 +5326,12 @@
         100
       ],
       "at": [
-        5160.0,
-        9570.0,
+        5106.0,
+        9557.0,
         2600
       ],
       "role": "Surface-mounted directional spotlight: Hall spotlight (switch 2) (hall). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 56 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g54",
@@ -5344,12 +5344,12 @@
         100
       ],
       "at": [
-        5180.0,
-        8350.0,
+        5106.0,
+        8357.0,
         2600
       ],
       "role": "Surface-mounted directional spotlight: Hall spotlight (switch 2) (hall). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 74 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g55",
@@ -5362,12 +5362,12 @@
         100
       ],
       "at": [
-        5320.0,
-        7120.0,
+        5106.0,
+        7157.0,
         2600
       ],
       "role": "Surface-mounted directional spotlight: Hall spotlight (switch 2) (hall). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 217 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g56",
@@ -5380,12 +5380,12 @@
         100
       ],
       "at": [
-        5270.0,
-        5980.0,
+        5106.0,
+        5957.0,
         2600
       ],
       "role": "Surface-mounted directional spotlight: Hall spotlight (switch 2) (hall). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 166 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g57",
@@ -5398,12 +5398,12 @@
         80
       ],
       "at": [
-        7780.0,
-        7020.0,
+        7456.0,
+        7111.0,
         2620
       ],
       "role": "Ceiling light (IP44): Entrance light (switch 1) (hall). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 337 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g58",
@@ -5416,12 +5416,12 @@
         80
       ],
       "at": [
-        6520.0,
-        7050.0,
+        6256.0,
+        7107.0,
         2620
       ],
       "role": "Ceiling light (IP44): Entrance light (switch 1) (hall). Circuit: schedule row 15, Lighting: hall and kitchen. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 270 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g59",
@@ -5435,11 +5435,11 @@
       ],
       "at": [
         8151,
-        7870.0,
+        7817.0,
         880.0
       ],
       "role": "Light switch, flush: Switches 1-2 by the front door (hall). Circuit: schedule row 15, Lighting: hall and kitchen. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 190 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g60",
@@ -5453,11 +5453,11 @@
       ],
       "at": [
         8450,
-        7990.0,
+        8073.0,
         1695.0
       ],
       "role": "Outdoor wall light (IP55): Front door wall light (outside). Circuit: schedule row 33, External lighting. Centre 1800 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 128 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g61",
@@ -5475,7 +5475,7 @@
         2395.0
       ],
       "role": "Outdoor wall light (IP55): House number light (outside). Circuit: schedule row 33, External lighting. Centre 2500 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g62",
@@ -5493,7 +5493,7 @@
         2170.0
       ],
       "role": "Supply point (cable left for an appliance or light): Outdoor light supply (provision) (outside). Circuit: schedule row 33, External lighting. Centre 2200 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g63",
@@ -5511,7 +5511,7 @@
         2170.0
       ],
       "role": "Supply point (cable left for an appliance or light): Outdoor light supply (provision) (outside). Circuit: schedule row 33, External lighting. Centre 2200 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g64",
@@ -5529,7 +5529,7 @@
         2170.0
       ],
       "role": "Supply point (cable left for an appliance or light): Outdoor light supply (provision) (outside). Circuit: schedule row 33, External lighting. Centre 2200 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g65",
@@ -5547,7 +5547,7 @@
         2485.0
       ],
       "role": "Twilight switch sensor: Twilight switch sensor (HL) (outside). Circuit: schedule row 34, Twilight switch (HL) lighting. Centre 2500 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g66",
@@ -5561,11 +5561,11 @@
       ],
       "at": [
         4735,
-        7080.0,
+        7095.0,
         1520.0
       ],
       "role": "Wall light: Wall light with its own switch (hall). Circuit: schedule row 16, Lighting: living room, office, stairwell. Centre 1600 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 23 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g67",
@@ -5583,7 +5583,7 @@
         880.0
       ],
       "role": "Light switch, flush: Switches 1-2 (living room lights) (hall). Circuit: schedule row 16, Lighting: living room, office, stairwell. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g68",
@@ -5596,12 +5596,12 @@
         80
       ],
       "at": [
-        1870.0,
-        8450.0,
+        1832.0,
+        8403.0,
         2620
       ],
       "role": "Ceiling light (IP20): Living room ceiling light (living room). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 60 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g69",
@@ -5614,12 +5614,12 @@
         80
       ],
       "at": [
-        1930.0,
-        6180.0,
+        1832.0,
+        6098.0,
         2620
       ],
       "role": "Ceiling light (IP20): Living room ceiling light (living room). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 128 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g70",
@@ -5632,12 +5632,12 @@
         80
       ],
       "at": [
-        1360.0,
-        13220.0,
+        1366.0,
+        13051.0,
         2620
       ],
       "role": "Ceiling light (IP20): Veranda ceiling light (terrace). Circuit not shown on the drawing (check). From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 169 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g71",
@@ -5650,12 +5650,12 @@
         80
       ],
       "at": [
-        1330.0,
-        11620.0,
+        1366.0,
+        11549.0,
         2620
       ],
       "role": "Ceiling light (IP20): Veranda ceiling light (terrace). Circuit not shown on the drawing (check). From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 80 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g72",
@@ -5669,11 +5669,11 @@
       ],
       "at": [
         3034,
-        10880.0,
+        10825.0,
         880.0
       ],
       "role": "Light switch, flush: Switch (veranda lights) (kitchen). Circuit not shown on the drawing (check). Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 56 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g73",
@@ -5681,17 +5681,17 @@
       "group": "Electrical",
       "material": "switch",
       "size": [
-        15,
         80.0,
+        15,
         80.0
       ],
       "at": [
-        4735,
-        5930.0,
+        4319.0,
+        5637,
         880.0
       ],
       "role": "Light switch, flush: Switches 1-2 (living room lights) (hall). Circuit: schedule row 16, Lighting: living room, office, stairwell. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 389 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g74",
@@ -5704,12 +5704,12 @@
         80.0
       ],
       "at": [
-        4530.0,
+        4525.0,
         4375,
         880.0
       ],
       "role": "Light switch, flush: Two-way switch (office light, with bedroom 4 upstairs) (office). Circuit: schedule row 16, Lighting: living room, office, stairwell. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 6 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g75",
@@ -5722,12 +5722,12 @@
         80
       ],
       "at": [
-        4180.0,
-        3120.0,
+        4198.0,
+        2989.0,
         2620
       ],
       "role": "Ceiling light (IP20): Office ceiling light (office). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 132 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g76",
@@ -5740,12 +5740,12 @@
         80
       ],
       "at": [
-        4220.0,
-        1490.0,
+        4198.0,
+        1394.0,
         2620
       ],
       "role": "Ceiling light (IP20): Office ceiling light (office). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 98 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g77",
@@ -5758,12 +5758,12 @@
         80
       ],
       "at": [
-        6850.0,
-        5080.0,
+        6748.0,
+        5024.0,
         2620
       ],
       "role": "Ceiling light (IP44): WC ceiling light (wc). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 116 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g78",
@@ -5776,12 +5776,12 @@
         80
       ],
       "at": [
-        6750.0,
-        3900.0,
+        6748.0,
+        3824.0,
         2620
       ],
       "role": "Ceiling light (IP44): Sink room ceiling light (sink and storage). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 76 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g79",
@@ -5794,12 +5794,12 @@
         80
       ],
       "at": [
-        6720.0,
-        2910.0,
+        6748.0,
+        2824.0,
         2620
       ],
       "role": "Ceiling light (IP44): Sink room ceiling light (sink and storage). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 90 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g80",
@@ -5817,7 +5817,7 @@
         880.0
       ],
       "role": "Light switch, flush: Switches 1-2 (WC and sink room) (hall). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g81",
@@ -5835,7 +5835,7 @@
         2470.0
       ],
       "role": "Supply point (cable left for an appliance or light): Mirror light supply (wc). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 2500 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-g82",
@@ -5848,12 +5848,12 @@
         80
       ],
       "at": [
-        6730.0,
-        1240.0,
+        6735.0,
+        1177.0,
         2620
       ],
       "role": "Ceiling light (IP20): Plant room ceiling light (plant room). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-01 (HOUSE-11), 63 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-g83",
@@ -5871,7 +5871,7 @@
         880.0
       ],
       "role": "Light switch, flush: Switches 1-2 (plant room) (plant room). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 900 mm above the floor. From drawing EE-01 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u31",
@@ -5884,12 +5884,12 @@
         100
       ],
       "at": [
-        6910.0,
-        13460.0,
+        6911.0,
+        13328.0,
         5600
       ],
       "role": "Surface-mounted directional spotlight: Bedroom 1 spotlight (bedroom 1). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 132 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u32",
@@ -5902,12 +5902,12 @@
         100
       ],
       "at": [
-        6960.0,
-        12450.0,
+        6911.0,
+        12328.0,
         5600
       ],
       "role": "Surface-mounted directional spotlight: Bedroom 1 spotlight (bedroom 1). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 131 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u33",
@@ -5920,12 +5920,12 @@
         100
       ],
       "at": [
-        7000.0,
-        11420.0,
+        6911.0,
+        11328.0,
         5600
       ],
       "role": "Surface-mounted directional spotlight: Bedroom 1 spotlight (bedroom 1). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 128 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u34",
@@ -5938,12 +5938,12 @@
         80
       ],
       "at": [
-        5040.0,
-        12450.0,
+        5014.0,
+        12234.0,
         5620
       ],
       "role": "Ceiling light (IP20): Bedroom 1 ceiling light (switch 1) (bedroom 1). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 218 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u35",
@@ -5961,7 +5961,7 @@
         4400.0
       ],
       "role": "Wall light: Bedside wall light (bedroom 1). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). Centre 1500 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u36",
@@ -5979,7 +5979,7 @@
         4400.0
       ],
       "role": "Wall light: Bedside wall light (bedroom 1). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). Centre 1500 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u37",
@@ -5992,12 +5992,12 @@
         80.0
       ],
       "at": [
-        5560.0,
+        5688.0,
         14151,
         3860.0
       ],
       "role": "Light switch, flush: Bedside switches 1-2 (bedroom 1). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 207 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u38",
@@ -6015,7 +6015,7 @@
         3860.0
       ],
       "role": "Light switch, flush: Switches 1-2 (bedroom 1) (bedroom 1). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u39",
@@ -6029,11 +6029,11 @@
       ],
       "at": [
         3034,
-        11010.0,
+        10790.0,
         3860.0
       ],
       "role": "Light switch, flush: Switch (balcony light) (bedroom 1). Circuit: schedule row 34, Twilight switch (HL) lighting. Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 224 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u40",
@@ -6047,11 +6047,11 @@
       ],
       "at": [
         2630,
-        11620.0,
+        11306.0,
         5075.0
       ],
       "role": "Outdoor wall light (IP55): Balcony light (outside). Circuit: schedule row 34, Twilight switch (HL) lighting. Centre 2200 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 325 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u41",
@@ -6064,12 +6064,12 @@
         80
       ],
       "at": [
-        7380.0,
-        9080.0,
+        7540.0,
+        9206.0,
         5620
       ],
       "role": "Ceiling light (IP44): Stairwell light (stairwell). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 204 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u42",
@@ -6082,12 +6082,12 @@
         80
       ],
       "at": [
-        6210.0,
-        9150.0,
+        6340.0,
+        9206.0,
         5620
       ],
       "role": "Ceiling light (IP44): Stairwell light (stairwell). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 142 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u43",
@@ -6100,12 +6100,12 @@
         80
       ],
       "at": [
-        5030.0,
-        9190.0,
+        5140.0,
+        9206.0,
         5620
       ],
       "role": "Ceiling light (IP44): Stairwell light (landing). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 111 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u44",
@@ -6123,7 +6123,7 @@
         3860.0
       ],
       "role": "Light switch, flush: Two-way switches (stair, with the ground floor) (landing). Circuit: schedule row 16, Lighting: living room, office, stairwell. Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u45",
@@ -6136,12 +6136,12 @@
         80
       ],
       "at": [
-        6440.0,
-        7430.0,
+        6300.0,
+        7366.0,
         5620
       ],
       "role": "Ceiling light (IP20): Landing ceiling light (landing). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 154 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u46",
@@ -6154,12 +6154,12 @@
         80
       ],
       "at": [
-        5200.0,
-        7420.0,
+        5100.0,
+        7366.0,
         5620
       ],
       "role": "Ceiling light (IP20): Landing ceiling light (landing). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 114 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u47",
@@ -6172,12 +6172,12 @@
         80
       ],
       "at": [
-        5270.0,
-        5480.0,
+        5100.0,
+        5566.0,
         5620
       ],
       "role": "Ceiling light (IP20): Landing ceiling light (landing). Circuit: schedule row 16, Lighting: living room, office, stairwell. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 191 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u48",
@@ -6190,12 +6190,12 @@
         80
       ],
       "at": [
-        7580.0,
-        7120.0,
+        7397.0,
+        7123.0,
         5620
       ],
       "role": "Ceiling light (IP44): WC ceiling light (wc). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 183 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u49",
@@ -6208,12 +6208,12 @@
         200.0
       ],
       "at": [
-        7500.0,
+        7268.0,
         6708,
         4700.0
       ],
       "role": "Wall light: WC wall light with its own switch (wc). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 1800 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 241 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u50",
@@ -6227,11 +6227,11 @@
       ],
       "at": [
         6859,
-        7640.0,
+        7598.0,
         3860.0
       ],
       "role": "Light switch, flush: Switch (WC light) (landing). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 42 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u51",
@@ -6244,12 +6244,12 @@
         80
       ],
       "at": [
-        7600.0,
-        5900.0,
+        7348.0,
+        5999.0,
         5620
       ],
       "role": "Ceiling light (IP44): Bathroom ceiling light (switch 1) (bathroom, basins). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 271 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u52",
@@ -6262,12 +6262,12 @@
         80
       ],
       "at": [
-        7700.0,
-        4800.0,
+        7348.0,
+        4999.0,
         5620
       ],
       "role": "Ceiling light (IP44): Bathroom ceiling light (switch 1) (bathroom, basins). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 404 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u53",
@@ -6280,12 +6280,12 @@
         80
       ],
       "at": [
-        6560.0,
-        5940.0,
+        6348.0,
+        5999.0,
         5620
       ],
       "role": "Ceiling light (IP44): Bathroom ceiling light (switch 1) (bathroom, basins). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 220 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u54",
@@ -6298,12 +6298,12 @@
         80
       ],
       "at": [
-        6680.0,
-        4840.0,
+        6348.0,
+        4999.0,
         5620
       ],
       "role": "Ceiling light (IP44): Bathroom ceiling light (switch 1) (bathroom, basins). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 368 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u55",
@@ -6321,7 +6321,7 @@
         5270.0
       ],
       "role": "Strip light behind the cornice (IP44): Cornice light (switch 4) (bathroom, basins). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 2300 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u56",
@@ -6334,12 +6334,12 @@
         80
       ],
       "at": [
-        7840.0,
-        3530.0,
+        7348.0,
+        3799.0,
         5620
       ],
       "role": "Ceiling light (IP44): Bathroom ceiling light (switch 2) (bathroom, bath and laundry). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 561 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u57",
@@ -6352,12 +6352,12 @@
         80
       ],
       "at": [
-        7510.0,
-        2730.0,
+        7348.0,
+        2799.0,
         5620
       ],
       "role": "Ceiling light (IP44): Bathroom ceiling light (switch 2) (bathroom, bath and laundry). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 176 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u58",
@@ -6370,12 +6370,12 @@
         80
       ],
       "at": [
-        6750.0,
-        3580.0,
+        6348.0,
+        3799.0,
         5620
       ],
       "role": "Ceiling light (IP44): Bathroom ceiling light (switch 2) (bathroom, bath and laundry). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 458 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u59",
@@ -6393,7 +6393,7 @@
         5270.0
       ],
       "role": "Strip light behind the cornice (IP44): Cornice light (switch 5) (bathroom, bath and laundry). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 2300 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u60",
@@ -6406,12 +6406,12 @@
         200.0
       ],
       "at": [
-        7720.0,
+        7768.0,
         2216,
         4700.0
       ],
       "role": "Sauna light, wall (IP55): Sauna light (switch 3) (sauna). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 1800 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 49 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u61",
@@ -6419,17 +6419,17 @@
       "group": "Electrical",
       "material": "light",
       "size": [
-        200.0,
         100,
+        200.0,
         200.0
       ],
       "at": [
-        7580.0,
-        284,
+        8066,
+        495.0,
         4700.0
       ],
       "role": "Sauna light, wall (IP55): Sauna light (switch 3) (sauna). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 1800 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 326 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u62",
@@ -6443,11 +6443,11 @@
       ],
       "at": [
         5751,
-        5470.0,
+        5609.0,
         3860.0
       ],
       "role": "Light switch, flush: Switches 1-5 (bathroom, sauna) (landing). Circuit: schedule row 31, Lighting: WC, sink room, plant room, bathrooms. Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 192 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u63",
@@ -6461,11 +6461,11 @@
       ],
       "at": [
         4441,
-        8700.0,
+        8610.0,
         3860.0
       ],
       "role": "Light switch, flush: Switch (bedroom 2) (bedroom 2). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 90 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u64",
@@ -6478,12 +6478,12 @@
         80
       ],
       "at": [
-        3240.0,
-        8910.0,
+        3306.0,
+        8831.0,
         5620
       ],
       "role": "Ceiling light (IP20): Bedroom 2 ceiling light (bedroom 2). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 103 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u65",
@@ -6496,12 +6496,12 @@
         80
       ],
       "at": [
-        1270.0,
-        8970.0,
+        1306.0,
+        8831.0,
         5620
       ],
       "role": "Ceiling light (IP20): Bedroom 2 ceiling light (bedroom 2). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 144 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u66",
@@ -6515,11 +6515,11 @@
       ],
       "at": [
         4441,
-        5610.0,
+        5677.0,
         3860.0
       ],
       "role": "Light switch, flush: Switch (bedroom 3) (bedroom 3). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 67 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u67",
@@ -6532,12 +6532,12 @@
         80
       ],
       "at": [
-        3380.0,
-        5860.0,
+        3306.0,
+        5869.0,
         5620
       ],
       "role": "Ceiling light (IP20): Bedroom 3 ceiling light (bedroom 3). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 75 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u68",
@@ -6550,12 +6550,12 @@
         80
       ],
       "at": [
-        1310.0,
-        5920.0,
+        1306.0,
+        5869.0,
         5620
       ],
       "role": "Ceiling light (IP20): Bedroom 3 ceiling light (bedroom 3). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 51 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u69",
@@ -6568,12 +6568,12 @@
         80.0
       ],
       "at": [
-        4920.0,
+        4647.0,
         4375,
         3860.0
       ],
       "role": "Light switch, flush: Switch (bedroom 4) (bedroom 4). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 274 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u70",
@@ -6591,7 +6591,7 @@
         3860.0
       ],
       "role": "Light switch, flush: Two-way switch (office light downstairs) (bedroom 4). Circuit: schedule row 16, Lighting: living room, office, stairwell. Centre 900 mm above the floor. From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position read off the 2006 wiring drawing, about 250 mm; no counterpart in the as-built CAD."
     },
     {
       "id": "el-u71",
@@ -6604,12 +6604,12 @@
         80
       ],
       "at": [
-        4430.0,
-        3170.0,
+        4316.0,
+        3240.0,
         5620
       ],
       "role": "Ceiling light (IP20): Bedroom 4 ceiling light (bedroom 4). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 134 mm from where the position traced off the photo had put it."
     },
     {
       "id": "el-u72",
@@ -6622,12 +6622,12 @@
         80
       ],
       "at": [
-        4150.0,
-        1320.0,
+        4316.0,
+        1240.0,
         5620
       ],
       "role": "Ceiling light (IP20): Bedroom 4 ceiling light (bedroom 4). Circuit: schedule row 17, Lighting: bedrooms (and kitchen hood). From drawing EE-02 (2006).",
-      "notes": "Position read off the 2006 wiring drawing, about 250 mm."
+      "notes": "Position from the as-built CAD, sheet EE-02 (HOUSE-11), 184 mm from where the position traced off the photo had put it."
     },
     {
       "id": "plot-1",

@@ -347,3 +347,15 @@ def test_every_heating_part_lies_inside_its_room():
     # ground-floor loops K.1-K.7 and upstairs issue B K.1-K.2 are all there
     assert sorted(l[3] for l in ht.LOOPS if l[1] == 0) == list(range(1, 8))
     assert sorted(l[3] for l in ht.LOOPS if l[2] == "Heating" and l[1] == 1) == [1, 2]
+
+
+def test_cad_positions_are_marked_in_the_parts():
+    """HOUSE-11: fixtures placed from the as-built CAD say so in their notes; the rest say they were traced."""
+    from house_electrical_cad import CAD_POSITIONS
+    ids = {fx[0] for fx in el.FIXTURES}
+    assert CAD_POSITIONS and set(CAD_POSITIONS) <= ids
+    assert all(d <= 700 for *_, d in CAD_POSITIONS.values())
+    raw = json.loads((REPO / "designs" / "house.json").read_text())
+    for p in raw["parts"]:
+        if p["id"].startswith("el-"):
+            assert (p["notes"].startswith("Position from the as-built CAD")) == (p["id"] in CAD_POSITIONS), p["id"]
